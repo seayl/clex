@@ -14,19 +14,18 @@
    ===================================================================== */
 
 // 1) 구글 Apps Script 웹앱 URL (/exec 로 끝나는 주소). 비워 두면 내 브라우저에만 저장되는 미리보기 모드
-const SCRIPT_URL = "";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDe66MNWu5YUkvwMLwVc01htnEFajFnCbektqbsfWTgg92N-WbnJCRSS4G6zK0j3p59w/exec";
 
 // 2) 작품 이미지·영상
 //    video: 유튜브 주소 / img: "images/파일.jpg" 또는 ["a.jpg","b.jpg"] / credit: 출처 표기
 //    metronome 은 입구 화면 배경으로 흐리게 자동 재생됩니다.
 const MEDIA = {
   metronome: { video: "https://youtu.be/JWToUATLGzs", credit: "배경 영상: 메트로놈 동조화 실험(32개), 사이타마대학 이케구치 연구실, 2012" },
-  pulse:     { video: "", img: "", credit: "" },
-  oblit:     { video: "", img: [], credit: "" },
-  whanki:    { video: "", img: [], credit: "" },
-  fgt:       { video: "", img: "", credit: "" },
-  rope:      { video: "", img: "", credit: "" },
-};
+  pulse:     { video: "https://youtu.be/sbiqDufLCDY?si=hXvOxjub7rDaliDa", img: "", credit: "" },   // 1. Pulse Room
+  oblit:     { video: "", img: ["https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171012_nharth_031.jpg.jpg?itok=ZUMJ7j1_","https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171016_nharth_001.jpg.jpg?itok=NJgwdsEE",""], credit: "https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171130_nharth_091.jpg.jpg?itok=zPS2eo1Y" },   // 2. Obliteration Room
+  whanki:    { video: "", img: ["https://whankimuseum.org/wp-content/uploads/2021/11/20211118_070005.jpg"], credit: "" },   // 3. 김환기
+  fgt:       { video: "", img: "https://static-assets.artlogic.net/w_600,h_450,c_lfill/exhibit-e/5b844b306aa72cea5f8b4567/ab6477bd18fa6effd4af4c38d97b4f3f.jpeg", credit: "" },   // 4. 곤잘레스-토레스
+  rope:      { video: "https://youtu.be/FoNd254KrjU?si=usvnZ2NLAp5PF5v9", img: "", credit: "" },   // 5. Art/Life};
 </script>
 <style>
 :root{
