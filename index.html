@@ -15,7 +15,6 @@
    ===================================================================== */
 
 // 1) 구글 Apps Script 웹앱 URL (/exec 로 끝나는 주소). 비워 두면 내 브라우저에만 저장되는 미리보기 모드
-// 1) 구글 Apps Script 웹앱 URL (/exec 로 끝나는 주소). 비워 두면 내 브라우저에만 저장되는 미리보기 모드
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDe66MNWu5YUkvwMLwVc01htnEFajFnCbektqbsfWTgg92N-WbnJCRSS4G6zK0j3p59w/exec";
 
 // 2) 작품 이미지·영상
@@ -60,7 +59,7 @@ p{margin:0 0 10px;word-break:keep-all}
 .c.tr{right:var(--edge);top:46px;text-align:right}
 .c.bl{left:var(--edge);bottom:var(--gap)}
 .c.br{right:var(--edge);bottom:var(--gap);text-align:right}
-.card{background:var(--card);padding:14px 16px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.card{background:rgba(10,10,10,.9);padding:14px 16px}
 /* 귀퉁이 눈금 */
 .ticks i{position:absolute;width:14px;height:14px;border-color:var(--fg2);border-style:solid;z-index:1;pointer-events:none}
 .ticks i:nth-child(1){left:calc(var(--edge) - 18px);top:30px;border-width:1px 0 0 1px}
@@ -153,6 +152,63 @@ form.survey h4{font-size:19px;margin:0 0 16px;font-weight:600}
 .statline{font-family:var(--mono);font-size:10.5px;color:var(--fg2);line-height:1.7}
 .credits{font-family:var(--mono);font-size:10px;color:var(--fg3);line-height:1.7;max-width:360px;text-align:left}
 
+
+/* ---------- 받은 취향 ---------- */
+.giftcard{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;border:1px solid var(--line2);padding:16px}
+.giftcard canvas{width:200px;height:200px;display:block;background:#070707}
+.gitem{font-size:clamp(26px,6vw,36px);font-weight:700;line-height:1.25;margin:2px 0 6px;word-break:keep-all}
+.gwhy{font-size:16px;color:var(--fg2);margin:0}
+.glog{border-top:1px solid var(--line2)}
+.glog div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.glog div span:first-child{font-family:var(--mono);font-size:10.5px;color:var(--fg3);letter-spacing:.08em}
+.glog .none{color:var(--fg3);font-family:var(--mono);font-size:11px}
+.beatdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffc46e;margin-right:8px;vertical-align:0}
+@keyframes gbeat{0%,100%{opacity:.35;transform:scale(.8)}10%{opacity:1;transform:scale(1.25)}25%{opacity:.5;transform:scale(.9)}35%{opacity:.9;transform:scale(1.1)}}
+@media (max-width:560px){.giftcard{grid-template-columns:1fr}.giftcard canvas{width:100%;height:220px}}
+
+/* ---------- 작품 페이지: PC는 왼쪽 글 + 오른쪽 체험, 휴대폰은 세로 ---------- */
+.room.work{display:grid;grid-template-columns:minmax(380px,42%) 1fr}
+.work .side{height:100%;overflow-y:auto;overflow-x:hidden;padding:52px 34px 60px 66px;border-right:1px solid var(--line);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.work .side h2{font-size:clamp(24px,2.4vw,34px);margin-bottom:4px}
+.work .side .no{font-size:clamp(48px,6vw,84px)}
+.work .artist{margin-bottom:18px}
+.work .media{margin:0 0 8px}
+.media figure{margin:0}
+.media .frame{position:relative;width:100%;aspect-ratio:16/9;background:#141414}
+.media .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.media img{width:100%;display:block;cursor:zoom-in}
+.media .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.media .ph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10.5px;color:var(--fg3);background:repeating-linear-gradient(135deg,#111 0 8px,#161616 8px 16px)}
+.media figcaption{font-family:var(--mono);font-size:10px;color:var(--fg3);margin-top:5px}
+.spec1{font-family:var(--mono);font-size:10.5px;color:var(--fg2);line-height:1.6;margin:0 0 6px}
+.work .k{margin-top:26px}
+.work .about p{font-size:14.5px;color:var(--fg2);line-height:1.75}
+.work .why p{font-size:15.5px;line-height:1.75}
+.q{font-size:18px;font-weight:600;line-height:1.5;border-left:2px solid var(--fg);padding-left:12px;margin:24px 0 0}
+.work .how{margin:0}
+.work .stage{position:relative;inset:auto;height:100%;min-height:0}
+.stagetag{position:absolute;right:56px;top:12px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--fg2);background:var(--card);padding:2px 8px;pointer-events:none}
+.ctrlbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 56px 14px 16px;background:linear-gradient(rgba(10,10,10,0),rgba(10,10,10,.88) 45%);font-family:var(--mono);font-size:11px;color:var(--fg2)}
+.faint{font-size:13px!important;color:var(--fg3)!important;line-height:1.7}
+.gwho{font-family:var(--mono);font-size:11.5px;color:var(--fg2);margin:10px 0 0}
+/* 나의 동심원 · 교실 안내 */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(5,5,5,.96);display:none;overflow-y:auto;padding:60px 18px 40px}
+.ov.on{display:block}
+.ov .x{position:fixed;top:14px;right:16px;z-index:61}
+.ovbox{max-width:560px;margin:0 auto}
+#circleCv{width:100%;height:auto;display:block;background:#fff}
+.guide{padding-left:20px;margin:0 0 16px}
+.guide li{margin-bottom:12px;font-size:14.5px;line-height:1.7;color:var(--fg2)}
+.guide b{color:var(--fg)}
+.guide code{font-family:var(--mono);font-size:12px;background:#1a1a1a;padding:1px 5px;word-break:break-all}
+a.btn{text-decoration:none;display:inline-block}
+@media (max-width:899px){
+  .stagetag{right:12px}
+  .room.work{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:64px}
+  .work .side{height:auto;overflow:visible;padding:44px 18px 22px;border:0}
+  .work .stage{height:62vh;min-height:320px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+  .ctrlbar{padding:12px 16px 14px}
+}
 /* ---------- 넘기기: PC는 양쪽 가장자리, 휴대폰은 아래 ---------- */
 #pager{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:auto 1fr;background:rgba(10,10,10,.94);border-top:1px solid var(--line2);font-family:var(--mono);font-size:12px;padding-bottom:env(safe-area-inset-bottom);transition:opacity .3s}
 #pager button{border:0;background:transparent;cursor:pointer;padding:15px 16px;font-family:var(--mono);font-size:12px;color:var(--fg);text-align:left;transition:.15s}
@@ -209,8 +265,8 @@ form.survey h4{font-size:19px;margin:0 0 16px;font-weight:600}
   <div class="ticks"><i></i><i></i><i></i><i></i></div>
   <h1>취향은<br>옮는다</h1>
   <div class="c tl"><p class="k">온라인 전시</p><p class="artist">기획 이시윤</p></div>
-  <div class="c tr"><p class="k">작품 5 + 1</p><p class="artist">관람객 참여형</p></div>
-  <div class="c bl"><p class="epi">님만 님이 아니라 기룬 것은 다 님이다.</p><p class="src">한용운, 「군말」, 『님의 침묵』, 1926</p></div>
+  <div class="c tr"><p class="k" id="groupTag">작품 5 + 1</p><button class="btn ghost" style="font-size:11px;padding:6px 10px" onclick="openGuide()">교실에서 함께 보기</button></div>
+  <div class="c bl"><p class="epi">님은 내가 사랑할 뿐 아니라 나를 사랑하나니라.</p><p class="src">한용운, 「군말」, 『님의 침묵』, 1926</p></div>
   <div class="c br"><button class="btn" onclick="step(1)">입장 →</button><div class="credit" id="heroCredit"></div></div>
 </header>
 
@@ -218,17 +274,17 @@ form.survey h4{font-size:19px;margin:0 0 16px;font-weight:600}
 <section class="room" id="intro" data-name="서문">
   <div class="scroll"><div class="center">
     <p class="k" style="text-align:center">서문</p>
-    <h2>이것은 온전히<br>나의 ‘것’일까요?</h2>
-    <p>무언가를 좋아하는 사람의 모습은 멋있습니다. 그런 사람 곁에 있으면 나도 어느새 그것에 마음이 갑니다. 취향은 그렇게 옮습니다.</p>
-    <p>윌리엄 제임스는 내가 ‘내 것’이라 부르는 모든 것이 곧 나라고 했습니다. 그렇다면 좋아하는 것이 생기는 일은 나의 범위가 넓어지는 일이자, 다른 사람과의 경계가 허물어지는 일입니다.</p>
-    <p>부제로 쓴 한용운의 「군말」에는 “님은 내가 사랑할 뿐 아니라 나를 사랑하나니라”라는 구절도 있습니다. 이 영향이 한쪽으로만 흐르지 않는다는 말처럼 느껴집니다.</p>
-    <p class="sub">입구의 배경 영상은 메트로놈 동조화 실험입니다. 제각각 흔들리던 메트로놈도 같은 판 위에 함께 올려 두면 결국 박자가 맞춰집니다. 누가 영향을 주고 누가 받는지는 모호합니다.</p>
-    <p class="sub">전시한 작품들은 대부분 평면이 아니라 공간과 참여로 이루어진 작품이고, 주제도 추상적입니다. 이를 효과적으로 전달하고, 우리가 서로 연결되어 있다는 것을 직접 실감할 수 있도록 관람객이 참여하는 웹사이트 형식을 택했습니다. 사이트는 AI와 함께 코드를 만드는 바이브 코딩으로 제작했습니다.</p>
-    <p class="note">각 작품의 체험과 아래 설문은 다른 관람객과 공유되며, 마지막 페이지에서 하나로 모입니다.</p>
+    <h2>나를 이루는 것들은,<br>정말 나만의 것일까요?</h2>
+    <p>무언가를 좋아하는 사람의 모습은 참 멋있습니다. 그런 사람 곁에 있으면 나도 어느새 그것에 마음이 가고, 취향은 그렇게 옮습니다. 부제로 쓴 한용운의 「군말」 구절처럼, 이 영향은 한쪽으로만 흐르지도 않습니다.</p>
+    <p>비슷한 맥락에서 윌리엄 제임스는 내가 ‘내 것’이라 부르는 모든 것이 곧 나라고 했습니다. 그렇다면 좋아하는 것이 생기는 일은 나의 범위가 넓어지는 일이자, 다른 사람과의 경계가 허물어지는 일일 것입니다.</p>
+    <p class="faint">입구의 배경 영상은 메트로놈 동조화 실험입니다. 제각각 흔들리던 메트로놈들은 시간이 지나면 결국 박자가 맞춰집니다. 누가 누구에게 영향을 주고받았는지는 딱 잘라 말하기 어렵습니다.</p>
+    <p class="faint">여기 모은 작품들은 대부분 평면이 아니라 공간과 관객의 참여로 완성됩니다. 그래서 더 나은 관람을 위해 웹사이트로 제시했습니다. 서로 연결되어 있다는 것을 화면 위에서 직접 실감하기 위해서이기도 합니다. 사이트는 AI와 대화하며 코드를 짜는 바이브 코딩으로 만들었습니다.</p>
+    <p class="faint">설문과 각 작품의 체험은 익명으로 다른 관람객과 공유됩니다.</p>
     <form class="survey" id="survey" autocomplete="off">
       <h4>좋아하는 것 하나</h4>
-      <div class="field"><label for="f-item">무엇</label><input id="f-item" maxlength="30" required placeholder="아무거나 하나"><div class="sugg" data-for="f-item"></div></div>
-      <div class="field"><label for="f-why">왜</label><textarea id="f-why" maxlength="80" required placeholder="짧게"></textarea><div class="sugg" data-for="f-why"></div></div>
+      <div class="field"><label for="f-item">무엇을 좋아하나요?</label><input id="f-item" maxlength="30" required placeholder="아무거나 하나"><div class="sugg" data-for="f-item"></div></div>
+      <div class="field"><label for="f-why">왜요?</label><textarea id="f-why" maxlength="80" required placeholder="짧게"></textarea><div class="sugg" data-for="f-why"></div></div>
+      <div class="field"><label for="f-who">요즘 당신에게 영향을 주는 사람은 어떤 사람인가요? <span style="color:var(--fg3)">(선택)</span></label><input id="f-who" maxlength="40" placeholder="예: 나에게 노래를 알려주는 친구"></div>
       <button class="btn" type="submit">남기고 입장 →</button>
       <p class="note" style="margin:12px 0 0">응답은 이름 없이 저장되며, 비슷한 응답끼리 묶기 위해 AI(Google Gemini)에 전달됩니다.</p>
     </form>
@@ -237,63 +293,166 @@ form.survey h4{font-size:19px;margin:0 0 16px;font-weight:600}
 </section>
 
 <!-- ========== 1 ========== -->
-<section class="room hud" id="pulse" data-name="Pulse Room">
-  <div class="stage"><canvas id="pulseCv" data-fill></canvas></div>
-  <div class="ticks"><i></i><i></i><i></i><i></i></div>
-  <div class="c tl"><div class="no">01</div><h2>Pulse Room</h2><p class="artist">라파엘 로사노-헤머, 2006</p></div>
-  <div class="c tr"><button class="thumb" data-orig="pulse"></button><div class="card spec"><div><span>재료</span><span>백열전구, 심박 센서, 컴퓨터</span></div><div><span>크기</span><span>가변</span></div></div></div>
-  <div class="c bl card"><p class="k">작품</p><p class="about">천장에 수백 개의 전구가 매달린 방. 센서를 잡으면 내 심장박동이 전구 하나의 깜빡임이 되고, 다음 사람이 오면 한 칸씩 밀려나다 사라진다.</p><p class="intent">가장 개인적인 것이 내 바깥에 놓이는 장면. 좋아하는 것이 생기는 일도 나의 일부가 바깥에 놓이는 일이다.</p></div>
-  <div class="c br card"><p class="how">맥박에 맞춰 5번 누르면 맨 앞 전구에 당신의 박동이 들어갑니다.<br>→ 마지막: 점이 깜빡이는 속도</p><div class="ctrl"><span id="pulseInfo"></span><button class="btn" id="pulseBtn">맥박에 맞춰 누르기</button></div></div>
+<section class="room work" id="pulse" data-name="Pulse Room">
+  <div class="side">
+    <div class="no">01</div><h2>Pulse Room</h2><p class="artist">라파엘 로사노-헤머, 2006</p>
+    <div class="media" data-media="pulse"></div>
+    <p class="spec1">백열전구, 전압 조절기, 심박 센서, 컴퓨터, 금속 구조물 · 가변 크기 · 뉴욕 현대미술관(MoMA) 등 소장</p>
+    <p class="k">작품</p>
+    <div class="about">
+      <p>어두운 방 천장에 백열전구 수백 개가 격자로 매달려 있습니다. 입구 쪽 센서를 두 손으로 잡으면 그 사람의 심장박동이 측정되고, 바로 앞의 전구 하나가 그 박동에 맞춰 깜빡이기 시작합니다.</p>
+      <p>다음 사람이 센서를 잡으면 새 박동이 첫 전구에 들어가고, 앞선 박동들은 한 칸씩 밀려납니다. 가장 오래된 박동은 결국 방에서 사라집니다. 방에는 항상 최근에 다녀간 사람들의 박동이 제각각의 박자로 함께 깜빡입니다.</p>
+      <p>2006년 멕시코 푸에블라의 옛 방직 공장에서 처음 선보였고, 2007년 베니스 비엔날레 멕시코관에 출품됐습니다. 평소에는 보이지 않는 심장박동을 공공의 빛으로 바꾸어 모르는 사람들 사이의 개인을 보여 줍니다. 밀려나다 사라지는 구조 때문에 죽음을 떠올리게 하는 작품(메멘토 모리)으로도 읽힙니다.</p>
+    </div>
+    <p class="k">이 전시에서</p>
+    <div class="why">
+      <p>심장박동은 내 몸에서 가장 나의 것인 정보입니다. 그런데 이 방에서는 그것이 내 몸을 떠나 전구로 옮겨 가고, 내가 방을 나간 뒤에도 모르는 사람의 박동 옆에서 계속 깜빡입니다.</p>
+      <p>이 방은 한 사람의 박동으로 완성되지 않습니다. 내 박동과 모르는 사람들의 박동이 모여서야 하나의 작품이 됩니다. 가장 사적인 것도 내 바깥에서 다른 사람의 것과 함께 무언가를 이룬다는 것, 전시의 첫 장면으로 이 작품을 두었습니다.</p>
+    </div>
+    <p class="q">이 빛은 누구의 심장박동일까요?</p>
+    <p class="k">체험</p>
+    <p class="how">손목에 손가락을 대고, 느껴지는 맥박에 맞춰 버튼을 다섯 번 누르세요. 화면의 불빛 하나하나는 이 전시를 다녀간 관람객의 박동이고, 왼쪽 위가 가장 최근입니다.</p>
+  </div>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="pulseCv" data-fill></canvas>
+    <div class="ctrlbar"><span id="pulseInfo"></span><button class="btn" id="pulseBtn">맥박에 맞춰 누르기</button></div></div>
 </section>
 
 <!-- ========== 2 ========== -->
-<section class="room hud" id="oblit" data-name="The Obliteration Room">
-  <div class="stage"><canvas id="oblitCv" data-fill></canvas></div>
-  <div class="ticks"><i></i><i></i><i></i><i></i></div>
-  <div class="c tl card"><div class="no">02</div><h2>The Obliteration Room</h2><p class="artist">쿠사마 야요이, 2002–</p></div>
-  <div class="c tr"><button class="thumb" data-orig="oblit"></button><div class="card spec"><div><span>재료</span><span>흰 가구, 원형 스티커</span></div><div><span>소장</span><span>퀸즐랜드 미술관(QAGOMA)</span></div></div></div>
-  <div class="c bl card"><p class="k">작품</p><p class="about">온통 하얀 거실에 관람객이 색 스티커를 붙인다. 시간이 지나면 방은 수만 개의 점으로 덮인다. 쿠사마는 점으로 경계를 지우는 것을 ‘자기 소멸’이라 불렀다.</p><p class="intent">방은 다녀간 사람들 모두가 만든다. 한 사람의 취향도 그렇게 쌓인다.</p></div>
-  <div class="c br card"><p class="how">색을 고르고 방을 누르면 스티커가 붙습니다.<br>→ 마지막: 가장 많이 붙인 색이 점의 색</p><div class="ctrl"><span id="oblitCount"></span><div class="swatches" id="swatches"></div></div></div>
+<section class="room work" id="oblit" data-name="The Obliteration Room">
+  <div class="side">
+    <div class="no">02</div><h2>The Obliteration Room</h2><p class="artist">쿠사마 야요이, 2002–</p>
+    <div class="media" data-media="oblit"></div>
+    <p class="spec1">가구, 흰 페인트, 원형 스티커 · 가변 크기 · 퀸즐랜드 미술관·현대미술관(QAGOMA) 소장</p>
+    <p class="k">작품</p>
+    <div class="about">
+      <p>가구와 소품까지 전부 하얗게 칠한 가정집 거실입니다. 관람객은 입구에서 색색의 원형 스티커를 받아 방 안 어디에든 붙입니다. 전시가 이어지면 수십만 개의 점이 쌓여 하얀 방은 원래 모습을 알아보기 어렵게 됩니다.</p>
+      <p>2002년 호주 퀸즐랜드 미술관의 아시아태평양 트리엔날레 어린이 프로그램으로 처음 만들어졌고, 이후 여러 나라에서 다시 열렸습니다.</p>
+      <p>쿠사마는 어릴 때부터 세상과 자기 몸까지 점으로 덮여 보이는 환각을 겪었습니다. 1960년대에는 사람들의 몸에 직접 점을 찍는 퍼포먼스를 하며, 점으로 나와 주변의 경계를 지우는 것을 ‘자기 소멸(self-obliteration)’이라고 불렀습니다.</p>
+    </div>
+    <p class="k">이 전시에서</p>
+    <div class="why">
+      <p>쿠사마의 점은 원래 방이 아니라 사람의 몸 위에 찍혔습니다. 나를 덮어 경계를 지우던 그 점을, 이 방에서는 수많은 관람객이 함께 찍습니다.</p>
+      <p>앞의 방에서 내 박동은 전구 하나로 따로 남아 있었습니다. 이 방에서는 내가 붙인 점과 남이 붙인 점을 더 이상 구분할 수 없습니다. 그런데도 방은 분명히 바뀌었고, 그 변화는 누구 한 사람의 것이 아닙니다. 나를 이루는 것도 이렇게 여러 사람의 손이 함께 만든 것이라고 보았습니다.</p>
+    </div>
+    <p class="q">이 방은 누가 만들었을까요?</p>
+    <p class="k">체험</p>
+    <p class="how">아래에서 색을 고르고, 방 안 아무 곳이나 눌러 스티커를 붙이세요. 화면의 점들은 모두 이 전시를 다녀간 관람객이 붙인 것입니다.</p>
+  </div>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="oblitCv" data-fill></canvas>
+    <div class="ctrlbar"><span id="oblitCount"></span><div class="swatches" id="swatches"></div></div></div>
 </section>
 
 <!-- ========== 3 ========== -->
-<section class="room hud" id="whanki" data-name="어디서 무엇이 되어 다시 만나랴">
-  <div class="stage"><canvas id="whankiCv" data-fill></canvas></div>
-  <div class="ticks"><i></i><i></i><i></i><i></i></div>
-  <div class="c tl card"><div class="no">03</div><h2>어디서 무엇이 되어<br>다시 만나랴</h2><p class="artist">김환기, 1970</p></div>
-  <div class="c tr"><button class="thumb" data-orig="whanki"></button><div class="card spec"><div><span>재료</span><span>캔버스에 유채, 236 × 172 cm</span></div><div><span>소장</span><span>개인 소장</span></div></div></div>
-  <div class="c bl card"><p class="k">작품</p><p class="about">뉴욕 시절, 고국과 그리운 사람들을 떠올리며 화면 전체를 점으로 채운 점화. 점의 둘레를 여러 번 둘러 색이 번지게 했다. 제목은 친구 김광섭의 시 「저녁에」의 마지막 구절이다.</p><p class="intent">점 하나가 그리운 것 하나. ‘기룬 것은 다 님이다’가 그림이 된 것으로 보았다.</p></div>
-  <div class="c br card"><p class="how">누르고 있는 동안 점이 번집니다. 손을 떼면 다른 관람객의 점들 사이에 남습니다.<br>→ 마지막: 점이 번지는 크기</p><div class="ctrl"><span id="inkInfo"></span></div></div>
+<section class="room work" id="whanki" data-name="어디서 무엇이 되어 다시 만나랴">
+  <div class="side">
+    <div class="no">03</div><h2>어디서 무엇이 되어 다시 만나랴</h2><p class="artist">김환기, 1970</p>
+    <div class="media" data-media="whanki"></div>
+    <p class="spec1">캔버스에 유채 · 236 × 172 cm · 개인 소장 · 제1회 한국미술대상전 대상</p>
+    <p class="k">작품</p>
+    <div class="about">
+      <p>김환기는 1963년 상파울루 비엔날레 참가를 계기로 뉴욕에 자리를 잡았습니다. 뉴욕 시절 그는 화면 전체를 작은 점으로 채우는 ‘전면 점화’를 시작했고, 이 작품은 그 초기 대표작입니다.</p>
+      <p>점 하나를 찍고 그 둘레를 네모 칸으로 여러 번 둘러싸는 방식으로 그렸습니다. 묽은 물감이 천에 스며 번지면서, 같은 파랑이라도 점마다 색과 깊이가 조금씩 다릅니다. 그는 일기에 “실로 오만가지를 생각하며 점을 찍어간다”고 적었고, 고국의 자연과 떠나온 가족, 친구들을 떠올리며 점을 찍었다고 여러 번 남겼습니다.</p>
+      <p>제목은 친구인 시인 김광섭의 시 「저녁에」의 마지막 구절에서 가져왔습니다. 1970년 서울에서 열린 제1회 한국미술대상전에서 대상을 받았습니다.</p>
+    </div>
+    <p class="k">이 전시에서</p>
+    <div class="why">
+      <p>앞의 방과 같은 점이지만, 쿠사마의 점이 나를 지우는 점이었다면 김환기의 점은 그리운 누군가로 채우는 점입니다. 한 사람의 화면이 그가 그리워한 사람과 풍경들로 마지막 구석까지 채워져 있습니다. 「군말」의 “기룬 것은 다 님이다”가 그림이 된 모습으로 보았습니다.</p>
+      <p>이 그림은 그 자체로도 여러 사람에게서 옮아 온 것입니다. 제목은 친구의 시에서 왔고, 점화라는 방식도 뉴욕에서 서구 작가들을 보고 배우며 다다른 것입니다. 내 것이라고 부르는 것 안에 이미 다른 사람들이 들어와 있다는 것을 보여 주고, 다음 작품의 애도로 넘어가는 다리가 되도록 이 그림을 두었습니다.</p>
+    </div>
+    <p class="q">이 점들은 누구일까요?</p>
+    <p class="k">체험</p>
+    <p class="how">화면을 누르고 있는 동안 점의 둘레가 번져 나갑니다. 손을 떼면 그 점이 다른 관람객의 점들 사이에 남습니다.</p>
+  </div>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="whankiCv" data-fill></canvas>
+    <div class="ctrlbar"><span id="inkInfo">누르고 있기</span><span></span></div></div>
 </section>
 
 <!-- ========== 4 ========== -->
-<section class="room hud" id="fgt" data-name="Untitled (Portrait of Ross in L.A.)">
-  <div class="stage"><canvas id="fgtCv" data-fill></canvas></div>
-  <div class="ticks"><i></i><i></i><i></i><i></i></div>
-  <div class="c tl"><div class="no">04</div><h2>“Untitled”<br>(Portrait of Ross in L.A.)</h2><p class="artist">펠릭스 곤잘레스-토레스, 1991</p></div>
-  <div class="c tr"><button class="thumb" data-orig="fgt"></button><div class="card spec"><div><span>재료</span><span>포장 사탕, 이상적 무게 175 lb</span></div><div><span>소장</span><span>시카고 미술관</span></div></div></div>
-  <div class="c bl card"><p class="k">작품</p><p class="about">에이즈로 떠난 연인 로스의 건강했던 시절 몸무게만큼 쌓은 사탕. 관람객이 하나씩 가져가면 줄어들고, 미술관이 다시 채운다.</p><p class="intent">앞의 작품들과 방향이 반대다. 다른 사람의 일부가 나에게 들어온다.</p></div>
-  <div class="c br card"><p class="how">사탕의 색은 다른 관람객이 고른 스티커 색입니다.<br>→ 마지막: 가져간 색이 당신의 점에 섞임</p><div class="ctrl"><span id="candyInfo"></span><button class="btn" id="candyBtn">하나 가져가기</button></div></div>
+<section class="room work" id="fgt" data-name="Untitled (Portrait of Ross in L.A.)">
+  <div class="side">
+    <div class="no">04</div><h2>“Untitled” (Portrait of Ross in L.A.)</h2><p class="artist">펠릭스 곤잘레스-토레스, 1991</p>
+    <div class="media" data-media="fgt"></div>
+    <p class="spec1">색색의 포장지로 싼 사탕, 무한 공급 · 이상적 무게 175파운드(약 79kg) · 시카고 미술관 소장</p>
+    <p class="k">작품</p>
+    <div class="about">
+      <p>전시장 한쪽에 색색의 포장 사탕이 쌓여 있습니다. 사탕의 이상적인 무게는 175파운드로, 작가의 연인 로스 레이콕이 병들기 전 몸무게입니다. 로스는 1991년 에이즈 합병증으로 세상을 떠났고, 작가 자신도 1996년 같은 병으로 세상을 떠났습니다.</p>
+      <p>관람객은 사탕을 하나씩 가져갈 수 있습니다. 더미가 줄어드는 모습은 병으로 야위어 간 몸을 떠올리게 합니다. 미술관은 더미가 줄면 사탕을 다시 채우도록 되어 있어, 작품은 사라지지 않고 계속 줄었다가 채워집니다.</p>
+      <p>1980–90년대 미국의 에이즈 위기 속에서 만들어진, 사랑과 상실, 애도에 관한 작품입니다. 작가는 연인의 모습을 그리지 않고, 몸무게와 달콤한 사탕으로 ‘초상’을 만들었습니다.</p>
+    </div>
+    <p class="k">이 전시에서</p>
+    <div class="why">
+      <p>앞의 작품들에서는 나에게서 무언가가 바깥으로 나갔습니다. 이 작품에서는 방향이 반대입니다. 로스를 모르는 관람객이 그의 몸무게에서 사탕 하나를 가져가 입에 넣습니다. 한 사람의 애도가 그 사람 안에 갇히지 않고, 모르는 사람들에게 조금씩 옮겨 갑니다.</p>
+      <p>물론 관람객의 마음이 작가의 슬픔과 같아지는 것은 아닙니다. 그래도 사탕을 가져간 순간부터 그 슬픔을 작가만의 것이라고 딱 잘라 말하기는 어려워집니다. 사탕은 계속 바뀌는데도 작품은 여전히 ‘로스의 초상’입니다. 누군가를 이루는 것이 정해진 사탕이 아니라 그 사탕을 주고받는 관계라는 것도 보여 줍니다.</p>
+    </div>
+    <p class="q">이 슬픔은 누구의 것일까요?</p>
+    <p class="k">체험</p>
+    <p class="how">‘하나 가져가기’를 누르세요. 사탕의 색은 다른 관람객이 2번 방에서 고른 스티커 색이고, 가져간 수는 모든 관람객의 기록을 합친 것입니다.</p>
+  </div>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="fgtCv" data-fill></canvas>
+    <div class="ctrlbar"><span id="candyInfo"></span><button class="btn" id="candyBtn">하나 가져가기</button></div></div>
 </section>
 
 <!-- ========== 5 ========== -->
-<section class="room hud" id="rope" data-name="Art/Life: One Year Performance">
-  <div class="stage"><canvas id="ropeCv" data-fill></canvas></div>
-  <div class="ticks"><i></i><i></i><i></i><i></i></div>
-  <div class="c tl"><div class="no">05</div><h2>Art/Life:<br>One Year Performance</h2><p class="artist">테칭 시에 · 린다 몬타노, 1983–1984</p></div>
-  <div class="c tr"><button class="thumb" data-orig="rope"></button><div class="card spec"><div><span>기간</span><span>1983.7.4 – 1984.7.4</span></div><div><span>재료</span><span>줄 약 2.4 m, 사진 기록</span></div></div></div>
-  <div class="c bl card"><p class="k">작품</p><p class="about">두 작가가 2.4m 줄로 허리를 묶고 1년을 지냈다. 규칙은 늘 같은 방에 있을 것, 서로의 몸에 닿지 않을 것. 두 사람은 그 1년이 매우 힘들었다고 돌아보았다.</p><p class="intent">나와 다른 사람 사이의 경계가 실제 줄로 나타난다. 묶여 있어도 하나가 되지는 않는다.</p></div>
-  <div class="c br card"><p class="how">움직이면 ‘너’가 줄 길이만큼 따라오고, 일정 거리 안으로는 들어오지 않습니다.<br>→ 마지막: 점을 잇는 선</p><div class="ctrl"><span id="ropeInfo"></span></div></div>
+<section class="room work" id="rope" data-name="Art/Life: One Year Performance">
+  <div class="side">
+    <div class="no">05</div><h2>Art/Life: One Year Performance 1983–1984</h2><p class="artist">테칭 시에 · 린다 몬타노</p>
+    <div class="media" data-media="rope"></div>
+    <p class="spec1">1983년 7월 4일 오후 6시 – 1984년 7월 4일 오후 6시 · 길이 8피트(약 2.4m) 밧줄 · 매일의 사진과 대화 녹음으로 기록 · 흔히 〈Rope Piece〉로 불림</p>
+    <p class="k">작품</p>
+    <div class="about">
+      <p>대만 출신의 테칭 시에는 1978년부터 1년 단위의 퍼포먼스를 이어 온 작가입니다. 예술을 삶과 따로 하지 않기 위해, 삶 전체를 규칙 아래 두고 1년을 살아냈습니다.</p>
+      <p>이 작품에서 그는 퍼포먼스 작가 린다 몬타노와 허리를 밧줄로 묶고 1년을 지냈습니다. 규칙은 1년 동안 함께 있고 절대 혼자 있지 않을 것, 실내에서는 같은 방에 있을 것, 그리고 서로의 몸에 닿지 않을 것이었습니다. 두 사람은 몇 발짝 떨어진 따로의 침대에서 잤고, 매일 사진을 찍었습니다.</p>
+      <p>언제나 붙어 있어야 하는 1년은 쉽지 않았습니다. 몬타노는 나중에 두 사람이 말을 거의 하지 않게 됐다고 돌아보았습니다. 함께 있음의 강제, 사생활과 자유의 한계를 시험한 작품입니다.</p>
+    </div>
+    <p class="k">이 전시에서</p>
+    <div class="why">
+      <p>두 사람은 1년 내내 묶여 있었지만 하나가 되지 않았고, 닿지도 않았습니다.</p>
+      <p>줄은 두 사람을 떼어 놓는 선이면서 동시에 묶어 두는 선입니다. 줄을 풀어도 그 1년은 어느 한 사람만의 것이 될 수 없습니다. 가까이 붙어 있다고 같은 사람이 되는 것도 아니고, 떨어져 있다고 남이 되는 것도 아닙니다. 앞의 작품들이 경계가 흐려지는 쪽으로 왔다면, 이 작품은 그래도 선이 남아 있다는 것을 보여 줍니다.</p>
+    </div>
+    <p class="q">줄은 가르는 선일까요, 잇는 선일까요?</p>
+    <p class="k">체험</p>
+    <p class="how">화면 위에서 움직여 보세요. ‘너’는 줄 길이만큼 따라오지만, 일정 거리 안으로는 들어오지 않습니다.</p>
+  </div>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="ropeCv" data-fill></canvas>
+    <div class="ctrlbar"><span id="ropeInfo"></span><span></span></div></div>
+</section>
+
+<!-- ========== 받은 취향 (전체 결과 전에 반드시 한 명) ========== -->
+<section class="room" id="gift" data-name="받은 취향">
+  <div class="scroll"><div class="center" style="max-width:620px">
+    <p class="k" style="text-align:center">전체 결과를 보기 전에</p>
+    <h2 style="margin-bottom:10px">누군가의 취향이<br>당신에게 옮아 왔습니다</h2>
+    <p class="note" style="text-align:center;margin-bottom:26px">이 전시를 다녀간 관람객 중 한 명을 무작위로 골랐습니다. 이 사람의 취향에 옮아 보면 어떨까요?<br>아래는 이 사람이 좋아하는 것과, 이 전시에 남긴 박동, 스티커, 점, 사탕입니다.</p>
+    <div id="giftBody">
+      <div class="giftcard">
+        <canvas id="giftCv" data-fill></canvas>
+        <div class="giftinfo">
+          <p class="k">이 사람이 좋아하는 것</p>
+          <div class="gitem" id="gItem">…</div>
+          <p class="gwhy" id="gWhy"></p>
+          <p class="gwho" id="gWho"></p>
+        </div>
+      </div>
+      <p class="k" style="margin-top:26px">이 사람이 전시에 남긴 것</p>
+      <div class="glog" id="gLog"></div>
+      <div class="acts" id="gActs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px"></div>
+    </div>
+    <div style="margin-top:34px;text-align:center"><button class="btn" id="giftGo">전체 결과 보기 →</button></div>
+  </div></div>
 </section>
 
 <!-- ========== 마지막 ========== -->
 <section class="room hud" id="final" data-name="옮은 점들">
   <div class="stage"><canvas id="artCv" data-fill></canvas><div class="tip" id="artTip"></div></div>
   <div class="ticks"><i></i><i></i><i></i><i></i></div>
-  <div class="c tl card"><div class="no">06</div><h2>옮은 점들</h2><p class="about" style="margin:6px 0 0">관람객 한 사람이 점 하나.<br>색 = 스티커 · 깜빡임 = 맥박 · 번짐 = 김환기<br>섞인 색 = 사탕 · 가까이 = 비슷한 응답</p></div>
+  <div class="c tl card"><div class="no">06</div><h2>옮은 점들</h2>
+    <p class="about" style="margin:6px 0 0">이 화면의 점 하나는 이 전시를 다녀간 한 사람입니다. 점의 색은 그 사람이 가장 많이 붙인 스티커 색, 깜빡임은 마지막으로 남긴 맥박, 번짐은 마지막으로 찍은 점에서 왔습니다. 응답이 비슷한 사람끼리는 가까이 놓입니다.</p>
+    <p class="about" style="margin:8px 0 0">어떤 점의 색에는 다른 사람이 고른 색이 섞여 있고, 어떤 점들은 같은 박자로 깜빡입니다.</p>
+    <p class="q" style="margin:12px 0 0">당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?</p></div>
   <div class="c tr card"><p class="statline" id="statL"></p><p class="statline" id="statR" style="color:var(--fg3)"></p></div>
   <div class="c bl card panel" id="panel"><p class="hint">점을 누르면 그 사람이 좋아하는 것이 보입니다.</p></div>
-  <div class="c br card"><p class="how">나도 좋아해요 → 줄로 이어지고 박자가 맞춰짐<br>관심이 생겼어요 → 그 색이 내 점으로 옮아 옴</p><div class="ctrl"><button class="btn" id="randBtn">누군가의 취향 받아 보기</button></div>
+  <div class="c br card"><p class="how">나도 좋아해요: 두 점이 줄로 이어지고 박자가 서서히 맞춰집니다.<br>관심이 생겼어요: 그 점의 색이 당신의 점으로 옮아 옵니다.</p>
+    <div class="ctrl"><button class="btn ghost" id="circleBtn">나의 동심원 만들기</button><button class="btn" id="randBtn">누군가의 취향 받아 보기</button></div>
     <details style="margin-top:12px"><summary class="note" style="cursor:pointer;text-align:right">크레딧</summary><div class="credits" style="margin-top:8px">
       라파엘 로사노-헤머, 〈Pulse Room〉, 2006 · 쿠사마 야요이, 〈The Obliteration Room〉, 2002– · 김환기, 〈어디서 무엇이 되어 다시 만나랴〉, 1970 · 펠릭스 곤잘레스-토레스, 〈“Untitled” (Portrait of Ross in L.A.)〉, 1991 · 테칭 시에·린다 몬타노, 〈Art/Life: One Year Performance 1983–1984〉<br>
       배경 영상: 메트로놈 동조화 실험, 사이타마대학 이케구치 연구실 · 인용: 한용운, 「군말」(1926) · 윌리엄 제임스, 『심리학의 원리』(1890)<br>
@@ -302,6 +461,33 @@ form.survey h4{font-size:19px;margin:0 0 16px;font-weight:600}
   </div>
 </section>
 
+<!-- ========== 나의 동심원 · 교실 활용 ========== -->
+<div id="ov" class="ov">
+  <button class="btn ghost x" onclick="closeOv()">닫기 ✕</button>
+  <div class="ovbox">
+    <div id="ovCircle">
+      <p class="k">나의 동심원</p>
+      <h2 style="margin-bottom:6px">나의 경계는 어디까지 번졌을까요</h2>
+      <p class="note" style="margin-bottom:14px">가운데의 ‘나’에서 바깥으로, 내가 좋아하는 것과 나에게 옮아 온 것, 나에게서 옮아 간 것을 그렸습니다. 이미지로 저장해 인쇄하면 빈 칸에 친구의 이름을 직접 이어 쓸 수 있습니다.</p>
+      <canvas id="circleCv" width="1080" height="1350"></canvas>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn" id="circleDl" download="나의-동심원.png">이미지로 저장</a><button class="btn ghost" onclick="openGuide()">교실에서 이렇게 써 보세요</button></div>
+    </div>
+    <div id="ovGuide" hidden>
+      <p class="k">교실에서 함께 보기</p>
+      <h2 style="margin-bottom:14px">수업에서 이렇게 써 보세요</h2>
+      <ol class="guide">
+        <li><b>반 주소 만들기.</b> 사이트 주소 뒤에 <code id="gEx">?반=우리반</code>을 붙여 나누어 주세요. 그 주소로 들어온 학생들의 설문과 체험 기록은 그 반끼리만 모입니다. 마지막 페이지가 우리 반의 판이 됩니다.</li>
+        <li><b>관람.</b> 각자 휴대폰으로 설문부터 마지막 페이지까지 봅니다. 무작위로 받은 친구의 취향은 누구의 것인지 모르는 채로 만납니다.</li>
+        <li><b>나의 동심원.</b> 마지막 페이지의 ‘나의 동심원 만들기’로 이미지를 저장해 인쇄합니다. 바깥 빈 칸에 나와 같은 것을 좋아하거나 관심이 가는 친구의 이름을 적습니다.</li>
+        <li><b>흰 전지 판.</b> 교실 벽에 흰 전지를 걸고, 각자 좋아하는 것을 적은 색 스티커를 붙입니다. 같은 것을 좋아하거나 관심이 가는 것끼리 털실로 잇습니다.</li>
+        <li><b>함께 이야기하기.</b> 친구와 이어진 선은 무엇 때문에 생겼나요? 아무와도 이어지지 않은 점은 나와 상관없는 점일까요? 내가 좋아하는 것 중 누구에게서 옮아 온 것이 있나요?</li>
+      </ol>
+      <p class="note">초등학생과 함께 볼 때: 4번 작품은 ‘보고 싶은 사람을 기억하려고 쌓은 사탕’ 정도로 먼저 소개하고, 원래 맥락은 교사가 상황에 맞게 덧붙여 주세요.</p>
+      <div style="margin-top:14px"><button class="btn ghost" id="guideBack" onclick="openCircle()" hidden>← 나의 동심원으로</button></div>
+    </div>
+  </div>
+</div>
+
 <div id="lb"><button class="btn ghost x" id="lbX">닫기 ✕</button><div class="box" id="lbBox"></div></div>
 <div id="pager">
   <button id="prevBtn" aria-label="이전">← <span class="nm" id="prevName"></span></button>
@@ -309,6 +495,7 @@ form.survey h4{font-size:19px;margin:0 0 16px;font-weight:600}
 </div>
 <span id="where" hidden></span>
 <div class="toast" id="toast"></div>
+
 <script>
 /* ---------- 유틸 ---------- */
 const $ = s => document.querySelector(s);
@@ -335,6 +522,8 @@ const mix = (a, b, t) => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t);
 const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
 
 /* ---------- 관람객 ID: 모든 기록에 붙어 마지막 페이지에서 한 사람으로 모인다 ---------- */
+/* 반별 판: 주소 뒤에 ?반=이름 을 붙이면 그 반의 기록끼리만 모인다 */
+const GROUP = (() => { try { const q = new URLSearchParams(location.search); return (q.get("반") || q.get("g") || "").trim().slice(0, 20).replace(/[<>"']/g, ""); } catch(e) { return ""; } })();
 let VID = LS.get("tp_vid", null); if (!VID) { VID = uid(); LS.set("tp_vid", VID); }
 
 /* ---------- 데이터: 구글 시트(Apps Script) 또는 미리보기용 로컬 저장 ---------- */
@@ -343,19 +532,20 @@ const store = {
   onChange(f){ this.listeners.push(f); },
   emit(){ this.listeners.forEach(f => { try { f(); } catch(e){ console.error(e); } }); },
   async load(){
-    if (!SCRIPT_URL) { this.rows = LS.get("tp_local_rows", []); this.ready = true; this.emit(); return; }
+    const mine = r => (r.g || "") === GROUP;
+    if (!SCRIPT_URL) { this.rows = LS.get("tp_local_rows", []).filter(mine); this.ready = true; this.emit(); return; }
     try {
       const j = await (await fetch(SCRIPT_URL + "?t=" + Date.now())).json();
       const pending = LS.get("tp_pending", []), ids = new Set((j.rows || []).map(x => x.id));
-      this.rows = (j.rows || []).concat(pending.filter(p => !ids.has(p.id)));
+      this.rows = (j.rows || []).concat(pending.filter(p => !ids.has(p.id))).filter(mine);
       LS.set("tp_pending", pending.filter(p => !ids.has(p.id) && Date.now() - p.t < 6e5));
     } catch(e) { console.warn("불러오기 실패", e); }
     this.ready = true; this.emit();
   },
   add(kind, data){
-    const row = Object.assign({}, data, { id: uid(), kind, vid: VID, t: Date.now() });
+    const row = Object.assign({}, data, { id: uid(), kind, vid: VID, t: Date.now() }, GROUP ? { g: GROUP } : {});
     this.rows.push(row);
-    if (!SCRIPT_URL) LS.set("tp_local_rows", this.rows.slice(-4000));
+    if (!SCRIPT_URL) { const all = LS.get("tp_local_rows", []); all.push(row); LS.set("tp_local_rows", all.slice(-4000)); }
     else {
       const p = LS.get("tp_pending", []); p.push(row); LS.set("tp_pending", p.slice(-200));
       fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) }).catch(() => {});
@@ -380,16 +570,17 @@ function openOrig(key){
 }
 function closeOrig(){ $("#lb").classList.remove("on"); $("#lbBox").textContent = ""; }
 function renderMedia(){
-  $$("[data-orig]").forEach(btn => {
-    const key = btn.dataset.orig, { id, imgs } = mediaParts(key); btn.textContent = "";
-    const src = imgs[0] || (id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "");
-    if (src) { const im = document.createElement("img"); im.src = src; im.alt = ""; im.loading = "lazy"; btn.appendChild(im); }
-    else { const ph = document.createElement("span"); ph.className = "ph"; ph.textContent = "원작 이미지 자리"; btn.appendChild(ph); }
-    const l = document.createElement("span"); l.className = "l"; l.textContent = (id ? "▶ 원작 영상 보기" : "원작 보기") + " ↗"; btn.appendChild(l);
-    btn.onclick = () => openOrig(key);
+  $$("[data-media]").forEach(box => {
+    const key = box.dataset.media, { m, id, imgs } = mediaParts(key); box.textContent = "";
+    const fig = document.createElement("figure");
+    if (id) { const f = document.createElement("div"); f.className = "frame"; const ifr = document.createElement("iframe"); ifr.src = "https://www.youtube-nocookie.com/embed/" + id + "?playsinline=1&rel=0"; ifr.loading = "lazy"; ifr.allow = "encrypted-media; fullscreen"; ifr.allowFullscreen = true; ifr.title = key; f.appendChild(ifr); fig.appendChild(f); }
+    if (imgs.length) { const w = document.createElement("div"); if (imgs.length > 1) w.className = "pair"; if (id) w.style.marginTop = "4px"; imgs.forEach(src => { const im = document.createElement("img"); im.src = src; im.alt = ""; im.loading = "lazy"; im.onclick = () => openOrig(key); w.appendChild(im); }); fig.appendChild(w); }
+    if (!id && !imgs.length) { const ph = document.createElement("div"); ph.className = "ph"; ph.textContent = "작품 이미지 자리 (MEDIA." + key + ")"; fig.appendChild(ph); }
+    if (m.credit) { const c = document.createElement("figcaption"); c.textContent = m.credit; fig.appendChild(c); }
+    box.appendChild(fig);
   });
   $("#lbX").onclick = closeOrig; $("#lb").addEventListener("click", e => { if (e.target.id === "lb") closeOrig(); });
-  window.addEventListener("keydown", e => { if (e.key === "Escape") closeOrig(); });
+  window.addEventListener("keydown", e => { if (e.key === "Escape") { closeOrig(); closeOv(); } });
   // 입구 배경: 메트로놈 영상 (없으면 메트로놈 애니메이션)
   const mm = MEDIA.metronome || {}, id = ytId(mm.video), bg = $("#heroBg");
   if (id) {
@@ -420,8 +611,9 @@ function initSurvey(){
     e.preventDefault();
     const item = $("#f-item").value.trim(), why = $("#f-why").value.trim();
     if (!item || !why) return;
-    const row = store.add("response", { item, why });
-    me.set({ id: row.id, item, why }); showDone(); toast("남겼습니다");
+    const who = $("#f-who").value.trim();
+    const row = store.add("response", { item, why, who });
+    me.set({ id: row.id, item, why, who }); showDone(); toast("남겼습니다");
     setTimeout(() => step(1), 900);
   });
   showDone();
@@ -441,7 +633,8 @@ function go(id, push){
   $("#top").style.opacity = i === 0 ? 0 : 1;
   $("#prog").style.width = (i / (ORDER.length - 1) * 100) + "%";
   const nx = document.getElementById(ORDER[i + 1]), pv = document.getElementById(ORDER[i - 1]); $("#nextName").textContent = nx ? nx.dataset.name : ""; $("#prevName").textContent = pv ? pv.dataset.name : "";
-  $$(".scroll", sec).forEach(el => el.scrollTop = 0); closeOrig();
+  $$(".scroll, .side", sec).forEach(el => el.scrollTop = 0); closeOrig(); closeOv();
+  if (id === "final" && window._enterFinal) window._enterFinal();
   $("#prevBtn").disabled = i === 0; $("#nextBtn").disabled = i === ORDER.length - 1;
   $("#pager").classList.toggle("dark", dark); $("#pager").classList.toggle("hide", i === 0);
   try { if (push) history.pushState(null, "", "#" + id); else history.replaceState(null, "", "#" + id); } catch(e) {}
@@ -571,7 +764,7 @@ function initWhanki(){
   const BL = ["#173a7a", "#1f4c96", "#2a5fb0", "#3a72c2", "#0f2c63", "#4f86cf"];
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
   cv.addEventListener("pointerdown", e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch(_){} const [x, y] = pos(e); hold = { x, y, s: 0 }; });
-  const end = () => { if (!hold) return; const s = +clamp(hold.s, .1, 1).toFixed(2); store.add("ink", { x: +hold.x.toFixed(4), y: +hold.y.toFixed(4), s }); $("#inkInfo").textContent = "번진 크기 " + Math.round(s * 100) + "%"; hold = null; };
+  const end = () => { if (!hold) return; const s = +clamp(hold.s, .1, 1).toFixed(2); store.add("ink", { x: +hold.x.toFixed(4), y: +hold.y.toFixed(4), s }); $("#inkInfo").textContent = "점이 남았습니다. 다시 눌러 더 찍을 수 있어요."; hold = null; };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end); cv.addEventListener("pointerleave", end);
   cv.addEventListener("contextmenu", e => e.preventDefault());
   function inkDot(ctx, x, y, s, seed, W, now){
@@ -732,6 +925,8 @@ function initFinal(){
   cv.addEventListener("pointerleave", () => { hover = -1; tip.style.opacity = 0; });
   cv.addEventListener("click", e => { const r = cv.getBoundingClientRect(), i = nodeAt(e.clientX - r.left, e.clientY - r.top); selected = i >= 0 ? nodes[i].vid : null; renderPanel(); });
 
+  window._enterFinal = () => { if (giftVid) pendingSpot = giftVid; };
+  let pendingSpot = null;
   $("#randBtn").onclick = () => {
     const pool = nodes.filter(n => !n.mine && n.vid !== selected);
     const pool2 = pool.length ? pool : nodes.filter(n => !n.mine);
@@ -769,6 +964,7 @@ function initFinal(){
   animate(cv, (dt, t) => {
     const { ctx, W, H } = fit(cv);
     if (lastRows !== store.rows.length || W !== lastW || H !== lastH) { rebuild(W, H); lastRows = store.rows.length; lastW = W; lastH = H; renderPanel(); }
+    if (pendingSpot && byVid.has(pendingSpot)) { selected = pendingSpot; spot = { vid: pendingSpot, t: 0 }; pendingSpot = null; renderPanel(); }
     ctx.fillStyle = "rgba(10,10,10,.35)"; ctx.fillRect(0, 0, W, H); // 잔상
     if (!nodes.length) { ctx.fillStyle = "#0a0a0a"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "rgba(236,232,222,.5)"; ctx.font = "14px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.fillText("아직 점이 없습니다", W / 2, H / 2); return; }
     // 위치 천천히 이동 + 숨쉬기
@@ -801,9 +997,124 @@ function initFinal(){
   });
 }
 
+
+/* ---------- 받은 취향: 전체 결과 전에 무작위 한 명 ---------- */
+let giftVid = null;
+function initGift(){
+  const cv = $("#giftCv"); let lastKey = "";
+  function pick(){
+    const V = visitors(), pool = [...V.values()].filter(v => v.resp && v.vid !== VID);
+    let saved = null; try { saved = sessionStorage.getItem("tp_gift"); } catch(e) {}
+    if (saved && pool.some(v => v.vid === saved)) giftVid = saved;
+    else if (pool.length) { giftVid = pool[Math.floor(Math.random() * pool.length)].vid; try { sessionStorage.setItem("tp_gift", giftVid); } catch(e) {} }
+    else giftVid = null;
+    render();
+  }
+  function row(label, nodeOrText){ const d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span"); a.textContent = label; if (typeof nodeOrText === "string") { b.textContent = nodeOrText; } else b.appendChild(nodeOrText); d.append(a, b); return d; }
+  function none(t){ const s = document.createElement("span"); s.className = "none"; s.textContent = t; return s; }
+  function render(){
+    const log = $("#gLog"), acts = $("#gActs"); log.textContent = ""; acts.textContent = "";
+    const v = giftVid ? visitors().get(giftVid) : null;
+    if (!v) { $("#gWho").textContent = ""; $("#gItem").textContent = "아직 다른 관람객이 없어요"; $("#gWhy").textContent = "당신이 이 전시의 첫 점입니다. 링크를 누군가에게 옮겨 주세요."; return; }
+    $("#gItem").textContent = v.resp.item; $("#gWhy").textContent = v.resp.why;
+    $("#gWho").textContent = v.resp.who ? "이 사람은 요즘 ‘" + v.resp.who + "’에게서 영향을 받고 있대요." : "";
+    // 1. 맥박
+    if (v.bpm) { const w = document.createElement("span"), d = document.createElement("span"); d.className = "beatdot"; d.style.animation = `gbeat ${(60 / v.bpm).toFixed(2)}s infinite`; w.append(d, v.bpm + " BPM (Pulse Room)"); log.appendChild(row("01 맥박", w)); }
+    else log.appendChild(row("01 맥박", none("남기지 않음")));
+    // 2. 스티커
+    const total = v.colors.reduce((a, b) => a + b, 0);
+    if (total) { const w = document.createElement("span"); v.colors.forEach((n, i) => { for (let k = 0; k < Math.min(n, 12); k++) { const c = document.createElement("span"); c.className = "dotchip"; c.style.background = KCOL[i]; w.appendChild(c); } }); w.append(" " + total + "개"); log.appendChild(row("02 스티커", w)); }
+    else log.appendChild(row("02 스티커", none("붙이지 않음")));
+    // 3. 번진 점
+    log.appendChild(row("03 번진 점", v.spread != null ? (v.spread < .34 ? "조금 번진 점" : v.spread < .67 ? "꽤 번진 점" : "넓게 번진 점") + " (위 그림의 둘레)" : none("남기지 않음")));
+    // 4. 사탕
+    if (v.candies.length) { const w = document.createElement("span"); v.candies.slice(-12).forEach(c => { const s = document.createElement("span"); s.className = "dotchip"; s.style.background = KCOL[c] || "#999"; w.appendChild(s); }); w.append(" " + v.candies.length + "개 가져감"); log.appendChild(row("04 사탕", w)); }
+    else log.appendChild(row("04 사탕", none("가져가지 않음")));
+    // 이 사람에게 옮은 반응
+    const got = store.of("react").filter(r => r.to === v.vid);
+    log.appendChild(row("받은 반응", "나도 좋아해요 " + got.filter(r => r.type === "same").length + " · 관심이 생겼어요 " + got.filter(r => r.type === "new").length));
+    // 반응 버튼
+    const done = t => store.of("react").some(r => r.vid === VID && r.to === v.vid && r.type === t);
+    [["same", "나도 좋아해요"], ["new", "관심이 생겼어요"]].forEach(([t, label]) => {
+      const b = document.createElement("button"); b.className = "btn" + (t === "new" ? " ghost" : ""); b.textContent = done(t) ? label + " ✓" : label; b.disabled = done(t);
+      b.onclick = () => { if (!me.get()) { toast("서문에서 설문을 먼저 남겨 주세요"); go("intro", true); return; } store.add("react", { to: v.vid, type: t }); toast(t === "same" ? "두 점이 줄로 이어집니다" : "그 색이 당신에게 옮아 옵니다"); render(); };
+      acts.appendChild(b);
+    });
+  }
+  $("#giftGo").onclick = () => step(1);
+  store.onChange(() => { const key = store.rows.length; if (key !== lastKey) { lastKey = key; if (store.ready) pick(); } });
+  // 그 사람의 점: 색(스티커) + 섞인 색(사탕) + 번짐(김환기) + 깜빡임(맥박)
+  animate(cv, (dt, t) => {
+    const { ctx, W, H } = fit(cv); ctx.fillStyle = "#070707"; ctx.fillRect(0, 0, W, H);
+    const v = giftVid ? visitors().get(giftVid) : null; if (!v) return;
+    let col = hex2rgb(KCOL[colorOf(v)]); v.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
+    const spread = v.spread == null ? .35 : v.spread, bpm = v.bpm || 70, q = (t * bpm / 60) % 1;
+    const b = Math.min(1, Math.exp(-Math.pow((q - .08) / .06, 2)) + .55 * Math.exp(-Math.pow((q - .28) / .07, 2)));
+    const cx = W / 2, cy = H / 2, cell = Math.min(W, H) / 7, rings = 1 + Math.round(spread * 4);
+    for (let k = rings; k >= 1; k--) { const sz = cell * (.5 + k * .45 * (.6 + .4 * spread)) * (1 + .12 * b); ctx.fillStyle = rgba(col, (.06 + .12 * b) * (1 - k / (rings + 1)) + .03); ctx.fillRect(cx - sz / 2, cy - sz / 2, sz, sz); }
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, cell * (1.4 + spread)); g.addColorStop(0, rgba(col, .4 + .5 * b)); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, cell * (1.4 + spread), 0, 6.29); ctx.fill();
+    const core = cell * .4 * (1 + .25 * b); ctx.fillStyle = rgba(mix(col, [255, 255, 255], .35 * b), .95); ctx.fillRect(cx - core / 2, cy - core / 2, core, core);
+  });
+}
+
+/* ---------- 나의 동심원 (이미지로 저장해 교실에서 이어 쓰기) · 교실 안내 ---------- */
+function closeOv(){ const o = $("#ov"); if (o) o.classList.remove("on"); }
+function openGuide(){
+  $("#ov").classList.add("on"); $("#ovCircle").hidden = true; $("#ovGuide").hidden = false;
+  $("#guideBack").hidden = !me.get();
+  let base = ""; try { base = location.origin + location.pathname; } catch(e) {}
+  $("#gEx").textContent = (base || "사이트 주소") + "?반=3학년2반";
+}
+function openCircle(){ $("#ov").classList.add("on"); $("#ovGuide").hidden = true; $("#ovCircle").hidden = false; drawCircle(); }
+function wrapText(ctx, text, maxW){
+  const out = []; let line = "";
+  for (const ch of String(text)) { const t = line + ch; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = ch.trim() ? ch : ""; } else line = t; }
+  if (line) out.push(line); return out;
+}
+function drawText(ctx, text, x, y, maxW, lh, maxLines){
+  const lines = wrapText(ctx, text, maxW).slice(0, maxLines || 4);
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lh)); return lines.length;
+}
+function drawCircle(){
+  const cv = $("#circleCv"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height, cx = W / 2, cy = 690;
+  const m = me.get(), V = visitors(), mine = V.get(VID), F = "'IBM Plex Sans KR', sans-serif";
+  const nameOf = vid => { const v = V.get(vid); return v && v.resp ? v.resp.item : null; };
+  const reacts = store.of("react"), byMe = reacts.filter(r => r.vid === VID), toMe = reacts.filter(r => r.to === VID);
+  const same = [...new Set(byMe.filter(r => r.type === "same").map(r => nameOf(r.to)).filter(Boolean))];
+  const fresh = [...new Set(byMe.filter(r => r.type === "new").map(r => nameOf(r.to)).filter(Boolean))];
+  const gift = giftVid ? nameOf(giftVid) : null;
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#111"; ctx.textAlign = "left"; ctx.font = `700 54px ${F}`; ctx.fillText("나의 동심원", 70, 120);
+  ctx.font = `400 26px ${F}`; ctx.fillStyle = "#666"; ctx.fillText("취향은 옮는다" + (GROUP ? " · " + GROUP : ""), 70, 166);
+  // 동심원: 가운데 나 → 까닭·영향 → 옮아 온 것·옮아 간 것 → 친구 이름 칸
+  const R = [140, 262, 384, 480];
+  R.forEach((r, i) => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = i === 3 ? "#aaa" : "#111"; ctx.lineWidth = i === 3 ? 2 : 2.5; ctx.setLineDash(i === 3 ? [10, 10] : []); ctx.stroke(); });
+  ctx.setLineDash([]);
+  let col = hex2rgb(KCOL[mine ? colorOf(mine) : 2]); if (mine) mine.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
+  ctx.fillStyle = rgba(col, .9); ctx.fillRect(cx - 13, cy - 100, 26, 26);
+  ctx.textAlign = "center"; ctx.fillStyle = "#111"; ctx.font = `700 38px ${F}`; ctx.fillText("나", cx, cy - 34);
+  ctx.font = `600 28px ${F}`; drawText(ctx, m ? m.item : "(좋아하는 것)", cx, cy + 10, 230, 36, 3);
+  const band = (i, t) => { ctx.font = `500 19px ${F}`; ctx.fillStyle = "#888"; ctx.fillText(t, cx, cy - (R[i - 1] + R[i]) / 2 + 6); };
+  band(1, "좋아하는 까닭 · 나에게 영향을 준 사람"); band(2, "옮아 온 것 · 옮아 간 것"); band(3, "같은 것을 좋아하는 친구");
+  const mid = i => (R[i - 1] + R[i]) / 2, bw = 108;
+  ctx.fillStyle = "#111"; ctx.font = `400 21px ${F}`;
+  drawText(ctx, "왜: " + (m ? m.why : "________"), cx - mid(1), cy - 28, bw, 28, 4);
+  drawText(ctx, "영향: " + (m && m.who ? m.who : "________"), cx + mid(1), cy - 28, bw, 28, 4);
+  drawText(ctx, "나도 좋아한 것: " + (same.length ? same.slice(0, 3).join(", ") : "______"), cx - mid(2), cy - 28, bw, 28, 5);
+  drawText(ctx, "관심이 생긴 것: " + (fresh.length ? fresh.slice(0, 3).join(", ") : "______"), cx + mid(2), cy - 28, bw, 28, 5);
+  drawText(ctx, "받은 취향: " + (gift || "______"), cx, cy + mid(2) - 8, 300, 28, 1);
+  drawText(ctx, "나에게 반응한 사람 " + toMe.length + "명", cx, cy + mid(2) + 24, 300, 28, 1);
+  for (let i = 0; i < 8; i++) { if (i === 0) continue; const a = -Math.PI / 2 + i * Math.PI / 4, x = cx + Math.cos(a) * mid(3), y = cy + Math.sin(a) * mid(3); ctx.strokeStyle = "#bbb"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x - 46, y + 10); ctx.lineTo(x + 46, y + 10); ctx.stroke(); }
+  ctx.textAlign = "left"; ctx.fillStyle = "#999"; ctx.font = `400 20px ${F}`;
+  ctx.fillText("님은 내가 사랑할 뿐 아니라 나를 사랑하나니라. — 한용운, 「군말」", 70, H - 50);
+  try { $("#circleDl").href = cv.toDataURL("image/png"); } catch(e) {}
+  if (!m) toast("서문에서 설문을 남기면 가운데가 채워집니다");
+}
 /* ---------- 시작 ---------- */
 renderMedia(); initSurvey(); initPager();
-initPulse(); initOblit(); initWhanki(); initCandy(); initRope(); initFinal();
+if (GROUP) { $("#groupTag").textContent = GROUP + "의 판"; $("#top b").textContent = "취향은 옮는다 · " + GROUP; }
+$("#circleBtn").onclick = openCircle;
+initPulse(); initOblit(); initWhanki(); initCandy(); initRope(); initGift(); initFinal();
 store.load();
 </script>
 </body>
