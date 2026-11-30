@@ -28,6 +28,13 @@ const MEDIA = {
   fgt:       { video: "", img: "https://static-assets.artlogic.net/w_600,h_450,c_lfill/exhibit-e/5b844b306aa72cea5f8b4567/ab6477bd18fa6effd4af4c38d97b4f3f.jpeg", credit: "" },   // 4. 곤잘레스-토레스
   rope:      { video: "https://youtu.be/FoNd254KrjU?si=usvnZ2NLAp5PF5v9", img: "", credit: "" },   // 5. Art/Life};
 };
+
+// 3) 예시 관람객: 아무도 설문하지 않았을 때도 받은 취향·마지막 페이지에 나오는 두 명 (시트에는 저장되지 않음, 지우려면 [] 로)
+//    color: 스티커 색 번호 0 빨강 · 1 노랑 · 2 파랑 · 3 초록 · 4 분홍 · 5 주황
+const SAMPLES = [
+  { item: "편의점 아이스크림", why: "그냥 기분 좋아짐", who: "같이 사는 언니", bpm: 76, color: 4, spread: 0.6, rope: 1.5 },
+  { item: "밤 산책", why: "생각 정리돼서", who: "", bpm: 64, color: 2, spread: 0.3, rope: 3.0 },
+];
 </script>
 <style>
 :root{
@@ -105,7 +112,7 @@ h2{font-size:clamp(22px,2.6vw,34px);line-height:1.15;margin:0 0 6px;font-weight:
 #lb .frame{position:relative;width:100%;aspect-ratio:16/9;background:#111}
 #lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #lb img{width:100%;display:block}
-#lb .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#lb .pair{display:grid;grid-template-columns:1fr;gap:6px}
 #lb .cap{font-family:var(--mono);font-size:11px;color:var(--fg2);margin-top:8px}
 #lb .x{position:fixed;top:16px;right:18px;z-index:61}
 #lb .placeholder{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--fg3);border:1px dashed var(--line2)}
@@ -177,7 +184,7 @@ form.survey h4{font-size:19px;margin:0 0 16px;font-weight:600}
 .media .frame{position:relative;width:100%;aspect-ratio:16/9;background:#141414}
 .media .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .media img{width:100%;display:block;cursor:zoom-in}
-.media .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.media .pair{display:grid;grid-template-columns:1fr;gap:6px}
 .media .ph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10.5px;color:var(--fg3);background:repeating-linear-gradient(135deg,#111 0 8px,#161616 8px 16px)}
 .media figcaption{font-family:var(--mono);font-size:10px;color:var(--fg3);margin-top:5px}
 .spec1{font-family:var(--mono);font-size:10.5px;color:var(--fg2);line-height:1.6;margin:0 0 6px}
@@ -190,6 +197,8 @@ form.survey h4{font-size:19px;margin:0 0 16px;font-weight:600}
 .stagetag{position:absolute;right:56px;top:12px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--fg2);background:var(--card);padding:2px 8px;pointer-events:none}
 .ctrlbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 56px 14px 16px;background:linear-gradient(rgba(10,10,10,0),rgba(10,10,10,.88) 45%);font-family:var(--mono);font-size:11px;color:var(--fg2)}
 .faint{font-size:13px!important;color:var(--fg3)!important;line-height:1.7}
+.ropelen{display:flex;align-items:center;gap:8px;color:var(--fg)}
+.ropelen input{width:140px;accent-color:#ededea}
 .gwho{font-family:var(--mono);font-size:11.5px;color:var(--fg2);margin:10px 0 0}
 /* 나의 동심원 · 교실 안내 */
 .ov{position:fixed;inset:0;z-index:60;background:rgba(5,5,5,.96);display:none;overflow-y:auto;padding:60px 18px 40px}
@@ -286,7 +295,6 @@ a.btn{text-decoration:none;display:inline-block}
       <div class="field"><label for="f-why">왜요?</label><textarea id="f-why" maxlength="80" required placeholder="짧게"></textarea><div class="sugg" data-for="f-why"></div></div>
       <div class="field"><label for="f-who">요즘 당신에게 영향을 주는 사람은 어떤 사람인가요? <span style="color:var(--fg3)">(선택)</span></label><input id="f-who" maxlength="40" placeholder="예: 나에게 노래를 알려주는 친구"></div>
       <button class="btn" type="submit">남기고 입장 →</button>
-      <p class="note" style="margin:12px 0 0">응답은 이름 없이 저장되며, 비슷한 응답끼리 묶기 위해 AI(Google Gemini)에 전달됩니다.</p>
     </form>
     <div class="done" id="done" hidden><div class="sm">당신이 남긴 것</div><div class="mine" id="done-item"></div><div class="sm">마지막 페이지에서 당신의 점이 됩니다.</div></div>
   </div></div>
@@ -407,14 +415,15 @@ a.btn{text-decoration:none;display:inline-block}
     <p class="k">이 전시에서</p>
     <div class="why">
       <p>두 사람은 1년 내내 묶여 있었지만 하나가 되지 않았고, 닿지도 않았습니다.</p>
-      <p>줄은 두 사람을 떼어 놓는 선이면서 동시에 묶어 두는 선입니다. 줄을 풀어도 그 1년은 어느 한 사람만의 것이 될 수 없습니다. 가까이 붙어 있다고 같은 사람이 되는 것도 아니고, 떨어져 있다고 남이 되는 것도 아닙니다. 앞의 작품들이 경계가 흐려지는 쪽으로 왔다면, 이 작품은 그래도 선이 남아 있다는 것을 보여 줍니다.</p>
+      <p>앞의 작품들을 지나오며, 우리는 서로 영향을 주고받고 서로를 이루는 존재라는 데까지 왔습니다. 그렇다면 그런 서로에게 우리는 어떤 존재로 남아야 할까요. 이 작품의 줄은 상대를 내 쪽으로 끌어당겨 하나로 만들지도, 끊어 버리지도 않는 거리입니다.</p>
+      <p>닿지 않겠다는 규칙은 차갑게 보이지만, 상대를 내 일부로 삼켜 버리지 않겠다는 약속으로도 읽힙니다. 가장 가까이 묶여 있어도 상대는 끝까지 나와 다른 한 사람입니다. 서로를 이루면서도 서로를 지워 버리지 않는 거리, 그 거리를 생각해 보도록 이 작품을 마지막에 두었습니다.</p>
     </div>
-    <p class="q">줄은 가르는 선일까요, 잇는 선일까요?</p>
+    <p class="q">당신과 가까운 사람 사이의 줄은, 몇 미터면 좋을까요?</p>
     <p class="k">체험</p>
-    <p class="how">화면 위에서 움직여 보세요. ‘너’는 줄 길이만큼 따라오지만, 일정 거리 안으로는 들어오지 않습니다.</p>
+    <p class="how">아래에서 줄 길이를 정하고, 화면 위에서 움직여 보세요. ‘너’는 그 길이만큼 따라오지만 일정 거리 안으로는 들어오지 않습니다.</p>
   </div>
   <div class="stage"><span class="stagetag">체험</span><canvas id="ropeCv" data-fill></canvas>
-    <div class="ctrlbar"><span id="ropeInfo"></span><span></span></div></div>
+    <div class="ctrlbar"><span id="ropeInfo"></span><label class="ropelen">줄 길이 <input type="range" id="ropeLen" min="0.5" max="4" step="0.1" value="2.4"> <b id="ropeLenV">2.4 m</b></label></div></div>
 </section>
 
 <!-- ========== 받은 취향 (전체 결과 전에 반드시 한 명) ========== -->
@@ -422,7 +431,7 @@ a.btn{text-decoration:none;display:inline-block}
   <div class="scroll"><div class="center" style="max-width:620px">
     <p class="k" style="text-align:center">전체 결과를 보기 전에</p>
     <h2 style="margin-bottom:10px">누군가의 취향이<br>당신에게 옮아 왔습니다</h2>
-    <p class="note" style="text-align:center;margin-bottom:26px">이 전시를 다녀간 관람객 중 한 명을 무작위로 골랐습니다. 이 사람의 취향에 옮아 보면 어떨까요?<br>아래는 이 사람이 좋아하는 것과, 이 전시에 남긴 박동, 스티커, 점, 사탕입니다.</p>
+    <p class="note" style="text-align:center;margin-bottom:26px">이 전시를 다녀간 관람객 중 한 명을 무작위로 골랐습니다. 이 사람의 취향에 옮아 보면 어떨까요?<br>아래는 이 사람이 좋아하는 것과, 이 전시에 남긴 박동, 스티커, 점, 사탕, 줄 길이입니다.</p>
     <div id="giftBody">
       <div class="giftcard">
         <canvas id="giftCv" data-fill></canvas>
@@ -433,7 +442,7 @@ a.btn{text-decoration:none;display:inline-block}
           <p class="gwho" id="gWho"></p>
         </div>
       </div>
-      <p class="k" style="margin-top:26px">이 사람이 전시에 남긴 것</p>
+      <p class="k" style="margin-top:26px">이 사람(당신이 아닌 다른 관람객)이 전시에 남긴 것</p>
       <div class="glog" id="gLog"></div>
       <div class="acts" id="gActs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px"></div>
     </div>
@@ -446,12 +455,12 @@ a.btn{text-decoration:none;display:inline-block}
   <div class="stage"><canvas id="artCv" data-fill></canvas><div class="tip" id="artTip"></div></div>
   <div class="ticks"><i></i><i></i><i></i><i></i></div>
   <div class="c tl card"><div class="no">06</div><h2>옮은 점들</h2>
-    <p class="about" style="margin:6px 0 0">이 화면의 점 하나는 이 전시를 다녀간 한 사람입니다. 점의 색은 그 사람이 가장 많이 붙인 스티커 색, 깜빡임은 마지막으로 남긴 맥박, 번짐은 마지막으로 찍은 점에서 왔습니다. 응답이 비슷한 사람끼리는 가까이 놓입니다.</p>
+    <p class="about" style="margin:6px 0 0">이 화면의 점 하나는 이 전시를 다녀간 한 사람입니다. 깜빡임은 그 사람의 맥박, 색은 가장 많이 붙인 스티커, 네모 둘레의 번짐은 김환기 방에서 찍은 점, 섞인 색은 가져간 사탕, 점 둘레의 점선은 마지막 방에서 정한 줄 길이에서 왔습니다. 응답이 비슷한 사람끼리는 가까이 놓입니다.</p>
     <p class="about" style="margin:8px 0 0">어떤 점의 색에는 다른 사람이 고른 색이 섞여 있고, 어떤 점들은 같은 박자로 깜빡입니다.</p>
     <p class="q" style="margin:12px 0 0">당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?</p></div>
   <div class="c tr card"><p class="statline" id="statL"></p><p class="statline" id="statR" style="color:var(--fg3)"></p></div>
   <div class="c bl card panel" id="panel"><p class="hint">점을 누르면 그 사람이 좋아하는 것이 보입니다.</p></div>
-  <div class="c br card"><p class="how">나도 좋아해요: 두 점이 줄로 이어지고 박자가 서서히 맞춰집니다.<br>관심이 생겼어요: 그 점의 색이 당신의 점으로 옮아 옵니다.</p>
+  <div class="c br card"><p class="how">나도 좋아해요: 두 점이 두 사람이 정한 길이의 줄로 이어지고, 박자가 서서히 맞춰집니다.<br>관심이 생겼어요: 그 점의 색이 당신의 점으로 옮아 옵니다.</p>
     <div class="ctrl"><button class="btn ghost" id="circleBtn">나의 동심원 만들기</button><button class="btn" id="randBtn">누군가의 취향 받아 보기</button></div>
     <details style="margin-top:12px"><summary class="note" style="cursor:pointer;text-align:right">크레딧</summary><div class="credits" style="margin-top:8px">
       라파엘 로사노-헤머, 〈Pulse Room〉, 2006 · 쿠사마 야요이, 〈The Obliteration Room〉, 2002– · 김환기, 〈어디서 무엇이 되어 다시 만나랴〉, 1970 · 펠릭스 곤잘레스-토레스, 〈“Untitled” (Portrait of Ross in L.A.)〉, 1991 · 테칭 시에·린다 몬타노, 〈Art/Life: One Year Performance 1983–1984〉<br>
@@ -533,11 +542,11 @@ const store = {
   emit(){ this.listeners.forEach(f => { try { f(); } catch(e){ console.error(e); } }); },
   async load(){
     const mine = r => (r.g || "") === GROUP;
-    if (!SCRIPT_URL) { this.rows = LS.get("tp_local_rows", []).filter(mine); this.ready = true; this.emit(); return; }
+    if (!SCRIPT_URL) { this.rows = sampleRows().concat(LS.get("tp_local_rows", []).filter(mine)); this.ready = true; this.emit(); return; }
     try {
       const j = await (await fetch(SCRIPT_URL + "?t=" + Date.now())).json();
       const pending = LS.get("tp_pending", []), ids = new Set((j.rows || []).map(x => x.id));
-      this.rows = (j.rows || []).concat(pending.filter(p => !ids.has(p.id))).filter(mine);
+      this.rows = sampleRows().concat((j.rows || []).concat(pending.filter(p => !ids.has(p.id))).filter(mine));
       LS.set("tp_pending", pending.filter(p => !ids.has(p.id) && Date.now() - p.t < 6e5));
     } catch(e) { console.warn("불러오기 실패", e); }
     this.ready = true; this.emit();
@@ -556,6 +565,18 @@ const store = {
 };
 setInterval(() => { if (SCRIPT_URL && !document.hidden) store.load(); }, 20000);
 const me = { get(){ return LS.get("tp_me", null); }, set(v){ LS.set("tp_me", v); } };
+function sampleRows(){
+  const out = [];
+  (typeof SAMPLES !== "undefined" ? SAMPLES : []).forEach((x, i) => {
+    const vid = "sample" + i, R = rng(77 + i), t = i + 1;
+    out.push({ id: vid + "r", kind: "response", vid, t, item: x.item, why: x.why, who: x.who || "" });
+    if (x.bpm) out.push({ id: vid + "p", kind: "pulse", vid, t, bpm: x.bpm });
+    if (x.color != null) out.push({ id: vid + "d", kind: "dot", vid, t, pts: [0, 1, 2, 3].map(() => [+R().toFixed(3), +R().toFixed(3), x.color, 0]) });
+    if (x.spread != null) out.push({ id: vid + "k", kind: "ink", vid, t, x: +R().toFixed(3), y: +R().toFixed(3), s: x.spread });
+    if (x.rope != null) out.push({ id: vid + "l", kind: "rope", vid, t, len: x.rope });
+  });
+  return out;
+}
 
 /* ---------- 미디어 ---------- */
 function ytId(u){ const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; }
@@ -688,7 +709,7 @@ function initHeroMetro(cv){
 
 /* ---------- 관람객별 기록 모으기 ---------- */
 function visitors(){
-  const V = new Map(); const get = vid => { if (!V.has(vid)) V.set(vid, { vid, resp: null, colors: [0, 0, 0, 0, 0, 0], bpm: null, spread: null, candies: [] }); return V.get(vid); };
+  const V = new Map(); const get = vid => { if (!V.has(vid)) V.set(vid, { vid, resp: null, colors: [0, 0, 0, 0, 0, 0], bpm: null, spread: null, candies: [], rope: null }); return V.get(vid); };
   store.rows.forEach(r => {
     const vid = r.vid || r.rid || r.id;
     if (r.kind === "response" && r.item && r.why) { const v = get(vid); if (!v.resp || r.t > v.resp.t) v.resp = r; }
@@ -696,6 +717,7 @@ function visitors(){
     else if (r.kind === "dot") { const v = get(vid); (r.pts || []).forEach(p => { if (p[2] >= 0 && p[2] < 6) v.colors[p[2]]++; }); }
     else if (r.kind === "ink") get(vid).spread = r.s;
     else if (r.kind === "candy" && r.c != null) get(vid).candies.push(r.c);
+    else if (r.kind === "rope") get(vid).rope = r.len;
   });
   return V;
 }
@@ -819,11 +841,15 @@ function initCandy(){
 
 /* ---------- 5. 줄 ---------- */
 function initRope(){
-  const cv = $("#ropeCv"); let A = null, B = null, target = null, tt = 0;
+  const cv = $("#ropeCv"); let A = null, B = null, target = null, tt = 0, tm = 0;
+  const mineLen = () => { const r = store.of("rope").filter(x => x.vid === VID); return r.length ? r[r.length - 1].len : 2.4; };
+  let len = mineLen(); const sl = $("#ropeLen");
+  const show = () => { sl.value = len; $("#ropeLenV").textContent = (+len).toFixed(1) + " m"; }; show();
+  sl.addEventListener("input", () => { len = +sl.value; show(); clearTimeout(tm); tm = setTimeout(() => store.add("rope", { len }), 900); });
   const set = e => { const r = cv.getBoundingClientRect(); target = { x: e.clientX - r.left, y: e.clientY - r.top }; };
   cv.addEventListener("pointermove", set); cv.addEventListener("pointerdown", set);
   animate(cv, (dt, t) => {
-    const { ctx, W, H } = fit(cv), L = Math.min(W, 600) * .45, MIN = 34;
+    const { ctx, W, H } = fit(cv), L = Math.min(W, 600) * .45 * (len / 2.44), MIN = 34;
     if (!A) { A = { x: W * .35, y: H * .55 }; B = { x: W * .65, y: H * .5, vx: 0, vy: 0 }; }
     tt += dt; const g = target || { x: W * .5 + Math.cos(tt * .4) * W * .28, y: H * .5 + Math.sin(tt * .7) * H * .25 };
     A.x += (clamp(g.x, 20, W - 20) - A.x) * Math.min(1, dt * 8); A.y += (clamp(g.y, 20, H - 20) - A.y) * Math.min(1, dt * 8);
@@ -835,7 +861,7 @@ function initRope(){
     ctx.fillStyle = "#101010"; ctx.fillRect(0, 0, W, H);
     ropeLine(ctx, A.x, A.y, B.x, B.y, L, "#c8b28a", 2);
     [[A, "나", "#ededea"], [B, "너", "#6b6a66"]].forEach(([p, n, c]) => { ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, 6.29); ctx.fillStyle = c; ctx.fill(); ctx.fillStyle = "#ededea"; ctx.font = "13px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.fillText(n, p.x, p.y - 18); });
-    $("#ropeInfo").textContent = "둘 사이 " + (d / L * 2.44).toFixed(1) + " m";
+    $("#ropeInfo").textContent = "둘 사이 " + (d / L * len).toFixed(1) + " m";
   });
 }
 function ropeLine(ctx, x1, y1, x2, y2, L, col, w){
@@ -872,7 +898,7 @@ function initFinal(){
       const p = prev.get(v.vid);
       const base = hex2rgb(KCOL[colorOf(v)]);
       return { vid: v.vid, v, base, col: base.slice(), x: p ? p.x : 0, y: p ? p.y : 0, tx: p ? p.tx : null, ty: p ? p.ty : null, ph: p ? p.ph : hash(v.vid) * 6.28,
-        w: 2 * Math.PI * (v.bpm || 60 + Math.round(hash(v.vid + "b") * 30)) / 60, spread: v.spread == null ? .35 : v.spread, mine: v.vid === VID };
+        w: 2 * Math.PI * (v.bpm || 60 + Math.round(hash(v.vid + "b") * 30)) / 60, spread: v.spread == null ? .35 : v.spread, rope: v.rope == null ? 2.4 : +v.rope, mine: v.vid === VID };
     });
     byVid = new Map(nodes.map((n, i) => [n.vid, i]));
     // 섞인 색: 사탕(남의 스티커 색) → 관심(남의 점 색)
@@ -926,6 +952,7 @@ function initFinal(){
   cv.addEventListener("click", e => { const r = cv.getBoundingClientRect(), i = nodeAt(e.clientX - r.left, e.clientY - r.top); selected = i >= 0 ? nodes[i].vid : null; renderPanel(); });
 
   window._enterFinal = () => { if (giftVid) pendingSpot = giftVid; };
+  window._finalNodes = () => nodes.map(n => ({ x: n.x, y: n.y, mine: n.mine }));
   let pendingSpot = null;
   $("#randBtn").onclick = () => {
     const pool = nodes.filter(n => !n.mine && n.vid !== selected);
@@ -943,7 +970,7 @@ function initFinal(){
     const it = document.createElement("div"); it.className = "item"; it.textContent = n.v.resp.item;
     const wy = document.createElement("p"); wy.className = "whyt"; wy.textContent = n.v.resp.why;
     panel.append(k, it, wy);
-    if (n.mine) return;
+    if (n.mine) { const k2 = document.createElement("p"); k2.className = "k"; k2.style.marginTop = "10px"; k2.textContent = "당신이 전시에 남긴 것"; const lg = document.createElement("div"); lg.className = "glog"; fillRecords(lg, n.v); panel.append(k2, lg); return; }
     const acts = document.createElement("div"); acts.className = "acts";
     const done = t => store.of("react").some(r => r.vid === VID && r.to === n.vid && r.type === t);
     [["same", "나도 좋아해요"], ["new", "관심이 생겼어요"]].forEach(([t, label]) => {
@@ -974,7 +1001,7 @@ function initFinal(){
     edgesSame.forEach(([a, b]) => { const s = Math.sin(nodes[b].ph - nodes[a].ph); dph[a] += K * s; dph[b] -= K * s; });
     nodes.forEach((n, i) => { n.ph += dph[i] * dt; });
     // 줄 (나도 좋아해요): 5번 작품처럼 느슨하게, 닿지 않게
-    edgesSame.forEach(([a, b]) => { const A = nodes[a], B = nodes[b], L = Math.hypot(A.x - B.x, A.y - B.y) * 1.15 + 20 + Math.sin(t * .8 + a) * 10; ropeLine(ctx, A.x, A.y, B.x, B.y, L, "rgba(236,232,222,.28)", 1.1); });
+    edgesSame.forEach(([a, b]) => { const A = nodes[a], B = nodes[b], L = Math.hypot(A.x - B.x, A.y - B.y) + (A.rope + B.rope) * 14 + Math.sin(t * .8 + a) * 6; ropeLine(ctx, A.x, A.y, B.x, B.y, L, "rgba(236,232,222,.3)", 1.1); });
     // 관심이 생겼어요: 색이 흘러온 길
     edgesNew.forEach(([from, to], k) => {
       const A = nodes[from], B = nodes[to]; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.strokeStyle = rgba(A.base, .25); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
@@ -987,7 +1014,11 @@ function initFinal(){
     const cell = clamp(W / 40, 12, 22);
     nodes.forEach((n, i) => {
       const b = beat(n.ph), rings = 1 + Math.round(n.spread * 4), sel = n.vid === selected;
-      for (let k = rings; k >= 1; k--) { const sz = cell * (.5 + k * .45 * (.6 + .4 * n.spread)) * (1 + .12 * b); ctx.fillStyle = rgba(n.col, (.05 + .1 * b) * (1 - k / (rings + 1)) + .02); ctx.fillRect(n.x - sz / 2, n.y - sz / 2, sz, sz); }
+      // 5번 방에서 정한 줄 길이: 닿지 않는 거리
+      ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.arc(n.x, n.y, cell * (.7 + n.rope * .55), 0, 6.29); ctx.strokeStyle = rgba(n.col, .18 + .1 * b); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+      // 3번 방에서 남긴 번짐: 김환기식 네모 둘레 (파랑이 섞인 색)
+      const ink = mix(n.col, [40, 90, 185], .5);
+      for (let k = rings; k >= 1; k--) { const sz = cell * (.5 + k * .45 * (.6 + .4 * n.spread)) * (1 + .12 * b); ctx.fillStyle = rgba(ink, (.06 + .1 * b) * (1 - k / (rings + 1)) + .03); ctx.fillRect(n.x - sz / 2, n.y - sz / 2, sz, sz); }
       const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, cell * (1.2 + n.spread)); g.addColorStop(0, rgba(n.col, .35 + .5 * b)); g.addColorStop(1, rgba(n.col, 0));
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, cell * (1.2 + n.spread), 0, 6.29); ctx.fill();
       const core = cell * .32 * (1 + .25 * b); ctx.fillStyle = rgba(mix(n.col, [255, 255, 255], .35 * b), .95); ctx.fillRect(n.x - core / 2, n.y - core / 2, core, core);
@@ -998,6 +1029,22 @@ function initFinal(){
 }
 
 
+
+/* ---------- 한 사람이 전시에 남긴 것 (받은 취향 · 마지막 페이지에서 같이 씀) ---------- */
+function fillRecords(log, v){
+  const row = (label, x) => { const d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span"); a.textContent = label; if (typeof x === "string") b.textContent = x; else b.appendChild(x); d.append(a, b); log.appendChild(d); };
+  const none = t => { const s = document.createElement("span"); s.className = "none"; s.textContent = t; return s; };
+  const chips = (list, tail) => { const w = document.createElement("span"); list.forEach(c => { const s = document.createElement("span"); s.className = "dotchip"; s.style.background = KCOL[c] || "#999"; w.appendChild(s); }); w.append(" " + tail); return w; };
+  if (v.bpm) { const w = document.createElement("span"), d = document.createElement("span"); d.className = "beatdot"; d.style.animation = `gbeat ${(60 / v.bpm).toFixed(2)}s infinite`; w.append(d, v.bpm + " BPM"); row("01 맥박", w); } else row("01 맥박", none("남기지 않음"));
+  const total = v.colors.reduce((a, b) => a + b, 0), list = [];
+  v.colors.forEach((n, i) => { for (let k = 0; k < Math.min(n, 12); k++) list.push(i); });
+  row("02 스티커", total ? chips(list, total + "개") : none("붙이지 않음"));
+  row("03 번진 점", v.spread != null ? (v.spread < .34 ? "조금 번진 점" : v.spread < .67 ? "꽤 번진 점" : "넓게 번진 점") : none("남기지 않음"));
+  row("04 사탕", v.candies.length ? chips(v.candies.slice(-12), v.candies.length + "개 가져감") : none("가져가지 않음"));
+  row("05 줄 길이", v.rope != null ? (+v.rope).toFixed(1) + " m" : none("정하지 않음 (기본 2.4 m)"));
+  const got = store.of("react").filter(r => r.to === v.vid);
+  row("받은 반응", "나도 좋아해요 " + got.filter(r => r.type === "same").length + " · 관심이 생겼어요 " + got.filter(r => r.type === "new").length);
+}
 /* ---------- 받은 취향: 전체 결과 전에 무작위 한 명 ---------- */
 let giftVid = null;
 function initGift(){
@@ -1018,21 +1065,7 @@ function initGift(){
     if (!v) { $("#gWho").textContent = ""; $("#gItem").textContent = "아직 다른 관람객이 없어요"; $("#gWhy").textContent = "당신이 이 전시의 첫 점입니다. 링크를 누군가에게 옮겨 주세요."; return; }
     $("#gItem").textContent = v.resp.item; $("#gWhy").textContent = v.resp.why;
     $("#gWho").textContent = v.resp.who ? "이 사람은 요즘 ‘" + v.resp.who + "’에게서 영향을 받고 있대요." : "";
-    // 1. 맥박
-    if (v.bpm) { const w = document.createElement("span"), d = document.createElement("span"); d.className = "beatdot"; d.style.animation = `gbeat ${(60 / v.bpm).toFixed(2)}s infinite`; w.append(d, v.bpm + " BPM (Pulse Room)"); log.appendChild(row("01 맥박", w)); }
-    else log.appendChild(row("01 맥박", none("남기지 않음")));
-    // 2. 스티커
-    const total = v.colors.reduce((a, b) => a + b, 0);
-    if (total) { const w = document.createElement("span"); v.colors.forEach((n, i) => { for (let k = 0; k < Math.min(n, 12); k++) { const c = document.createElement("span"); c.className = "dotchip"; c.style.background = KCOL[i]; w.appendChild(c); } }); w.append(" " + total + "개"); log.appendChild(row("02 스티커", w)); }
-    else log.appendChild(row("02 스티커", none("붙이지 않음")));
-    // 3. 번진 점
-    log.appendChild(row("03 번진 점", v.spread != null ? (v.spread < .34 ? "조금 번진 점" : v.spread < .67 ? "꽤 번진 점" : "넓게 번진 점") + " (위 그림의 둘레)" : none("남기지 않음")));
-    // 4. 사탕
-    if (v.candies.length) { const w = document.createElement("span"); v.candies.slice(-12).forEach(c => { const s = document.createElement("span"); s.className = "dotchip"; s.style.background = KCOL[c] || "#999"; w.appendChild(s); }); w.append(" " + v.candies.length + "개 가져감"); log.appendChild(row("04 사탕", w)); }
-    else log.appendChild(row("04 사탕", none("가져가지 않음")));
-    // 이 사람에게 옮은 반응
-    const got = store.of("react").filter(r => r.to === v.vid);
-    log.appendChild(row("받은 반응", "나도 좋아해요 " + got.filter(r => r.type === "same").length + " · 관심이 생겼어요 " + got.filter(r => r.type === "new").length));
+    fillRecords(log, v);
     // 반응 버튼
     const done = t => store.of("react").some(r => r.vid === VID && r.to === v.vid && r.type === t);
     [["same", "나도 좋아해요"], ["new", "관심이 생겼어요"]].forEach(([t, label]) => {
