@@ -27,7 +27,6 @@ const MEDIA = {
   whanki:    { video: "", img: ["https://whankimuseum.org/wp-content/uploads/2021/11/20211118_070005.jpg"], credit: "" },   // 3. 김환기
   fgt:       { video: "", img: "https://static-assets.artlogic.net/w_600,h_450,c_lfill/exhibit-e/5b844b306aa72cea5f8b4567/ab6477bd18fa6effd4af4c38d97b4f3f.jpeg", credit: "" },   // 4. 곤잘레스-토레스
   rope:      { video: "https://youtube.com/shorts/gK8umdgSTFU?si=yXZr8YY5dmYZHJTl", img: "https://momus.ca/wp-content/uploads/2026/03/Lead_RopePiece_Day326-6.jpeg?ver=1.0.219", credit: "" },   // 5. Art/Life};
-
 };
 
 // 3) 예시 관람객: 아무도 설문하지 않았을 때도 받은 취향·마지막 페이지에 나오는 두 명 (시트에는 저장되지 않음, 지우려면 [] 로)
@@ -235,6 +234,10 @@ a.btn{text-decoration:none;display:inline-block}
 #nextBtn{display:flex;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden}
 #nextBtn .nm{overflow:hidden;text-overflow:ellipsis;color:var(--fg2)}
 #nextBtn:hover .nm{color:inherit}
+#nextBtn.locked{opacity:.4}
+#nextBtn.locked:hover{background:transparent!important;color:inherit!important}
+#nextBtn.nudge{animation:nudge .35s}
+@keyframes nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 #pager.hide{opacity:0;pointer-events:none}
 @media (min-width:900px){
   #pager{display:contents}
@@ -294,8 +297,9 @@ a.btn{text-decoration:none;display:inline-block}
     <h2>나를 이루는 것들은,<br>정말 나만의 것일까요?</h2>
     <p>무언가를 좋아하는 사람의 모습은 참 멋있습니다. 그런 사람 곁에 있으면 나도 어느새 그것에 마음이 가고, 취향은 그렇게 옮습니다.</p>
     <p>윌리엄 제임스는 내가 ‘내 것’이라 부를 수 있는 모든 것의 합이 곧 나라고 했습니다. 그렇다면 좋아하는 것이 생기는 일은 나의 범위가 넓어지는 일이자, 다른 사람과의 경계가 허물어지는 일일 것입니다. 그리고 부제로 쓴 한용운의 「군말」 구절처럼, 이 영향은 한쪽으로만 흐르지도 않습니다.</p>
+    <p>지금은 그 경계가 더 흐릿합니다. 알고리즘이 추천해 준 노래가 어느새 내 취향이 되고, 누군가 올린 사진 한 장에서 시작된 유행이 며칠 만에 모두에게 옮습니다. 우리는 늘 서로에게 연결되어 있어서, 내가 고른 줄 알았던 것이 어디서 왔는지 따져 보기 어려울 때가 많습니다.</p>
     <p class="faint">입구의 배경 영상은 메트로놈 동조화 실험입니다. 같은 판 위의 메트로놈들은 서로를 끌어당기다 박자가 맞춰지기도 합니다. 진동이 전혀 전해지지 않는 판은 없으니, 박자가 다 맞지 않아도 서로를 조금씩 당기고 있는 셈입니다. 누가 누구를 따라간 것인지는 알 수 없습니다.</p>
-    <p class="faint">여기 모은 작품들은 대부분 평면이 아니라 공간과 관객의 참여로 완성됩니다. 그래서 더 나은 관람을 위해 웹사이트로 제시했습니다. 서로 연결되어 있다는 것을 화면 위에서 직접 실감하기 위해서이기도 합니다. 사이트는 AI와 대화하며 코드를 짜는 바이브 코딩으로 만들었습니다.</p>
+    <p class="faint">작품은 처음 보는 것보다 한 번쯤 접해 보았을 법한 것들로 골랐습니다. 추상적인 주제로 다시 엮는 만큼, 익숙한 작품을 이 주제의 시선으로 다시 보는 편이 더 와닿으리라 생각했습니다. 여기 모은 작품들은 대부분 평면이 아니라 공간과 관객의 참여로 완성됩니다. 그래서 더 나은 관람을 위해 웹사이트로 제시했습니다. 서로 연결되어 있다는 것을 화면 위에서 직접 실감하기 위해서이기도 합니다. 사이트는 AI와 대화하며 코드를 짜는 바이브 코딩으로 만들었습니다.</p>
     <p class="faint">설문과 각 작품의 체험은 익명으로 다른 관람객과 공유됩니다.</p>
     <form class="survey" id="survey" autocomplete="off">
       <h4>좋아하는 것 하나</h4>
@@ -568,6 +572,7 @@ const store = {
       const p = LS.get("tp_pending", []); p.push(row); LS.set("tp_pending", p.slice(-200));
       fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) }).catch(() => {});
     }
+    const room = Object.keys(REQ).find(k => REQ[k] === kind); if (room) markDone(room);
     this.emit(); return row;
   },
   of(kind){ return this.rows.filter(r => r.kind === kind); }
@@ -650,10 +655,20 @@ function initSurvey(){
 }
 function showDone(){ const m = me.get(); if (!m) return; $("#survey").hidden = true; $("#done").hidden = false; $("#done-item").textContent = m.item; }
 
+/* ---------- 참여 잠금: 각 방에서 하나라도 남겨야 다음 방이 열린다 ---------- */
+const REQ = { intro: "response", pulse: "pulse", oblit: "dot", whanki: "ink", fgt: "candy", rope: "rope" };
+const HINT = { intro: "설문을 남기면 다음으로 넘어갈 수 있어요", pulse: "맥박에 맞춰 다섯 번 눌러야 넘어갈 수 있어요", oblit: "스티커를 하나라도 붙여야 넘어갈 수 있어요", whanki: "점을 하나라도 찍어야 넘어갈 수 있어요", fgt: "사탕을 하나 가져가야 넘어갈 수 있어요", rope: "줄 길이를 정해야 넘어갈 수 있어요" };
+const done = new Set(LS.get("tp_done", []));
+function markDone(room){ if (done.has(room)) return; done.add(room); LS.set("tp_done", [...done]); if (typeof updateNext === "function" && current) updateNext(); }
+const isDone = id => !REQ[id] || done.has(id);
+function firstLocked(){ const i = ORDER.findIndex(id => !isDone(id)); return i < 0 ? ORDER.length - 1 : i; }
+store.onChange(() => { if (me.get()) markDone("intro"); store.rows.forEach(r => { if (r.vid === VID) { const room = Object.keys(REQ).find(k => REQ[k] === r.kind); if (room) markDone(room); } }); });
+
 /* ---------- 페이지 넘기기 ---------- */
 const sections = $$(".room"), ORDER = sections.map(s => s.id); let current = null;
 function go(id, push){
   if (!ORDER.includes(id)) id = ORDER[0];
+  const lim = firstLocked(); if (ORDER.indexOf(id) > lim) id = ORDER[lim]; // 아직 열리지 않은 방으로는 못 감
   if (current === id) return;
   const sec = document.getElementById(id);
   sections.forEach(s => s.classList.toggle("on", s === sec)); sec.scrollTop = 0; current = id;
@@ -666,11 +681,18 @@ function go(id, push){
   const nx = document.getElementById(ORDER[i + 1]), pv = document.getElementById(ORDER[i - 1]); $("#nextName").textContent = nx ? nx.dataset.name : ""; $("#prevName").textContent = pv ? pv.dataset.name : "";
   $$(".scroll, .side", sec).forEach(el => el.scrollTop = 0); closeOrig(); closeOv();
   if (id === "final" && window._enterFinal) window._enterFinal();
-  $("#prevBtn").disabled = i === 0; $("#nextBtn").disabled = i === ORDER.length - 1;
+  $("#prevBtn").disabled = i === 0; $("#nextBtn").disabled = i === ORDER.length - 1; updateNext();
   $("#pager").classList.toggle("dark", dark); $("#pager").classList.toggle("hide", i === 0);
   try { if (push) history.pushState(null, "", "#" + id); else history.replaceState(null, "", "#" + id); } catch(e) {}
 }
-function step(d){ const i = ORDER.indexOf(current), j = clamp(i + d, 0, ORDER.length - 1); if (j !== i) go(ORDER[j], true); }
+function updateNext(){
+  const nb = $("#nextBtn"), lock = !isDone(current), nx = document.getElementById(ORDER[ORDER.indexOf(current) + 1]);
+  nb.classList.toggle("locked", lock); $("#nextName").textContent = lock ? "남기면 열려요" : (nx ? nx.dataset.name : "");
+}
+function step(d){
+  if (d > 0 && !isDone(current)) { toast(HINT[current]); const nb = $("#nextBtn"); nb.classList.remove("nudge"); void nb.offsetWidth; nb.classList.add("nudge"); return; }
+  const i = ORDER.indexOf(current), j = clamp(i + d, 0, ORDER.length - 1); if (j !== i) go(ORDER[j], true);
+}
 function initPager(){
   $("#prevBtn").onclick = () => step(-1); $("#nextBtn").onclick = () => step(1);
   window.addEventListener("keydown", e => {
@@ -768,7 +790,7 @@ function initOblit(){
   const flush = () => { if (!pending.length) return; store.add("dot", { pts: pending.slice(0, 80) }); pending = []; };
   cv.addEventListener("pointerdown", e => {
     const r = cv.getBoundingClientRect();
-    pending.push([+((e.clientX - r.left) / r.width).toFixed(4), +((e.clientY - r.top) / r.height).toFixed(4), sel, Math.random() < .2 ? 1 : 0]);
+    markDone("oblit"); pending.push([+((e.clientX - r.left) / r.width).toFixed(4), +((e.clientY - r.top) / r.height).toFixed(4), sel, Math.random() < .2 ? 1 : 0]);
     clearTimeout(timer); timer = setTimeout(flush, 1200); draw();
   });
   window.addEventListener("pagehide", flush);
@@ -855,7 +877,7 @@ function initRope(){
   const mineLen = () => { const r = store.of("rope").filter(x => x.vid === VID); return r.length ? r[r.length - 1].len : 2.4; };
   let len = mineLen(); const sl = $("#ropeLen");
   const show = () => { sl.value = len; $("#ropeLenV").textContent = (+len).toFixed(1) + " m"; }; show();
-  sl.addEventListener("input", () => { len = +sl.value; show(); clearTimeout(tm); tm = setTimeout(() => store.add("rope", { len }), 900); });
+  sl.addEventListener("input", () => { markDone("rope"); len = +sl.value; show(); clearTimeout(tm); tm = setTimeout(() => store.add("rope", { len }), 900); });
   const set = e => { const r = cv.getBoundingClientRect(); target = { x: e.clientX - r.left, y: e.clientY - r.top }; };
   cv.addEventListener("pointermove", set); cv.addEventListener("pointerdown", set);
   animate(cv, (dt, t) => {
