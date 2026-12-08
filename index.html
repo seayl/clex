@@ -63,6 +63,8 @@ p{margin:0 0 10px;word-break:keep-all}
 /* ---------- HUD: 가운데 무대 + 네 귀퉁이 ---------- */
 .stage{position:absolute;inset:0;z-index:0}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+/* 누르기만 하는 체험은 위아래로 밀면 페이지가 스크롤되게 */
+.stage canvas.pany{touch-action:pan-y;-webkit-touch-callout:none}
 .c{position:absolute;z-index:2;max-width:360px}
 .c.tl{left:var(--edge);top:46px}
 .c.tr{right:var(--edge);top:46px;text-align:right}
@@ -168,6 +170,18 @@ form.survey h4{font-size:19px;margin:0 0 16px;font-weight:600}
 .panel .item{font-size:26px;font-weight:700;line-height:1.3;margin:2px 0 2px;word-break:keep-all}
 .panel .whyt{font-size:15px;color:var(--fg2);margin:0 0 12px}
 .panel .acts{display:flex;gap:8px;flex-wrap:wrap}
+.panel .px{display:none}
+/* 휴대폰: 점 정보는 작품 화면 위 왼쪽에 겹쳐 뜸 (스크롤하지 않아도 보이게) */
+@media (max-width:899px){
+  #final .stage > #panel{position:absolute;left:10px;bottom:10px;top:auto;right:auto;z-index:4;margin:0;width:min(64%,260px);max-height:72%;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 14px;background:rgba(10,10,10,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line2);text-align:left;order:0;animation:pin .25s ease}
+  #final .stage > #panel.empty{display:none}
+  #final .stage > #panel .item{font-size:20px}
+  #final .stage > #panel .whyt{font-size:13.5px;margin:0 0 10px}
+  #final .stage > #panel .acts .btn{padding:8px 10px;font-size:11px}
+  #final .stage > #panel .px{display:block;position:absolute;top:4px;right:4px;border:0;background:transparent;color:var(--fg2);font-size:15px;line-height:1;padding:6px 8px;cursor:pointer}
+  #final .stage > #panel .k:first-of-type{padding-right:22px}
+}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .statline{font-family:var(--mono);font-size:10.5px;color:var(--fg2);line-height:1.7}
 .credits{font-family:var(--mono);font-size:10px;color:var(--fg3);line-height:1.7;max-width:360px;text-align:left}
 
@@ -415,7 +429,7 @@ body.teach #myDot{display:none}
   <div class="c tl"><p class="k">온라인 전시</p><p class="artist">기획 이시윤</p></div>
   <div class="c tr"><p class="k" id="groupTag">작품 5 + 1</p><button class="btn ghost" style="font-size:11px;padding:6px 10px" onclick="openGuide()">교실에서 함께 보기</button></div>
   <div class="c bl"><p class="epi">님은 내가 사랑할 뿐 아니라 나를 사랑하나니라.</p><p class="src">한용운, 「군말」, 『님의 침묵』, 1926</p></div>
-  <div class="c br"><p class="src" style="margin:0 0 10px">스마트폰 세로 화면에서, 크롬이나 사파리로 보기를 권합니다.</p><button class="btn" onclick="step(1)">입장 →</button><div class="credit" id="heroCredit"></div><button class="note notebtn" id="bgTog" hidden style="margin-top:6px"></button></div>
+  <div class="c br"><p class="src" style="margin:0 0 10px">크롬이나 사파리 브라우저로 보기를 권합니다.</p><button class="btn" onclick="step(1)">입장 →</button><div class="credit" id="heroCredit"></div><button class="note notebtn" id="bgTog" hidden style="margin-top:6px"></button></div>
 </header>
 
 <!-- ========== 서문 + 설문 ========== -->
@@ -474,7 +488,7 @@ body.teach #myDot{display:none}
     <p class="k">체험</p>
     <p class="how">손목에 손가락을 대고, 느껴지는 맥박에 맞춰 버튼을 다섯 번 누르세요. 화면의 불빛 하나하나는 이 전시를 다녀간 관람객의 박동이고, 왼쪽 위가 가장 최근입니다.</p>
   </div>
-  <div class="stage"><span class="stagetag">체험</span><canvas id="pulseCv" data-fill></canvas>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="pulseCv" class="pany" data-fill></canvas>
     <div class="ctrlbar"><span id="pulseInfo"></span><button class="btn" id="pulseBtn">맥박에 맞춰 누르기</button></div></div>
 </section>
 
@@ -501,7 +515,7 @@ body.teach #myDot{display:none}
     <p class="k">체험</p>
     <p class="how">아래에서 색을 고르고, 방 안 아무 곳이나 눌러 스티커를 붙이세요. 화면의 점들은 모두 이 전시를 다녀간 관람객이 붙인 것입니다.</p>
   </div>
-  <div class="stage"><span class="stagetag">체험</span><canvas id="oblitCv" data-fill></canvas>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="oblitCv" class="pany" data-fill></canvas>
     <div class="ctrlbar"><span id="oblitCount"></span><div class="swatches" id="swatches"></div></div></div>
 </section>
 
@@ -535,7 +549,7 @@ body.teach #myDot{display:none}
     <p class="k">체험</p>
     <p class="how">화면을 누르고 있는 동안 점의 둘레가 번져 나갑니다. 손을 떼면 그 점이 다른 관람객의 점들 사이에 남습니다.</p>
   </div>
-  <div class="stage"><span class="stagetag">체험</span><canvas id="whankiCv" data-fill></canvas>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="whankiCv" class="pany" data-fill></canvas>
     <div class="ctrlbar"><span id="inkInfo">누르고 있기</span><span></span></div></div>
 </section>
 
@@ -562,7 +576,7 @@ body.teach #myDot{display:none}
     <p class="k">체험</p>
     <p class="how">‘하나 가져가기’를 누르세요. 사탕의 색은 다른 관람객이 2번 방에서 고른 스티커 색이고, 가져간 수는 모든 관람객의 기록을 합친 것입니다.</p>
   </div>
-  <div class="stage"><span class="stagetag">체험</span><canvas id="fgtCv" data-fill></canvas>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="fgtCv" class="pany" data-fill></canvas>
     <div class="ctrlbar"><span id="candyInfo"></span><button class="btn" id="candyBtn">하나 가져가기</button></div></div>
 </section>
 
@@ -1083,7 +1097,11 @@ function initOblit(){
   const mixChip = document.createElement("span"); mixChip.className = "mixchip"; mixChip.title = "내 점의 색"; sw.after(mixChip);
   const paint = () => $$("button", sw).forEach(b => b.classList.toggle("on", +b.dataset.i === sel)); paint();
   const flush = () => { if (!pending.length) return; store.add("dot", { pts: pending.slice(0, 80) }); pending = []; };
-  cv.addEventListener("pointerdown", e => {
+  let down = null;
+  cv.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
+  cv.addEventListener("pointercancel", () => { down = null; });
+  cv.addEventListener("pointerup", e => {
+    if (!down || down.id !== e.pointerId || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) { down = null; return; } down = null;
     const r = cv.getBoundingClientRect();
     markDone("oblit"); const np = [+((e.clientX - r.left) / r.width).toFixed(4), +((e.clientY - r.top) / r.height).toFixed(4), sel, Math.random() < .2 ? 1 : 0]; pending.push(np); pops.push({ p: np, t: performance.now() });
     clearTimeout(timer); timer = setTimeout(flush, 1200); draw();
@@ -1160,9 +1178,9 @@ function initWhanki(){
   const cv = $("#whankiCv"); let hold = null;
   const BL = ["#173a7a", "#1f4c96", "#2a5fb0", "#3a72c2", "#0f2c63", "#4f86cf"];
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-  cv.addEventListener("pointerdown", e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch(_){} const [x, y] = pos(e); hold = { x, y, s: 0 }; });
+  cv.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") e.preventDefault(); const [x, y] = pos(e); hold = { x, y, s: 0 }; });
   const end = () => { if (!hold) return; const s = +clamp(hold.s, .1, 1).toFixed(2); store.add("ink", { x: +hold.x.toFixed(4), y: +hold.y.toFixed(4), s }); $("#inkInfo").textContent = "점이 남았습니다. 다시 눌러 더 찍을 수 있어요."; hold = null; };
-  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end); cv.addEventListener("pointerleave", end);
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", () => { hold = null; }); cv.addEventListener("pointerleave", end);
   cv.addEventListener("contextmenu", e => e.preventDefault());
   function inkDot(ctx, x, y, s, seed, W, now){
     const R = rng(Math.floor(seed * 1e6)), cell = clamp(W / 18, 16, 28), rings = 1 + Math.round(s * 5);
@@ -1382,9 +1400,19 @@ function initFinal(){
     selected = n.vid; spot = { vid: n.vid, t: 0 }; renderPanel();
     if (innerWidth < 900) document.querySelector("#final .stage").scrollIntoView({ behavior: "smooth", block: "center" });
   };
+  /* 휴대폰에서는 점 정보 칸을 작품 화면 안으로 옮겨 겹쳐 보이게, PC에서는 원래 자리 */
+  const panelHome = panel.parentNode, panelNext = panel.nextSibling, stageEl = $("#final .stage");
+  const placePanel = () => {
+    if (TEACH) return; const mob = innerWidth < 900;
+    if (mob && panel.parentNode !== stageEl) stageEl.appendChild(panel);
+    else if (!mob && panel.parentNode === stageEl) panelHome.insertBefore(panel, panelNext);
+  };
+  placePanel(); addEventListener("resize", placePanel);
   function renderPanel(){
     panel.textContent = "";
     const i = selected ? byVid.get(selected) : null;
+    panel.classList.toggle("empty", i == null);
+    if (i != null) { const x = document.createElement("button"); x.className = "px"; x.setAttribute("aria-label", "닫기"); x.textContent = "✕"; x.onclick = () => { selected = null; renderPanel(); }; panel.appendChild(x); }
     if (i == null) { const p = document.createElement("p"); p.className = "hint"; p.textContent = nodes.length ? "점을 누르거나 ‘누군가의 취향 받아 보기’를 눌러 보세요." : "아직 점이 없습니다. 서문에서 설문을 남기면 첫 점이 됩니다."; panel.appendChild(p); return; }
     const n = nodes[i], k = document.createElement("div"); k.className = "k"; k.textContent = n.mine && !TEACH ? "당신의 점" : "누군가 좋아하는 것";
     if (TEACH) { const it = document.createElement("div"); it.className = "item"; it.textContent = n.v.resp.item; const wy = document.createElement("p"); wy.className = "whyt"; wy.textContent = n.v.resp.why; panel.append(k, it, wy); return; }
@@ -1427,13 +1455,15 @@ function initFinal(){
     const mine = nodes.find(n => n.mine), solo = bg || !mine || TEACH; // 입구 배경에서는 무리 바깥에서 천천히 도는 전체 모습
     // 시점: 손을 떼면 관성으로 조금 더 돌다 멈춘다. 손을 대지 않으면 아주 천천히 돈다
     if (!DR || DR.grab >= 0) { CAM.yaw += CAM.wy * dt; CAM.pitch = clamp(CAM.pitch + CAM.wp * dt, -1.25, 1.25); CAM.wy *= Math.pow(.12, dt); CAM.wp *= Math.pow(.12, dt); CAM.yaw += dt * (solo ? .05 : .012); }
-    const cy = Math.cos(CAM.yaw), sy = Math.sin(CAM.yaw), cp = Math.cos(CAM.pitch), sp = Math.sin(CAM.pitch);
+    /* 일렁임: 손을 대지 않아도 시점이 숨 쉬듯 아주 조금 흔들린다 (저장되는 각도는 그대로) */
+    const swy = Math.sin(t * .13) * .05 + Math.sin(t * .29) * .02, swp = Math.sin(t * .17 + 1) * .035, YAW = CAM.yaw + swy, PIT = CAM.pitch + swp;
+    const cy = Math.cos(YAW), sy = Math.sin(YAW), cp = Math.cos(PIT), sp = Math.sin(PIT);
     const f = [cp * sy, sp, cp * cy], rt = [cy, 0, -sy], upv = [-sp * sy, cp, -sp * cy];
-    const D = solo ? 1.9 : CAM.D || .7, target = solo ? [0, 0, 0] : mine.a, eye = V3.sub(V3.add(target, [0, .06, 0]), V3.mul(f, D));
+    const D = (solo ? 1.9 : CAM.D || .7) * (1 + Math.sin(t * .21) * .03), target = solo ? [0, 0, 0] : mine.a, eye = V3.sub(V3.add(target, [0, .06, 0]), V3.mul(f, D));
     const side = !bg && W >= 1100 && !document.body.classList.contains("teach"), CX = side ? (470 + W - 440) / 2 : W / 2, CY = H * .52, FL = Math.min(W, H) * .62;
     const proj = q => { const d = V3.sub(q, eye), z = V3.dot(d, f); if (z < .06) return null; return [CX + V3.dot(d, rt) / z * FL, CY - V3.dot(d, upv) / z * FL, z]; };
     // 먼 별: 시점이 돌 때 공간이 돈다는 것을 알려 주는 아주 옅은 점들
-    stars.forEach(st => { const z = V3.dot(st.d, f); if (z < .05) return; const x = CX + V3.dot(st.d, rt) / z * FL, y = CY - V3.dot(st.d, upv) / z * FL; if (x < 0 || y < 0 || x > W || y > H) return; ctx.fillStyle = `rgba(236,232,222,${st.a})`; ctx.fillRect(x, y, st.s, st.s); });
+    stars.forEach(st => { const z = V3.dot(st.d, f); if (z < .05) return; const x = CX + V3.dot(st.d, rt) / z * FL, y = CY - V3.dot(st.d, upv) / z * FL; if (x < 0 || y < 0 || x > W || y > H) return; ctx.fillStyle = `rgba(236,232,222,${st.a * (.6 + .4 * Math.sin(t * (.6 + st.a * 3) + st.d[0] * 40))})`; ctx.fillRect(x, y, st.s, st.s); });
     // ── 움직임: 시점을 돌리면 점들이 한 박자 늦게 출렁이고, 닻 근처에 머문다 (꼭 제자리로 돌아가지는 않는다)
     const r0 = .14;
     nodes.forEach(n => { if (n.mine) { n.p = n.a.slice(); n.u = [0, 0, 0]; return; }
@@ -1442,8 +1472,8 @@ function initFinal(){
       const swirl = [CAM.wy * rr[2] - 0, -CAM.wp * (rr[2] * cy + rr[0] * sy) * .6, -CAM.wy * rr[0]]; for (let k = 0; k < 3; k++) acc[k] += swirl[k] * 1.7 * n.jg;
       // 닻에서 너무 멀어졌을 때만 당긴다
       const o = V3.sub(n.p, n.a), ol = V3.len(o); if (ol > r0) { const k = .9 * (ol - r0) / ol; for (let q = 0; q < 3; q++) acc[q] -= o[q] * k; }
-      // 아주 작은 표류
-      acc[0] += Math.sin(t * .31 + n.jg * 9) * .01; acc[1] += Math.cos(t * .27 + n.jg * 7) * .01; acc[2] += Math.sin(t * .23 + n.jg * 5) * .01;
+      // 표류: 물속처럼 천천히 일렁인다
+      const dr = .032; acc[0] += (Math.sin(t * .31 + n.jg * 9) + .5 * Math.sin(t * .73 + n.jg * 3)) * dr; acc[1] += (Math.cos(t * .27 + n.jg * 7) + .5 * Math.cos(t * .61 + n.jg * 4)) * dr; acc[2] += (Math.sin(t * .23 + n.jg * 5) + .5 * Math.sin(t * .67 + n.jg * 2)) * dr;
       n.acc = acc; });
     // 끌어당기기: 잡은 점은 손을 따라 내 쪽으로
     if (DR && DR.grab >= 0) { const g = nodes[DR.grab]; if (g && !g.mine) { DR.depth = Math.max(.45, DR.depth - dt * .12); const r = cv.getBoundingClientRect(), dx = (DR.x - CX) / FL, dy = -(DR.y - CY) / FL;
@@ -1693,7 +1723,7 @@ function drawLeafOut(qr, url){
   let x = M, y = M + 20;
   y = lt(ctx, "관람 안내", x, y, cw, 20, { mono: 1, color: "#8a8a8a" }) + 14;
   y = lt(ctx, "이렇게 둘러봐요", x, y + 10, cw, 40, { weight: 700 }) + 16;
-  [["QR 코드를 찍어 들어가요.", "휴대폰 세로 화면, 크롬이나 사파리가 좋아요."], ["좋아하는 것 하나를 적어요.", "서문의 설문이에요. 이름은 쓰지 않아요."], ["방마다 하나씩 남겨요.", "박동, 스티커, 점, 사탕, 줄 길이. 남겨야 다음 방이 열려요."], ["누군가의 취향을 받아요.", "마지막 페이지 앞에서, 누구의 것인지 모르는 취향 하나가 옮아 와요."], ["점과 점을 이어요.", "‘나도 좋아해요’, ‘관심이 생겼어요’를 누르면 내 점이 다른 점과 이어져요."], ["나의 동심원을 저장해요.", "마지막 페이지에서 내 취향이 어디까지 번졌는지 볼 수 있어요."]].forEach((st, i) => {
+  [["QR 코드를 찍어 들어가요.", "카카오톡 안에서 열리면 크롬이나 사파리로 다시 열어요."], ["좋아하는 것 하나를 적어요.", "서문의 설문이에요. 이름은 쓰지 않아요."], ["방마다 하나씩 남겨요.", "박동, 스티커, 점, 사탕, 줄 길이. 남겨야 다음 방이 열려요."], ["누군가의 취향을 받아요.", "마지막 페이지 앞에서, 누구의 것인지 모르는 취향 하나가 옮아 와요."], ["점과 점을 이어요.", "‘나도 좋아해요’, ‘관심이 생겼어요’를 누르면 내 점이 다른 점과 이어져요."], ["나의 동심원을 저장해요.", "마지막 페이지에서 내 취향이 어디까지 번졌는지 볼 수 있어요."]].forEach((st, i) => {
     lt(ctx, (i + 1) + ".", x, y, 40, 26, { weight: 700 }); let yy = lt(ctx, st[0], x + 42, y, cw - 42, 26, { weight: 700, lh: 40 }); yy = lt(ctx, st[1], x + 42, yy, cw - 42, 25, { lh: 40, color: "#333" }); y = yy + 14; });
   y = lt(ctx, "화면 오른쪽 위의 ‘쉬운 말’을 켜면 쉬운 설명이, ‘듣기’를 켜면 읽어 주는 소리가, ‘오디오 가이드’ 버튼을 누르면 작품 해설이 나와요. ‘목차’로 지나온 방에 다시 갈 수 있어요.", x, y + 6, cw, 20, { color: "#555", lh: 33 });
   let ly = H - M - 3 * 70 + 40; ["오늘 새로 관심이 생긴 것:", "그건 누구에게서 옮아 왔나요?", "내 취향은 누구에게 옮아 갔을까요?"].forEach(t => { lt(ctx, t, x, ly + 40, cw, 22, { color: "#555" }); ctx.strokeStyle = "#bbb"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, ly + 54); ctx.lineTo(x + cw, ly + 54); ctx.stroke(); ly += 70; });
@@ -1727,7 +1757,7 @@ function drawLeafOut(qr, url){
   ctx.strokeStyle = "#d9d9d6"; ctx.strokeRect(x, qy, qs, qs);
   if (qr) ctx.drawImage(qr, x + 12, qy + 12, qs - 24, qs - 24); else lt(ctx, "사이트 주소에서\n열면 QR 코드가\n생겨요", x + 30, qy + 90, qs - 40, 18, { color: "#8a8a8a", lh: 30 });
   let ty = lt(ctx, "휴대폰으로 찍어 들어가요.", x + qs + 26, qy + 70, cw - qs - 26, 23, { weight: 700, lh: 36 });
-  ty = lt(ctx, "세로 화면, 크롬이나 사파리로 보세요.", x + qs + 26, ty, cw - qs - 26, 21, { lh: 34, color: "#333" });
+  ty = lt(ctx, "크롬이나 사파리로 보세요.", x + qs + 26, ty, cw - qs - 26, 21, { lh: 34, color: "#333" });
   if (url) lt(ctx, decodeURIComponent(url), x + qs + 26, ty + 10, cw - qs - 26, 16, { mono: 1, color: "#555", lh: 26 });
 }
 function drawLeafIn(){
@@ -1862,6 +1892,20 @@ renderMedia(); initSurvey(); initMyDot(); initModes(); initGrp(); $("#tocTog").o
 if (GROUP) { $("#groupTag").textContent = GROUP + "의 판"; $("#top b").textContent = "취향은 옮는다 · " + GROUP; }
 $("#circleBtn").onclick = openCircle;
 initPulse(); initOblit(); initWhanki(); initCandy(); initRope(); initGift(); initFinal();
+/* 휴대폰: 체험 화면을 누를 때 아래 조작 버튼이 화면 밖이면, 버튼까지 보이게 살짝 내려 줌 */
+(function(){
+  const fitStage = st => {
+    if (innerWidth >= 900) return; const room = st.closest(".room"); if (!room) return;
+    const pg = $("#pager"), pgH = pg && !pg.classList.contains("hide") ? pg.getBoundingClientRect().height : 0;
+    const r = st.getBoundingClientRect(), vb = innerHeight - pgH - 6;
+    if (r.bottom > vb + 2) room.scrollBy({ top: r.bottom - vb, behavior: "smooth" });
+  };
+  $$(".room.work .stage").forEach(st => {
+    const cv = st.querySelector("canvas"); if (!cv) return;
+    if (cv.classList.contains("pany")) cv.addEventListener("click", () => fitStage(st));
+    else cv.addEventListener("pointerdown", () => fitStage(st));
+  });
+})();
 store.load();
 </script>
 </body>
