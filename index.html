@@ -13,6 +13,7 @@
 /* =====================================================================
    ✏️ 여기만 고치면 되는 설정
    ===================================================================== */
+
 // 1) 구글 Apps Script 웹앱 URL (/exec 로 끝나는 주소). 비워 두면 내 브라우저에만 저장되는 미리보기 모드
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDe66MNWu5YUkvwMLwVc01htnEFajFnCbektqbsfWTgg92N-WbnJCRSS4G6zK0j3p59w/exec";
 
@@ -26,7 +27,6 @@ const MEDIA = {
   whanki:    { video: "", img: ["https://whankimuseum.org/wp-content/uploads/2021/11/20211118_070005.jpg"], credit: "" },   // 3. 김환기
   fgt:       { video: "", img: "https://static-assets.artlogic.net/w_600,h_450,c_lfill/exhibit-e/5b844b306aa72cea5f8b4567/ab6477bd18fa6effd4af4c38d97b4f3f.jpeg", credit: "" },   // 4. 곤잘레스-토레스
   rope:      { video: "https://youtube.com/shorts/gK8umdgSTFU?si=yXZr8YY5dmYZHJTl", img: "https://momus.ca/wp-content/uploads/2026/03/Lead_RopePiece_Day326-6.jpeg?ver=1.0.219", credit: "" },   // 5. Art/Life};
-
 };
 
 // 3) 예시 관람객: 아무도 설문하지 않았을 때도 받은 취향·마지막 페이지에 나오는 두 명 (시트에는 저장되지 않음, 지우려면 [] 로)
@@ -350,6 +350,23 @@ body.teach #tools{display:none}
 .ag.on .ic{animation:agb 1s infinite}
 @keyframes agb{50%{opacity:.3}}
 #final .tl .ag{margin:8px 0 2px}
+/* 옮은 점들 (데스크톱): 왼쪽 설명 / 오른쪽 통계·추천·버튼을 한 줄씩 쌓아 겹치지 않게 */
+.rcol{display:contents}
+.grpform{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.grpform input{flex:1 1 180px;min-width:0;background:transparent;border:1px solid var(--line2);color:var(--fg);font:14px 'IBM Plex Sans KR',sans-serif;padding:8px 10px}
+.grpform .btn{font-size:11px;padding:7px 10px}
+#gEx{display:block;word-break:break-all;font-size:11px;color:var(--fg2)}
+#leafWrap canvas{display:block;width:100%;height:auto;background:#fff;margin-bottom:12px}
+@media (max-width:899px){#final .ctrl{flex-wrap:wrap;gap:8px}#final #randBtn{order:-1;flex-basis:100%}#final .ctrl .btn.ghost{flex:1;text-align:center}}
+@media (min-width:900px){
+  #final .c.tl{top:52px;max-height:calc(100% - 76px);overflow-y:auto;max-width:380px;scrollbar-width:thin}
+  #final .rcol{display:flex;flex-direction:column;align-items:flex-end;gap:12px;position:absolute;z-index:2;right:var(--edge);top:52px;bottom:24px;width:360px;pointer-events:none}
+  #final .rcol > .c{position:static;max-width:none;width:100%;pointer-events:auto}
+  #final .rcol > .c.tr{width:auto}
+  #final .rcol > .c.bl{margin-top:auto;max-height:44%;overflow-y:auto;text-align:left}
+  body.teach #final .rcol{left:var(--edge);width:auto}
+  body.teach #final .rcol > .c.bl{max-width:min(720px,70vw);max-height:none;align-self:flex-start}
+}
 @media (prefers-reduced-motion:reduce){.room{transition:none!important}}
 </style>
 </head>
@@ -587,15 +604,17 @@ body.teach #tools{display:none}
     <p class="about" style="margin:8px 0 0">같은 것을 좋아하는 점들은 <b><i>선</i></b>으로 이어지고, 서로 다른 리듬이 서서히 맞춰집니다. 관심이 옮은 점에는 다른 사람의 색이 <b><i>혼합</i></b>됩니다. 서로 다른 점들이 <b><i>반복</i></b>과 <b><i>변화</i></b> 속에서 하나의 화면을 이룹니다.</p>
     <p class="about" style="margin:8px 0 0">점의 자리는 설문 응답으로 정해집니다. 응답의 뜻을 숫자로 바꿔 비교하고, 뜻이 가까운 사람끼리 모이도록 놓았습니다. 점 사이의 <b><i>거리</i></b>가 곧 응답 사이의 거리이고, 점들은 그 자리를 중심으로 떠다닙니다.</p>
     <p class="q" style="margin:12px 0 0">당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?</p></div>
+  <div class="rcol">
   <div class="c tr card"><p class="statline" id="statL"></p><p class="statline" id="statR" style="color:var(--fg3)"></p></div>
   <div class="c bl card panel" id="panel"><p class="hint">점을 누르면 그 사람이 좋아하는 것이 보입니다.</p></div>
   <div class="c br card"><p class="how">나도 좋아해요: 두 점이 두 사람이 정한 길이의 줄로 이어지고, 박자가 서서히 맞춰집니다.<br>관심이 생겼어요: 그 점의 색이 당신의 점으로 옮아 옵니다.</p>
-    <div class="ctrl"><button class="btn ghost" id="circleBtn">나의 동심원 만들기</button><a class="btn ghost" href="leaflet.html" target="_blank" onclick="this.href='leaflet.html'+location.search">리플릿 보기</a><button class="btn" id="randBtn">누군가의 취향 받아 보기</button></div>
+    <div class="ctrl"><button class="btn ghost" id="circleBtn">나의 동심원 만들기</button><button class="btn ghost" onclick="openLeaflet()">리플릿 보기</button><button class="btn" id="randBtn">누군가의 취향 받아 보기</button></div>
     <details style="margin-top:12px"><summary class="note" style="cursor:pointer;text-align:right">크레딧</summary><div class="credits" style="margin-top:8px">
       라파엘 로사노-헤머, 〈Pulse Room〉, 2006 · 쿠사마 야요이, 〈The Obliteration Room〉, 2002– · 김환기, 〈어디서 무엇이 되어 다시 만나랴〉, 1970 · 펠릭스 곤잘레스-토레스, 〈“Untitled” (Portrait of Ross in L.A.)〉, 1991 · 테칭 시에·린다 몬타노, 〈Art/Life: One Year Performance 1983–1984〉<br>
       배경 영상: 메트로놈 동조화 실험, 사이타마대학 이케구치 연구실 · 인용: 한용운, 「군말」(1926) · 윌리엄 제임스, 『심리학의 원리』(1890)<br>
       작품 이미지·영상의 저작권은 각 작가와 소장처에 있으며 비영리 교육 목적으로 사용했습니다. 체험은 원작의 재현이 아닙니다.<br>
       기획 이시윤 (20241266) · 제작 바이브 코딩</div></details>
+  </div>
   </div>
 </section>
 
@@ -610,15 +629,24 @@ body.teach #tools{display:none}
       <canvas id="circleCv" width="1080" height="1350"></canvas>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn" id="circleDl" download="나의-동심원.png">이미지로 저장</a><button class="btn ghost" onclick="openGuide()">교실에서 이렇게 써 보세요</button></div>
     </div>
+    <div id="ovLeaf" hidden>
+      <p class="k">리플릿</p>
+      <h2 style="margin-bottom:6px">취향은 옮는다 · 리플릿</h2>
+      <p class="note" style="margin-bottom:14px">A4 가로 두 면, 3단 접지용입니다. 두 장을 양면(짧은 쪽으로 넘김)으로 인쇄한 뒤, 표지가 앞에 오도록 세 번 접으세요.</p>
+      <div id="leafWrap"><canvas id="leafOut" width="2339" height="1654"></canvas><canvas id="leafIn" width="2339" height="1654"></canvas></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><a class="btn" id="leafDl1" download="취향은-옮는다-리플릿-바깥면.png">바깥 면 이미지로 저장</a><a class="btn" id="leafDl2" download="취향은-옮는다-리플릿-안쪽면.png">안쪽 면 이미지로 저장</a><button class="btn ghost" id="leafPrint">인쇄 / PDF</button></div>
+    </div>
     <div id="ovGuide" hidden>
       <p class="k">교실에서 함께 보기</p>
       <h2 style="margin-bottom:14px">수업에서 이렇게 써 보세요</h2>
       <ol class="guide">
-        <li><b>반 주소 만들기.</b> 사이트 주소 뒤에 <code id="gEx">?반=우리반</code>을 붙여 나누어 주세요. 그 주소로 들어온 학생들의 설문과 체험 기록은 그 반끼리만 모입니다. 마지막 페이지가 우리 반의 판이 됩니다.</li>
+        <li><b>반 주소 만들기.</b> 반 이름을 정해 적으면 그 반만의 주소가 만들어집니다. 학교를 등록할 필요는 없고, 다른 반과 겹치지 않도록 ‘한빛초3-2’처럼 정하면 됩니다. 이 주소로 들어온 학생들의 설문과 체험 기록은 그 반끼리만 모이고, 마지막 페이지가 우리 반의 판이 됩니다.
+          <div class="grpform"><input id="grpName" maxlength="20" placeholder="반 이름 (예: 한빛초3-2)" autocomplete="off"><button class="btn ghost" id="grpCopy" type="button">학생용 주소 복사</button><button class="btn ghost" id="grpTeach" type="button">큰 화면 열기</button></div>
+          <code id="gEx"></code></li>
         <li><b>관람.</b> 각자 휴대폰으로 설문부터 마지막 페이지까지 봅니다. 무작위로 받은 친구의 취향은 누구의 것인지 모르는 채로 만납니다.</li>
         <li><b>나의 동심원.</b> 마지막 페이지의 ‘나의 동심원 만들기’로 이미지를 저장해 인쇄합니다. 안쪽부터 나, 좋아하는 까닭과 영향을 준 사람, 주고받은 취향, 친구의 친구에게까지 번진 취향이 그려집니다. 가장 바깥 빈 칸에는 나와 같은 것을 좋아하거나 관심이 가는 친구의 이름을 적습니다.</li>
         <li><b>흰 전지 판.</b> 교실 벽에 흰 전지를 걸고, 각자 좋아하는 것을 적은 색 스티커를 붙입니다. 같은 것을 좋아하거나 관심이 가는 것끼리 털실로 잇습니다.</li>
-        <li><b>큰 화면으로 보기.</b> 반 주소 뒤에 <code>&amp;교사=1</code>을 붙여 교실 화면에 띄우면, 우리 반 판이 전체 화면으로 열리고 몇 초마다 누군가의 취향이 이름 없이 크게 떠오릅니다. 가장 많이 이어진 취향과 가장 많이 옮은 관심도 함께 보입니다. <button class="btn ghost" style="font-size:11px;padding:4px 8px;margin-top:6px" onclick="openTeach()">이 반의 큰 화면 열기</button></li>
+        <li><b>큰 화면으로 보기.</b> 위의 ‘큰 화면 열기’를 눌러 교실 화면에 띄우면, 우리 반 판이 전체 화면으로 열리고 몇 초마다 누군가의 취향이 이름 없이 크게 떠오릅니다. 가장 많이 이어진 취향과 가장 많이 옮은 관심도 함께 보입니다.</li>
         <li><b>함께 이야기하기.</b> 친구와 이어진 선은 무엇 때문에 생겼나요? 아무와도 이어지지 않은 점은 나와 상관없는 점일까요? 내가 좋아하는 것 중 누구에게서 옮아 온 것이 있나요?</li>
       </ol>
       <p class="k" style="margin-top:22px">이 전시의 교육적 의의</p>
@@ -631,8 +659,8 @@ body.teach #tools{display:none}
         <li><b>조형언어로 감상합니다.</b> 작품과 우리 반 판에서 점·선·면, 반복과 변화, 대비와 조화를 찾아 말해 봅니다.</li>
         <li><b>함께 만드는 미술을 경험합니다.</b> 각자 남긴 박동과 점이 모여 하나의 화면이 되는 과정을 보며, 관객의 참여로 완성되는 작품을 이해합니다.</li>
       </ul>
-      <p class="note">초등학생과 함께 볼 때: 아래 ‘리플릿 인쇄하기’로 A4 3단 리플릿(쉬운 작품 설명, 찾아보기, 동심원·조형언어 활동, 사이트 QR)을 뽑을 수 있습니다. 첫 화면의 ‘쉬운 말’을 켜면 작품 설명이 쉬운 말로 바뀌고, ‘듣기’를 켜면 문단을 눌러 그 부분부터 소리로 들을 수 있습니다. 4번 작품은 ‘보고 싶은 사람을 기억하려고 쌓은 사탕’ 정도로 먼저 소개하고, 원래 맥락은 교사가 상황에 맞게 덧붙여 주세요.</p>
-      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="leaflet.html" target="_blank" onclick="this.href='leaflet.html'+location.search">리플릿 인쇄하기</a><button class="btn ghost" id="guideBack" onclick="openCircle()" hidden>← 나의 동심원으로</button></div>
+      <p class="note">초등학생과 함께 볼 때: 아래 ‘리플릿 보기’로 A4 3단 리플릿(쉬운 작품 설명, 찾아보기, 동심원·조형언어 활동, 사이트 QR)을 뽑을 수 있습니다. 첫 화면의 ‘쉬운 말’을 켜면 작품 설명이 쉬운 말로 바뀌고, ‘듣기’를 켜면 문단을 눌러 그 부분부터 소리로 들을 수 있습니다. 4번 작품은 ‘보고 싶은 사람을 기억하려고 쌓은 사탕’ 정도로 먼저 소개하고, 원래 맥락은 교사가 상황에 맞게 덧붙여 주세요.</p>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="openLeaflet()">리플릿 보기</button><button class="btn ghost" id="guideBack" onclick="openCircle()" hidden>← 나의 동심원으로</button></div>
     </div>
   </div>
 </div>
@@ -1137,8 +1165,10 @@ function initFinal(){
       for (let i = 0; i < n; i++) { F[i][0] -= P[i][0] * .02; F[i][1] -= P[i][1] * .02; const m = Math.hypot(F[i][0], F[i][1]), lim = .05 * cool + .002; if (m > lim) { F[i][0] *= lim / m; F[i][1] *= lim / m; } P[i][0] += F[i][0]; P[i][1] += F[i][1]; }
     }
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; P.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
-    const wide = W >= 860, mx = wide ? 140 : 40, my = wide ? 120 : 40, sx = (W - mx * 2) / Math.max(1e-3, x1 - x0), sy = (H - my * 2) / Math.max(1e-3, y1 - y0), s = Math.min(sx, sy * 1.6);
-    P.forEach(([x, y], i) => { nodes[i].tx = n === 1 ? W / 2 : W / 2 + (x - (x0 + x1) / 2) * sx; nodes[i].ty = n === 1 ? H / 2 : H / 2 + (y - (y0 + y1) / 2) * sy; if (!nodes[i].x) { nodes[i].x = nodes[i].tx; nodes[i].y = nodes[i].ty; } });
+    // 데스크톱에서는 왼쪽 설명 칸과 오른쪽 칸을 피해 가운데에 놓는다
+    const wide = W >= 860, side = W >= 1100 && !document.body.classList.contains("teach"), L = side ? 470 : wide ? 140 : 40, R = side ? 440 : wide ? 140 : 40, my = wide ? 120 : 40;
+    const cxm = (L + W - R) / 2, sx = (W - L - R) / Math.max(1e-3, x1 - x0), sy = (H - my * 2) / Math.max(1e-3, y1 - y0);
+    P.forEach(([x, y], i) => { nodes[i].tx = n === 1 ? cxm : cxm + (x - (x0 + x1) / 2) * sx; nodes[i].ty = n === 1 ? H / 2 : H / 2 + (y - (y0 + y1) / 2) * sy; if (!nodes[i].x) { nodes[i].x = nodes[i].tx; nodes[i].y = nodes[i].ty; } });
   }
 
   function stats(){
@@ -1322,16 +1352,36 @@ function initGift(){
 /* ---------- 나의 동심원 (이미지로 저장해 교실에서 이어 쓰기) · 교실 안내 ---------- */
 function closeOv(){ const o = $("#ov"); if (o) o.classList.remove("on"); }
 function openGuide(){
-  $("#ov").classList.add("on"); $("#ovCircle").hidden = true; $("#ovGuide").hidden = false;
+  $("#ov").classList.add("on"); $("#ovCircle").hidden = true; $("#ovLeaf").hidden = true; $("#ovGuide").hidden = false;
   $("#guideBack").hidden = !me.get();
-  let base = ""; try { base = location.origin + location.pathname; } catch(e) {}
-  $("#gEx").textContent = (base || "사이트 주소") + "?반=3학년2반";
+  const inp = $("#grpName"); if (!inp.value) inp.value = GROUP; grpUpdate();
 }
-function openCircle(){ $("#ov").classList.add("on"); $("#ovGuide").hidden = true; $("#ovCircle").hidden = false; drawCircle(); }
+function grpUrl(teach){
+  const name = $("#grpName").value.trim().replace(/[<>"']/g, "").slice(0, 20);
+  let base = ""; try { base = location.origin + location.pathname; } catch(e) {}
+  if (!/^https?:/.test(base)) base = "https://(사이트 주소)/";
+  return name ? base + "?반=" + encodeURIComponent(name) + (teach ? "&교사=1" : "") : "";
+}
+function grpUpdate(){ const u = grpUrl(false); $("#gEx").textContent = u ? decodeURIComponent(u) : "반 이름을 적으면 주소가 여기에 나타납니다."; }
+function initGrp(){
+  $("#grpName").addEventListener("input", grpUpdate);
+  $("#grpCopy").onclick = async () => { const u = grpUrl(false); if (!u) { toast("반 이름을 먼저 적어 주세요"); return; }
+    try { await navigator.clipboard.writeText(decodeURIComponent(u)); toast("주소를 복사했어요. 학생들에게 나눠 주세요"); } catch(e) { prompt("이 주소를 복사해 나눠 주세요", decodeURIComponent(u)); } };
+  $("#grpTeach").onclick = () => { const u = grpUrl(true); if (!u) { toast("반 이름을 먼저 적어 주세요"); return; } window.open(u, "_blank"); };
+}
+function openCircle(){ $("#ov").classList.add("on"); $("#ovGuide").hidden = true; $("#ovLeaf").hidden = true; $("#ovCircle").hidden = false; drawCircle(); }
+function openLeaflet(){ $("#ov").classList.add("on"); $("#ovGuide").hidden = true; $("#ovCircle").hidden = true; $("#ovLeaf").hidden = false; $("#ov").scrollTop = 0; drawLeaflet(); }
 function wrapText(ctx, text, maxW){
+  // 띄어쓰기 단위로 줄을 바꾸고, 한 낱말이 너무 길 때만 글자 단위로 자른다. 문장부호로 줄을 시작하지 않는다.
   const out = []; let line = "";
-  for (const ch of String(text)) { const t = line + ch; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = ch.trim() ? ch : ""; } else line = t; }
-  if (line) out.push(line); return out;
+  const push = () => { if (line) out.push(line); line = ""; };
+  String(text).split(/(\s+)/).forEach(tok => {
+    if (!tok) return; if (/^\s+$/.test(tok)) { if (line) line += " "; return; }
+    if (ctx.measureText(line + tok).width <= maxW) { line += tok; return; }
+    if (line.trim() && ctx.measureText(tok).width <= maxW) { out.push(line.trimEnd()); line = tok; return; }
+    for (const ch of tok) { if (ctx.measureText(line + ch).width > maxW && line.trim() && !/[.,?!)」』〉’”:·]/.test(ch)) { out.push(line.trimEnd()); line = ch; } else line += ch; }
+  });
+  push(); return out;
 }
 function drawText(ctx, text, x, y, maxW, lh, maxLines){
   const lines = wrapText(ctx, text, maxW).slice(0, maxLines || 4);
@@ -1389,6 +1439,123 @@ function drawCircle(){
   try { $("#circleDl").href = cv.toDataURL("image/png"); } catch(e) {}
   if (!m) toast("서문에서 설문을 남기면 가운데가 채워집니다");
 }
+
+/* ---------- 리플릿 (A4 가로 2면, 3단 접지) : 캔버스로 그려 이미지로 저장 ---------- */
+const LEAF_WORKS = [
+  ["제1전시실", "나만의 것도 아닌", [
+    ["01", "Pulse Room", "라파엘 로사노-헤머, 2006", "손잡이를 잡으면 내 심장이 뛰는 박자대로 전구 하나가 깜빡여요. 다음 사람이 오면 내 불빛은 한 칸 옆으로 밀려나, 다른 사람들의 박동과 함께 방을 채워요.", "전구들이 어떻게 놓여 있는지 보세요. 같은 모양이 어떻게 반복되나요?", "이 빛은 누구의 심장 박동일까요?"],
+    ["02", "The Obliteration Room", "쿠사마 야요이, 2002–", "가구까지 온통 하얀 방에 관람객이 동그란 색 스티커를 붙여요. 점이 쌓이면 누가 어떤 점을 붙였는지 아무도 모르게 돼요.", "처음의 하얀 방과 점으로 덮인 방을 비교해 보세요. 무엇이 달라졌나요?", "이 방은 누가 만들었을까요?"]],
+    "손목에 손가락을 대고 15초 동안 세어 보세요.|내 박동은 15초에 ____번, 옆 친구는 ____번"],
+  ["제2전시실", "너만의 것도 아닌", [
+    ["03", "어디서 무엇이 되어 다시 만나랴", "김환기, 1970", "화가는 뉴욕에서 고향과 친구들을 그리워하며 파란 점을 하나하나 찍었어요. 점마다 진하기와 번진 모양이 달라도, 멀리서 보면 하나의 푸른 그림이 돼요. 제목은 친구였던 김광섭 시인의 시에서 따왔어요.", "점들을 가까이 들여다보세요. 점마다 색의 진하기가 어떻게 다른가요?", "이 점들은 누구일까요?"],
+    ["04", "“Untitled” (Portrait of Ross in L.A.)", "펠릭스 곤잘레스-토레스, 1991", "세상을 떠난 연인 로스를 그리워하며 쌓은 사탕 더미예요. 무게는 건강했던 때의 로스의 몸무게와 같아요. 관람객이 하나씩 가져가면 줄어들고, 미술관은 다시 채워요.", "사탕 더미가 놓인 모서리와 텅 빈 벽을 비교해 보세요. 어떤 느낌이 다른가요?", "사탕을 가져간 뒤, 이 그리움은 누구에게 있을까요?"]],
+    "내가 좋아하게 된 것 중, 다른 사람에게서 옮아 온 것 하나|______________________________"],
+  ["제3전시실", "하나도 둘도 아닌", [
+    ["05", "Art/Life: One Year Performance", "테칭 시에·린다 몬타노, 1983–1984", "두 작가는 1년 동안 2.4m 줄로 허리를 서로 묶고 지냈어요. 밥을 먹을 때도 잠을 잘 때도 함께였지만, 서로 몸이 닿지 않기로 약속했어요.", "두 사람과 그 사이의 줄을 보세요. 두 사람은 얼마나 떨어져 있나요?", "이 1년은 누구의 삶일까요?"],
+    ["06", "옮은 점들", "이 전시를 다녀간 모든 관람객, 지금", "다녀간 사람마다 점 하나가 돼요. 맥박은 깜빡임이, 고른 스티커는 색이 되고, 비슷한 것을 좋아하는 사람끼리 가까이 모여요. 마지막 페이지 앞에서는 누군가의 취향 하나를 선물처럼 받아요.", "‘나’ 표시가 있는 내 점을 찾고, 누구의 색이 섞였는지 보세요.", "내 점에서 온전히 나만의 것은 어느 부분일까요?"]],
+    "친한 친구와 나 사이, 편안한 줄 길이는 ____ m|그 까닭은 ______________________"],
+];
+let qrImg = null, qrFor = "";
+function siteUrl(){ let u = ""; try { const x = new URL(location.href); x.hash = ""; x.searchParams.delete("교사"); x.searchParams.delete("x"); if (/^https?:/.test(x.protocol)) u = x.toString(); } catch(e) {} return u; }
+function loadQR(url, done){
+  if (!url) return done(null);
+  if (qrImg && qrFor === url) return done(qrImg);
+  const make = () => { try { const d = document.createElement("div"); new QRCode(d, { text: url, width: 360, height: 360, correctLevel: QRCode.CorrectLevel.M });
+      setTimeout(() => { const c = d.querySelector("canvas"); qrImg = c; qrFor = url; done(c); }, 60); } catch(e) { done(null); } };
+  if (window.QRCode) return make();
+  const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; sc.onload = make; sc.onerror = () => done(null); document.head.appendChild(sc);
+}
+function drawLeaflet(){
+  const url = siteUrl();
+  const paint = qr => { drawLeafOut(qr, url); drawLeafIn();
+    try { $("#leafDl1").href = $("#leafOut").toDataURL("image/png"); $("#leafDl2").href = $("#leafIn").toDataURL("image/png"); } catch(e) {} };
+  paint(null); loadQR(url, qr => { if (qr) paint(qr); });
+  $("#leafPrint").onclick = () => {
+    const a = $("#leafOut").toDataURL("image/png"), b = $("#leafIn").toDataURL("image/png"), w = window.open("", "_blank");
+    if (!w) { toast("팝업이 막혀 있어요. 이미지로 저장해 인쇄해 주세요"); return; }
+    w.document.write('<!DOCTYPE html><title>취향은 옮는다 리플릿</title><style>@page{size:A4 landscape;margin:0}body{margin:0}img{width:297mm;height:210mm;display:block;page-break-after:always}</style><img src="' + a + '"><img src="' + b + '"><script>onload=()=>setTimeout(()=>print(),300)<\/script>');
+    w.document.close();
+  };
+}
+const LF = "'IBM Plex Sans KR', sans-serif", LM = "'IBM Plex Mono', monospace";
+function lt(ctx, text, x, y, w, size, opt){
+  opt = opt || {}; ctx.font = (opt.weight || 400) + " " + size + "px " + (opt.mono ? LM : LF); ctx.fillStyle = opt.color || "#141414"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  const lh = opt.lh || size * 1.62; let yy = y;
+  String(text).split("\n").forEach(par => { wrapText(ctx, par, w).forEach(l => { ctx.fillText(l, x, yy); yy += lh; }); });
+  return yy;
+}
+function leafBase(ctx){ const W = 2339, H = 1654, P = W / 3; ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#d9d9d6"; ctx.lineWidth = 2; ctx.setLineDash([10, 10]); [P, P * 2].forEach(x => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }); ctx.setLineDash([]); return { W, H, P, M: 76 }; }
+function drawLeafOut(qr, url){
+  const ctx = $("#leafOut").getContext("2d"), { W, H, P, M } = leafBase(ctx), cw = P - M * 2;
+  // ① 관람 안내
+  let x = M, y = M + 20;
+  y = lt(ctx, "관람 안내", x, y, cw, 20, { mono: 1, color: "#8a8a8a" }) + 14;
+  y = lt(ctx, "이렇게 둘러봐요", x, y + 10, cw, 40, { weight: 700 }) + 16;
+  [["QR 코드를 찍어 들어가요.", "휴대폰 세로 화면, 크롬이나 사파리가 좋아요."], ["좋아하는 것 하나를 적어요.", "서문의 설문이에요. 이름은 쓰지 않아요."], ["방마다 하나씩 남겨요.", "박동, 스티커, 점, 사탕, 줄 길이. 남겨야 다음 방이 열려요."], ["누군가의 취향을 받아요.", "마지막 페이지 앞에서, 누구의 것인지 모르는 취향 하나가 옮아 와요."], ["점과 점을 이어요.", "‘나도 좋아해요’, ‘관심이 생겼어요’를 누르면 내 점이 다른 점과 이어져요."], ["나의 동심원을 저장해요.", "마지막 페이지에서 내 취향이 어디까지 번졌는지 볼 수 있어요."]].forEach((st, i) => {
+    lt(ctx, (i + 1) + ".", x, y, 40, 26, { weight: 700 }); let yy = lt(ctx, st[0], x + 42, y, cw - 42, 26, { weight: 700, lh: 40 }); yy = lt(ctx, st[1], x + 42, yy, cw - 42, 25, { lh: 40, color: "#333" }); y = yy + 14; });
+  y = lt(ctx, "화면 오른쪽 위의 ‘쉬운 말’을 켜면 쉬운 설명이, ‘듣기’를 켜면 읽어 주는 소리가, ‘오디오 가이드’ 버튼을 누르면 작품 해설이 나와요. ‘목차’로 지나온 방에 다시 갈 수 있어요.", x, y + 6, cw, 20, { color: "#555", lh: 33 });
+  let ly = H - M - 3 * 70 + 40; ["오늘 새로 관심이 생긴 것:", "그건 누구에게서 옮아 왔나요?", "내 취향은 누구에게 옮아 갔을까요?"].forEach(t => { lt(ctx, t, x, ly + 40, cw, 22, { color: "#555" }); ctx.strokeStyle = "#bbb"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, ly + 54); ctx.lineTo(x + cw, ly + 54); ctx.stroke(); ly += 70; });
+  // ② 해 보기
+  x = P + M; y = M + 20;
+  y = lt(ctx, "해 보기", x, y, cw, 20, { mono: 1, color: "#8a8a8a" }) + 14;
+  y = lt(ctx, "오늘 찾은 조형언어", x, y + 10, cw, 40, { weight: 700 }) + 6;
+  y = lt(ctx, "작품과 화면에서 찾은 것에 표시해 보세요. 어느 작품에서 찾았는지 옆에 번호를 적어도 좋아요.", x, y, cw, 25, { lh: 41 }) + 14;
+  const words = ["점", "선", "면", "반복", "변화", "리듬", "대비", "조화", "균형", "양감", "번짐", "색의 혼합"];
+  words.forEach((w, i) => { const cx = x + (i % 3) * (cw / 3), cy = y + Math.floor(i / 3) * 62; ctx.strokeStyle = "#141414"; ctx.lineWidth = 2.5; ctx.strokeRect(cx, cy, 30, 30); lt(ctx, w, cx + 44, cy + 26, cw / 3 - 50, 26); });
+  y += 4 * 62 + 30;
+  y = lt(ctx, "이 전시는", x, y, cw, 20, { mono: 1, color: "#8a8a8a" }) + 8;
+  y = lt(ctx, "좋아하는 것이 나에게서 친구로, 친구의 친구로, 얼굴 모르는 사람에게까지 동심원처럼 번져 가는 모습을 보여 주는 전시예요. 내가 좋아하는 것이 어디서 왔고 어디까지 번지는지 보면서, 나와 다른 사람이 서로 영향을 주고받는다는 것을 느껴 보세요.", x, y, cw, 25, { lh: 42 }) + 24;
+  y = lt(ctx, "함께 이야기해요", x, y, cw, 20, { mono: 1, color: "#8a8a8a" }) + 8;
+  y = lt(ctx, "친구와 이어진 선은 무엇 때문에 생겼나요?\n아무와도 이어지지 않은 점은 나와 상관없는 점일까요?", x, y, cw, 25, { lh: 42 }) + 18;
+  KCOL.forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 12 + i * 34, y, 11, 0, 6.29); ctx.fill(); });
+  let cy2 = H - M - 230;
+  cy2 = lt(ctx, "라파엘 로사노-헤머 〈Pulse Room〉 2006 · 쿠사마 야요이 〈The Obliteration Room〉 2002– · 김환기 〈어디서 무엇이 되어 다시 만나랴〉 1970 · 펠릭스 곤잘레스-토레스 〈“Untitled” (Portrait of Ross in L.A.)〉 1991 · 테칭 시에·린다 몬타노 〈Art/Life: One Year Performance〉 1983–1984", x, cy2, cw, 19, { color: "#555", lh: 31 }) + 10;
+  lt(ctx, "작품의 저작권은 각 작가와 소장처에 있으며 비영리 교육 목적으로 소개합니다. 웹사이트의 체험은 원작의 재현이 아닙니다.\n기획 이시윤", x, cy2, cw, 19, { color: "#555", lh: 31 });
+  // ③ 표지
+  x = P * 2 + M; y = M + 20;
+  lt(ctx, "온라인 전시", x, y, cw, 20, { mono: 1, color: "#8a8a8a" });
+  y = lt(ctx, "취향은\n옮는다", x, y + 150, cw, 118, { weight: 700, lh: 128 }) + 10;
+  y = lt(ctx, "님은 내가 사랑할 뿐 아니라\n나를 사랑하나니라.", x, y, cw, 27, { lh: 44 });
+  y = lt(ctx, "한용운, 「군말」, 『님의 침묵』, 1926", x, y + 2, cw, 19, { color: "#8a8a8a" }) + 30;
+  y = lt(ctx, "좋아하는 것이 있는 친구 곁에 있으면, 나도 모르게 그게 좋아질 때가 있어요. 그럼 내가 좋아하는 것들은 정말 나만의 것일까요?", x, y, cw, 27, { lh: 46 }) + 24;
+  [["서문", "좋아하는 것 하나 적기"], ["제1전시실", "나만의 것도 아닌 · 01, 02"], ["제2전시실", "너만의 것도 아닌 · 03, 04"], ["제3전시실", "하나도 둘도 아닌 · 05, 06"]].forEach(([a, b]) => {
+    ctx.strokeStyle = "#d9d9d6"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + cw, y); ctx.stroke();
+    lt(ctx, a, x, y + 40, 150, 19, { mono: 1, color: "#8a8a8a" }); lt(ctx, b, x + 160, y + 40, cw - 160, 24, { weight: a === "서문" ? 400 : 700 }); y += 62; });
+  const qs = 230, qy = H - M - qs;
+  ctx.strokeStyle = "#d9d9d6"; ctx.strokeRect(x, qy, qs, qs);
+  if (qr) ctx.drawImage(qr, x + 12, qy + 12, qs - 24, qs - 24); else lt(ctx, "사이트 주소에서\n열면 QR 코드가\n생겨요", x + 30, qy + 90, qs - 40, 18, { color: "#8a8a8a", lh: 30 });
+  let ty = lt(ctx, "휴대폰으로 찍어 들어가요.", x + qs + 26, qy + 70, cw - qs - 26, 23, { weight: 700, lh: 36 });
+  ty = lt(ctx, "세로 화면, 크롬이나 사파리로 보세요.", x + qs + 26, ty, cw - qs - 26, 21, { lh: 34, color: "#333" });
+  if (url) lt(ctx, decodeURIComponent(url), x + qs + 26, ty + 10, cw - qs - 26, 16, { mono: 1, color: "#555", lh: 26 });
+}
+function drawLeafIn(){
+  const ctx = $("#leafIn").getContext("2d"), { W, H, P, M } = leafBase(ctx), cw = P - M * 2;
+  LEAF_WORKS.forEach(([room, sub, works, write], k) => {
+    const x = P * k + M; let y = M + 20;
+    lt(ctx, room, x, y, cw, 20, { mono: 1, color: "#8a8a8a" });
+    y = lt(ctx, sub, x, y + 52, cw, 34, { weight: 700 }) - 18;
+    ctx.fillStyle = "#141414"; ctx.fillRect(x, y, cw, 3); y += 46;
+    works.forEach(([no, title, by, body, find, ask]) => {
+      lt(ctx, no, x, y, cw, 20, { mono: 1, color: "#8a8a8a" });
+      y = lt(ctx, title, x, y + 38, cw, 30, { weight: 700, lh: 40 });
+      y = lt(ctx, by, x, y - 4, cw, 19, { color: "#555" }) + 10;
+      y = lt(ctx, body, x, y, cw, 24, { lh: 40 }) + 6;
+      [[find, "찾아보기", "#d9d9d6"], [ask, "생각해 보기", "#141414"]].forEach(([t, lab, bar]) => {
+        const y0 = y; ctx.font = "700 22px " + LF; const lw = ctx.measureText(lab).width + 14;
+        lt(ctx, lab, x + 18, y + 22, lw, 22, { weight: 700 });
+        const lines = wrapText((ctx.font = "400 22px " + LF, ctx), t, cw - 18 - lw); let yy = y + 22;
+        lines.forEach((l, i) => { ctx.fillStyle = "#141414"; ctx.fillText(l, x + 18 + (i === 0 ? lw : 0), yy); yy += 35; });
+        ctx.fillStyle = bar; ctx.fillRect(x, y0, 5, yy - y0 - 10); y = yy + 8; });
+      y += 34;
+    });
+    const [w1, w2] = write.split("|"), bh = 150, by0 = H - M - bh;
+    ctx.strokeStyle = "#141414"; ctx.lineWidth = 2.5; ctx.strokeRect(x, by0, cw, bh);
+    lt(ctx, "적어 보기", x + 24, by0 + 42, cw, 19, { mono: 1, color: "#8a8a8a" });
+    lt(ctx, w1 + "\n" + w2, x + 24, by0 + 84, cw - 48, 22, { lh: 38 });
+  });
+}
+
 /* ---------- 오디오 가이드 (원고는 화면에 보이지 않음) ---------- */
 const GUIDE = {"intro": ["〈취향은 옮는다〉에 오신 것을 환영합니다.", "입구에서 보신 영상은 메트로놈 실험입니다. 한 판 위에 놓인 메트로놈들은 처음에는 제각각 흔들리지만, 판을 타고 전해지는 아주 작은 진동 때문에 서로를 조금씩 끌어당깁니다. 누가 누구를 따라간 것인지는 알 수 없습니다.", "이 전시는 그 메트로놈들처럼, 우리가 서로에게 조금씩 옮아 있다는 이야기입니다. 내가 좋아하는 노래, 자주 가는 곳, 입버릇 하나까지, 그 처음을 따라가 보면 누군가가 있을 때가 많습니다.", "전시는 세 개의 전시실로 되어 있습니다. 첫 번째 전시실에서는 나에게서 나간 것을, 두 번째 전시실에서는 나에게 들어온 것을, 세 번째 전시실에서는 그 사이의 거리를 봅니다.", "방마다 작은 체험이 있고, 남긴 기록은 이름 없이 모여 마지막 작품이 됩니다. 그럼 먼저, 좋아하는 것 하나를 적어 주세요."], "pulse": ["01번, 라파엘 로사노-헤머의 〈Pulse Room〉입니다.", "이 방에는 백열전구 수백 개가 같은 간격으로 매달려 있습니다. 잠깐 방 전체를 한눈에 보세요. 모두 같은 모양인데, 깜빡이는 박자는 하나도 같지 않습니다.", "이 불빛들은 이 방을 다녀간 사람들의 심장박동입니다. 입구의 손잡이를 두 손으로 잡으면, 그 사람의 박동이 바로 앞 전구로 옮겨 가 깜빡이기 시작합니다. 다음 사람이 오면 그 불빛은 한 칸 옆으로 밀려나고, 가장 오래된 박동은 결국 방에서 꺼집니다.", "작가는 우리 몸속 가장 내밀한 전기를 건물 크기로 키우고 싶었다고 말했습니다. 평소에는 나만 느끼는 박동이, 여기서는 모르는 사람들의 박동 사이에서 함께 방을 밝힙니다.", "가까운 전구 하나를 골라 보세요. 이 빛은 누구의 심장박동일까요?"], "oblit": ["02번, 쿠사마 야요이의 〈The Obliteration Room〉입니다.", "이 방은 처음에는 온통 하얀색입니다. 의자도, 식탁도, 벽에 걸린 액자도 모두 하얗게 칠한 평범한 가정집 거실입니다. 관람객은 입구에서 동그란 색 스티커를 받아 방 어디에든 붙입니다.", "사진 속 방을 보세요. 몇 주가 지나면 하얀 방은 셀 수 없이 많은 점으로 뒤덮입니다. 가구의 윤곽도, 벽과 바닥의 경계도 점 아래로 흐려집니다.", "쿠사마는 어릴 때부터 눈앞에 점과 무늬가 번지는 환각을 겪었고, 점으로 자신과 세상을 덮는 일을 ‘자기 소멸’이라고 불렀습니다. 이 방에서는 그 점을 수많은 사람이 함께 찍습니다.", "내가 붙인 점은 붙이는 순간 다른 사람들의 점과 섞여, 다시 찾기 어려워집니다. 그렇다면 이 방은 누가 만들었을까요?"], "whanki": ["03번, 김환기의 〈어디서 무엇이 되어 다시 만나랴〉입니다. 1970년, 뉴욕에서 그린 그림입니다.", "사람 키보다 큰 화면이 작은 푸른 점으로 가득합니다. 먼저 멀리서 보세요. 하나의 푸른 바다나 밤하늘처럼 보입니다. 이제 가까이 다가가 보세요. 점마다 진하기도, 물감이 번진 모양도 조금씩 다릅니다. 화가는 점 하나를 찍고, 그 둘레를 네모로 여러 번 둘러쌌습니다.", "뉴욕에서 홀로 작업하던 김환기는, 점을 찍으며 서울의 친구들과 고향의 하늘과 산을 생각했다고 일기에 적었습니다. 제목은 친구였던 김광섭 시인의 시 「저녁에」의 마지막 구절에서 가져왔습니다. 이 그림은 그해 한국미술대상전에서 대상을 받았습니다.", "한 사람의 화면을, 그가 그리워한 사람들이 가득 채우고 있습니다. 이 점들은 누구일까요?"], "fgt": ["04번, 펠릭스 곤잘레스-토레스의 〈무제, 로스의 초상〉입니다.", "전시장 한쪽 모서리에 알록달록한 포장 사탕이 쌓여 있습니다. 텅 빈 벽과 바닥 사이에서, 사탕 더미만 작은 산처럼 솟아 있습니다.", "사탕 더미의 무게는 약 79킬로그램, 작가의 연인 로스가 건강했을 때의 몸무게입니다. 로스는 1991년, 병으로 세상을 떠났습니다.", "관람객은 사탕을 하나씩 가져갈 수 있습니다. 사람들이 가져갈수록 더미는 줄어들어, 병으로 야위어 가던 몸을 떠올리게 합니다. 하지만 미술관은 사탕을 다시 채워 넣습니다. 줄어들고 다시 차오르기를 끝없이 되풀이하는 것입니다.", "사탕 하나를 입에 넣는 순간, 한 사람의 그리움이 모르는 사람에게로 옮아 옵니다. 이 사탕은, 이 슬픔은 지금 누구에게 있을까요?"], "rope": ["05번, 테칭 시에와 린다 몬타노의 〈아트/라이프: 1년 퍼포먼스〉, 흔히 ‘로프 피스’라고 부르는 작품입니다.", "1983년 7월 4일부터 꼭 1년 동안, 두 작가는 약 2.4미터의 줄로 서로의 허리를 묶고 지냈습니다. 밥을 먹을 때도, 잠을 잘 때도, 밖에 나갈 때도 늘 함께였습니다. 규칙은 하나 더 있었습니다. 1년 동안 서로의 몸에 닿지 않는 것입니다.", "사진 속 두 사람 사이의 줄을 보세요. 한 사람이 움직이면 다른 사람도 따라 움직여야 합니다. 대만에서 온 남성 작가와 미국의 여성 작가, 자란 나라도 성별도 다른 두 사람이 한 줄 위에서 1년 내내 균형을 맞추었습니다.", "두 사람은 늘 묶여 있었지만 하나가 되지 않았고, 떨어져 있었지만 혼자도 아니었습니다. 이 1년은 누구의 삶일까요?"], "final": ["마지막, 06번 〈옮은 점들〉입니다. 이 작품은 이 전시를 다녀간 여러분이 함께 만들었습니다.", "화면의 점 하나는 한 사람입니다. 점의 깜빡임은 첫 번째 방에서 남긴 맥박, 색은 두 번째 방에서 고른 스티커, 네모로 번진 둘레는 세 번째 방에서 찍은 점, 섞인 색은 가져간 사탕, 점을 둘러싼 점선은 다섯 번째 방에서 정한 줄 길이에서 왔습니다.", "점의 자리는 처음에 적은 ‘좋아하는 것’으로 정해집니다. 비슷한 것을 좋아하는 사람끼리 가까이 모입니다. ‘나도 좋아해요’를 누르면 두 점이 줄로 이어지고, 입구의 메트로놈처럼 서로의 박자가 조금씩 맞춰집니다. ‘관심이 생겼어요’를 누르면 그 사람의 색이 내 점으로 옮아 옵니다.", "‘나’라고 쓰인 점을 찾아보세요. 그 점에는 누구의 박동과 누구의 색이 섞여 있나요? 당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?"]};
 let agCur = null, agAudio = null;
@@ -1451,14 +1618,10 @@ function initModes(){
   // 눌러 들을 수 있는 문단 표시 (페이지를 열 때마다)
   const mark = () => $$(SPK_SEL).forEach(el => el.classList.add("spk")); mark();
 }
-function openTeach(){
-  const u = new URL(location.href); u.hash = ""; u.searchParams.set("교사", "1");
-  if (!GROUP) toast("반 주소로 들어오면 그 반의 판만 열립니다");
-  window.open(u.toString(), "_blank");
-}
+
 
 /* ---------- 시작 ---------- */
-renderMedia(); initSurvey(); initModes(); $("#tocTog").onclick = openToc; addEventListener("keydown", e => { if (e.key === "Escape") closeToc(); }); if (TEACH) document.body.classList.add("teach"); initPager();
+renderMedia(); initSurvey(); initModes(); initGrp(); $("#tocTog").onclick = openToc; addEventListener("keydown", e => { if (e.key === "Escape") closeToc(); }); if (TEACH) document.body.classList.add("teach"); initPager();
 if (GROUP) { $("#groupTag").textContent = GROUP + "의 판"; $("#top b").textContent = "취향은 옮는다 · " + GROUP; }
 $("#circleBtn").onclick = openCircle;
 initPulse(); initOblit(); initWhanki(); initCandy(); initRope(); initGift(); initFinal();
