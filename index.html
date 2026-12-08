@@ -271,6 +271,14 @@ a.btn{text-decoration:none;display:inline-block}
   #hero .c.bl{bottom:24px}
   #hero .credit{display:none}
 }
+
+/* 전시실 입구 */
+.room.hall{display:flex;overflow:auto;background:var(--bg)}
+.hall .wrap{margin:auto;max-width:560px;padding:96px 28px}
+.hall h2{font-size:clamp(30px,7vw,52px);font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:10px 0 28px}
+.hall p{line-height:1.85;color:var(--fg2)}
+.hall .list{margin-top:28px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--fg3,#777);line-height:1.8}
+.roomtag{font-size:11px;letter-spacing:.06em;color:var(--fg3,#777);margin:0 0 10px}
 @media (prefers-reduced-motion:reduce){.room{transition:none!important}}
 </style>
 </head>
@@ -313,9 +321,16 @@ a.btn{text-decoration:none;display:inline-block}
 </section>
 
 <!-- ========== 1 ========== -->
+<section class="room hall" id="hall1" data-name="제1전시실 · 나만의 것도 아닌">
+  <div class="wrap">
+    <p class="k">제1전시실</p>
+    <h2>나만의 것도 아닌</h2>
+  </div>
+</section>
+
 <section class="room work" id="pulse" data-name="Pulse Room">
   <div class="side">
-    <div class="no">01</div><h2>Pulse Room</h2><p class="artist">라파엘 로사노-헤머, 2006</p>
+    <p class="roomtag">제1전시실 · 나만의 것도 아닌</p><div class="no">01</div><h2>Pulse Room</h2><p class="artist">라파엘 로사노-헤머, 2006</p>
     <div class="media" data-media="pulse"></div>
     <p class="spec1">백열전구, 전압 조절기, 심박 센서, 컴퓨터, 금속 구조물 · 가변 크기 · 몬트리올 현대미술관 등 소장</p>
     <p class="k">작품</p>
@@ -340,7 +355,7 @@ a.btn{text-decoration:none;display:inline-block}
 <!-- ========== 2 ========== -->
 <section class="room work" id="oblit" data-name="The Obliteration Room">
   <div class="side">
-    <div class="no">02</div><h2>The Obliteration Room</h2><p class="artist">쿠사마 야요이, 2002–</p>
+    <p class="roomtag">제1전시실 · 나만의 것도 아닌</p><div class="no">02</div><h2>The Obliteration Room</h2><p class="artist">쿠사마 야요이, 2002–</p>
     <div class="media" data-media="oblit"></div>
     <p class="spec1">가구, 흰 페인트, 원형 스티커 · 가변 크기 · 퀸즐랜드 미술관·현대미술관(QAGOMA) 소장</p>
     <p class="k">작품</p>
@@ -352,7 +367,7 @@ a.btn{text-decoration:none;display:inline-block}
     <p class="k">이 전시에서</p>
     <div class="why">
       <p>쿠사마의 점은 캔버스와 방뿐 아니라 자기 몸과 다른 사람의 몸 위에도 찍혔습니다. 나를 덮어 경계를 지우던 그 점을, 이 방에서는 수많은 관람객이 함께 찍습니다.</p>
-      <p>점이 반복되며 면을 덮으면 <b><i>형태와 바탕의 경계</i></b>가 사라집니다. 이 방에서는 내가 붙인 점과 남이 붙인 점을 구분할 수 없습니다. 그런데도 방은 분명히 바뀌었고, 그 변화는 누구 한 사람의 것이 아닙니다. 나를 이루는 것도 이렇게 여러 사람의 손이 함께 만든 것이라고 보았습니다.</p>
+      <p>점이 반복되며 면을 덮으면 <b><i>형태와 바탕의 경계</i></b>가 사라집니다. 이 방에서는 내가 붙인 점과 남이 붙인 점을 구분할 수 없습니다. 그런데도 방은 분명히 바뀌었고, 그 변화는 누구 한 사람의 것이 아닙니다. 내가 붙인 점은 내 손을 떠나는 순간 나만의 점이 아니게 됩니다. 이 방에서는 내 것이 밖으로 나가 다른 것들과 섞이는 모습을 보았습니다.</p>
     </div>
     <p class="q">이 방은 누가 만들었을까요?</p>
     <p class="k">체험</p>
@@ -363,9 +378,16 @@ a.btn{text-decoration:none;display:inline-block}
 </section>
 
 <!-- ========== 3 ========== -->
+<section class="room hall" id="hall2" data-name="제2전시실 · 너만의 것도 아닌">
+  <div class="wrap">
+    <p class="k">제2전시실</p>
+    <h2>너만의 것도 아닌</h2>
+  </div>
+</section>
+
 <section class="room work" id="whanki" data-name="어디서 무엇이 되어 다시 만나랴">
   <div class="side">
-    <div class="no">03</div><h2>어디서 무엇이 되어 다시 만나랴</h2><p class="artist">김환기, 1970</p>
+    <p class="roomtag">제2전시실 · 너만의 것도 아닌</p><div class="no">03</div><h2>어디서 무엇이 되어 다시 만나랴</h2><p class="artist">김환기, 1970</p>
     <div class="media" data-media="whanki"></div>
     <p class="spec1">캔버스에 유채 · 236 × 172 cm · 개인 소장 · 제1회 한국미술대상전 대상</p>
     <p class="k">작품</p>
@@ -390,7 +412,7 @@ a.btn{text-decoration:none;display:inline-block}
 <!-- ========== 4 ========== -->
 <section class="room work" id="fgt" data-name="Untitled (Portrait of Ross in L.A.)">
   <div class="side">
-    <div class="no">04</div><h2>“Untitled” (Portrait of Ross in L.A.)</h2><p class="artist">펠릭스 곤잘레스-토레스, 1991</p>
+    <p class="roomtag">제2전시실 · 너만의 것도 아닌</p><div class="no">04</div><h2>“Untitled” (Portrait of Ross in L.A.)</h2><p class="artist">펠릭스 곤잘레스-토레스, 1991</p>
     <div class="media" data-media="fgt"></div>
     <p class="spec1">색색의 포장지로 싼 사탕, 무한 공급 · 이상적 무게 175파운드(약 79kg) · 시카고 미술관 소장</p>
     <p class="k">작품</p>
@@ -401,7 +423,7 @@ a.btn{text-decoration:none;display:inline-block}
     </div>
     <p class="k">이 전시에서</p>
     <div class="why">
-      <p>로스를 모르는 관람객이 그의 몸무게에서 사탕 하나를 가져가 입에 넣습니다. 다른 사람의 일부가 나에게 들어오는 순간입니다. 한 사람의 애도가 그 사람 안에 갇히지 않고, 모르는 사람들에게 조금씩 옮겨 갑니다.</p>
+      <p>로스를 모르는 관람객이 그의 몸무게에서 사탕 하나를 가져가 입에 넣습니다. 다른 사람의 일부가 나에게 들어오는 순간입니다. 한 사람의 애도가 그 사람 안에 갇히지 않고, 그를 모르는 나에게까지 조금씩 옮아 옵니다.</p>
       <p>물론 관람객의 마음이 작가의 슬픔과 같아지는 것은 아닙니다. 그래도 사탕을 가져간 순간부터 그 슬픔을 작가만의 것이라고 딱 잘라 말하기는 어려워집니다. 사탕이 줄고 다시 채워져도 무게라는 기준이 남아, 작품은 여전히 ‘로스의 초상’입니다. 누군가를 이루는 것이 정해진 사탕이 아니라 그 사탕을 주고받는 관계라는 것도 보여 줍니다.</p>
     </div>
     <p class="q">이 사탕은, 이 슬픔은 지금 누구에게 있을까요?</p>
@@ -413,9 +435,16 @@ a.btn{text-decoration:none;display:inline-block}
 </section>
 
 <!-- ========== 5 ========== -->
+<section class="room hall" id="hall3" data-name="제3전시실 · 하나도 둘도 아닌">
+  <div class="wrap">
+    <p class="k">제3전시실</p>
+    <h2>하나도 둘도 아닌</h2>
+  </div>
+</section>
+
 <section class="room work" id="rope" data-name="Art/Life: One Year Performance">
   <div class="side">
-    <div class="no">05</div><h2>Art/Life: One Year Performance 1983–1984</h2><p class="artist">테칭 시에 · 린다 몬타노</p>
+    <p class="roomtag">제3전시실 · 하나도 둘도 아닌</p><div class="no">05</div><h2>Art/Life: One Year Performance 1983–1984</h2><p class="artist">테칭 시에 · 린다 몬타노</p>
     <div class="media" data-media="rope"></div>
     <p class="spec1">1983년 7월 4일 오후 6시 – 1984년 7월 4일 오후 6시 · 길이 8피트(약 2.4m) 밧줄 · 매일의 사진과 대화 녹음으로 기록 · 흔히 〈Rope Piece〉로 불림</p>
     <p class="k">작품</p>
@@ -555,14 +584,23 @@ const store = {
   emit(){ this.listeners.forEach(f => { try { f(); } catch(e){ console.error(e); } }); },
   async load(){
     const mine = r => (r.g || "") === GROUP;
-    if (!SCRIPT_URL) { this.rows = sampleRows().concat(LS.get("tp_local_rows", []).filter(mine)); this.ready = true; this.emit(); return; }
+    if (!SCRIPT_URL) { this.rows = sampleRows().concat(LS.get("tp_local_rows", []).filter(mine)); this.restoreMe(); this.ready = true; this.emit(); return; }
     try {
       const j = await (await fetch(SCRIPT_URL + "?t=" + Date.now())).json();
       const pending = LS.get("tp_pending", []), ids = new Set((j.rows || []).map(x => x.id));
       this.rows = sampleRows().concat((j.rows || []).concat(pending.filter(p => !ids.has(p.id))).filter(mine));
       LS.set("tp_pending", pending.filter(p => !ids.has(p.id) && Date.now() - p.t < 6e5));
     } catch(e) { console.warn("불러오기 실패", e); }
-    this.ready = true; this.emit();
+    this.restoreMe(); this.ready = true; this.emit();
+  },
+  /* 이 브라우저에 남긴 설문은 있는데 시트에서 지워졌거나 아직 안 올라간 경우: 내 응답을 다시 넣고 다시 보낸다 */
+  restoreMe(){
+    const m = LS.get("tp_me", null); if (!m || !m.item || !m.why) return;
+    if (this.rows.some(r => r.kind === "response" && r.vid === VID)) return;
+    const row = Object.assign({ id: m.id || uid(), kind: "response", vid: VID, t: m.t || Date.now(), item: m.item, why: m.why, who: m.who || "" }, GROUP ? { g: GROUP } : {});
+    this.rows.push(row);
+    if (SCRIPT_URL) fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) }).catch(() => {});
+    else { const all = LS.get("tp_local_rows", []); if (!all.some(r => r.id === row.id)) { all.push(row); LS.set("tp_local_rows", all.slice(-4000)); } }
   },
   add(kind, data){
     const row = Object.assign({}, data, { id: uid(), kind, vid: VID, t: Date.now() }, GROUP ? { g: GROUP } : {});
@@ -1008,7 +1046,7 @@ function initFinal(){
     [["same", "나도 좋아해요"], ["new", "관심이 생겼어요"]].forEach(([t, label]) => {
       const b = document.createElement("button"); b.className = "btn" + (t === "new" ? " ghost" : ""); b.textContent = done(t) ? label + " ✓" : label; b.disabled = done(t);
       b.onclick = () => {
-        if (!byVid.has(VID)) { toast("서문에서 설문을 먼저 남겨 주세요"); go("intro", true); return; }
+        if (!me.get()) { toast("서문에서 설문을 먼저 남겨 주세요"); go("intro", true); return; }
         store.add("react", { to: n.vid, type: t });
         if (t === "new") flows.push({ a: byVid.get(n.vid), b: byVid.get(VID), t: 0 });
         toast(t === "same" ? "두 점이 줄로 이어졌습니다" : "그 점의 색이 당신에게 옮아 옵니다"); renderPanel();
