@@ -628,13 +628,13 @@ body.teach #myDot{display:none}
     <div class="easytext"><p>이 화면의 점 하나하나는 이 전시를 다녀간 사람이에요. 점의 깜빡임은 그 사람의 맥박, 색은 그 사람이 붙인 스티커 색들을 섞어 만든 색이에요.</p><p>비슷한 것을 좋아하는 사람끼리 가까이 모여요. ‘나도 좋아해요’를 누르면 두 점이 줄로 이어지고, ‘관심이 생겼어요’를 누르면 그 사람의 색이 내 점으로 옮아 와요.</p><p class="find"><b>찾아보기</b> ‘나’ 표시가 있는 내 점을 찾아보세요. 내 점에는 누구의 색이 섞여 있나요?</p></div>
     <p class="about" style="margin:6px 0 0">이 화면의 <b><i>점</i></b> 하나는 이 전시를 다녀간 한 사람입니다. 깜빡임의 <b><i>리듬</i></b>은 그 사람의 맥박, 점의 <b><i>색</i></b>은 붙인 스티커 색들을 물감처럼 섞어 만든 색, 네모 둘레의 <b><i>번짐</i></b>은 김환기 방에서 찍은 점, 섞인 색은 가져간 사탕, 점 둘레의 점선은 5번 방에서 정한 줄 길이에서 왔습니다.</p>
     <p class="about" style="margin:8px 0 0">같은 것을 좋아하는 점들은 <b><i>선</i></b>으로 이어지고, 서로 다른 리듬이 서서히 맞춰집니다. 관심이 옮은 점에는 다른 사람의 색이 <b><i>혼합</i></b>됩니다. 서로 다른 점들이 <b><i>반복</i></b>과 <b><i>변화</i></b> 속에서 하나의 화면을 이룹니다.</p>
-    <p class="about" style="margin:8px 0 0">점의 자리는 설문 응답으로 정해집니다. 응답의 뜻을 숫자로 바꿔 비교하고, 뜻이 가까운 사람끼리 모이도록 놓았습니다. 점 사이의 <b><i>거리</i></b>가 곧 응답 사이의 거리이고, 점들은 그 자리를 중심으로 떠다닙니다.</p>
+    <p class="about" style="margin:8px 0 0">점의 자리는 설문 응답으로 정해집니다. 응답의 뜻을 숫자로 바꿔 비교하고, 뜻이 가까운 사람끼리 모이도록 놓았습니다. 점 사이의 <b><i>거리</i></b>가 곧 응답 사이의 거리입니다. 그 공간을 내 점 곁에서 둘러보고, 흔들고, 끌어당길 수 있습니다.</p>
     <p class="q" style="margin:12px 0 0">당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?</p>
     <p class="faint" style="margin:10px 0 0">내 점에 섞인 색들이 모두 누군가에게서 왔다면, 그중 무엇도 당연하지는 않습니다.</p></div>
   <div class="rcol">
   <div class="c tr card"><p class="statline" id="statL"></p><p class="statline" id="statR" style="color:var(--fg3)"></p></div>
   <div class="c bl card panel" id="panel"><p class="hint">점을 누르면 그 사람이 좋아하는 것이 보입니다.</p></div>
-  <div class="c br card"><p class="how">나도 좋아해요: 두 점이 두 사람이 정한 길이의 줄로 이어지고, 박자가 서서히 맞춰집니다.<br>관심이 생겼어요: 그 점의 색이 당신의 점으로 옮아 옵니다.</p>
+  <div class="c br card"><p class="how">빈 곳을 끌면 내 점 곁에서 사방을 둘러볼 수 있고, 다른 점을 끌면 내 쪽으로 끌려옵니다.<br>나도 좋아해요: 두 점이 두 사람이 정한 길이의 줄로 이어지고, 박자가 서서히 맞춰집니다.<br>관심이 생겼어요: 그 점의 색이 당신의 점으로 옮아 옵니다.</p>
     <div class="ctrl"><button class="btn ghost" id="circleBtn">나의 동심원 만들기</button><button class="btn ghost" onclick="openLeaflet()">리플릿 보기</button><button class="btn" id="randBtn">누군가의 취향 받아 보기</button></div>
     <details style="margin-top:12px"><summary class="note" style="cursor:pointer;text-align:right">크레딧</summary><div class="credits" style="margin-top:8px">
       라파엘 로사노-헤머, 〈Pulse Room〉, 2006 · 쿠사마 야요이, 〈The Obliteration Room〉, 2002– · 김환기, 〈어디서 무엇이 되어 다시 만나랴〉, 1970 · 펠릭스 곤잘레스-토레스, 〈“Untitled” (Portrait of Ross in L.A.)〉, 1991 · 테칭 시에·린다 몬타노, 〈Art/Life: One Year Performance 1983–1984〉<br>
@@ -704,7 +704,7 @@ body.teach #myDot{display:none}
 </div>
 <span id="where" hidden></span>
 <div class="toast" id="toast"></div>
-<div id="myDot" hidden title="내 점: 방을 지날 때마다 변해요"><canvas id="myDotCv" width="72" height="72"></canvas><span>내 점</span></div>
+<div id="myDot" hidden title="방을 지날 때마다 변하는 내 점"><canvas id="myDotCv" width="72" height="72"></canvas></div>
 
 <script>
 /* ---------- 유틸 ---------- */
@@ -1250,17 +1250,21 @@ function initFinal(){
   const cv = $("#artCv"), tip = $("#artTip"), panel = $("#panel");
   let spot = null;
   let nodes = [], byVid = new Map(), edgesSame = [], edgesNew = [], layoutKey = "", lastW = 0, hover = -1, selected = null, flows = [];
-
+  // ── 공간: 점들은 3차원에 흩어져 있고, 카메라는 내 점 곁에서 사방을 둘러본다
+  const V3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len: a => Math.hypot(a[0], a[1], a[2]) };
+  const cam = { yaw: hash(VID + "yaw") * 6.28, pitch: -.12, wy: 0, wp: 0 }, R0 = rng(4242);
+  const stars = Array.from({ length: 320 }, () => { const u = R0() * 2 - 1, th = R0() * 6.283, r = Math.sqrt(1 - u * u); return { d: [r * Math.cos(th), u, r * Math.sin(th)], a: .08 + R0() * .3, s: R0() < .1 ? 1.6 : 1 }; });
+  const field = LS.get("tp_field", {}); // 앞서 흔들고 끌어당긴 자리 (지금은 이 브라우저에만. 나중에 모두와 공유)
   function rebuild(W, H){
     const V = visitors(), list = [...V.values()].filter(v => v.resp).sort((a, b) => a.resp.t - b.resp.t).slice(-150);
     const reacts = store.of("react");
     // 레이아웃 키: 사람·임베딩이 바뀔 때만 위치를 다시 계산
-    const key = list.map(v => v.vid + (v.resp.emb ? "e" : "")).join(",") + "|" + Math.round(W) + "x" + Math.round(H);
+    const key = list.map(v => v.vid + (v.resp.emb ? "e" : "")).join(",");
     const prev = new Map(nodes.map(n => [n.vid, n]));
     nodes = list.map(v => {
       const p = prev.get(v.vid);
       const base = baseColor(v);
-      return { vid: v.vid, v, base, col: base.slice(), x: p ? p.x : 0, y: p ? p.y : 0, tx: p ? p.tx : null, ty: p ? p.ty : null, ph: p ? p.ph : hash(v.vid) * 6.28,
+      return { vid: v.vid, v, base, col: base.slice(), a: p ? p.a : null, p: p ? p.p : null, u: p ? p.u : [0, 0, 0], sx: p ? p.sx : 0, sy: p ? p.sy : 0, vis: false, ph: p ? p.ph : hash(v.vid) * 6.28, jg: .5 + hash(v.vid + "j"),
         w: 2 * Math.PI * (v.bpm || 60 + Math.round(hash(v.vid + "b") * 30)) / 60, spread: v.spread == null ? .35 : v.spread, rope: v.rope == null ? 2.4 : +v.rope, mine: v.vid === VID };
     });
     byVid = new Map(nodes.map((n, i) => [n.vid, i]));
@@ -1272,32 +1276,27 @@ function initFinal(){
       const k = r.type + a + "-" + b; if (seen.has(k)) return; seen.add(k);
       if (r.type === "same") edgesSame.push([a, b]); else if (r.type === "new") { edgesNew.push([b, a]); nodes[a].col = mix(nodes[a].col, nodes[b].base, .3); }
     });
-    if (key !== layoutKey || nodes.some(n => !isFinite(n.tx) || !isFinite(n.ty))) { layout(W, H); layoutKey = key; }
+    if (key !== layoutKey || nodes.some(n => !n.a)) { layout3(); layoutKey = key; }
     stats();
   }
 
-  function layout(W, H){
+  function layout3(){
     const n = nodes.length; if (!n) return;
     const S = (i, j) => { const a = nodes[i].v.resp, b = nodes[j].v.resp; return (a.emb && b.emb && a.emb.length === b.emb.length) ? simEmb(a.emb, b.emb) : simText(a.item + " " + a.why, b.item + " " + b.why); };
-    // 각 점의 가장 비슷한 3명과만 끌어당긴다
+    // 각 점의 가장 비슷한 3명과만 끌어당긴다 (3차원)
     const nbr = nodes.map((_, i) => { const arr = []; for (let j = 0; j < n; j++) if (j !== i) arr.push([j, S(i, j)]); arr.sort((a, b) => b[1] - a[1]); return arr.slice(0, 3); });
-    const P = nodes.map(nd => [hash(nd.vid + "x") - .5, hash(nd.vid + "y") - .5]);
+    const P = nodes.map(nd => [hash(nd.vid + "x") - .5, hash(nd.vid + "y") - .5, hash(nd.vid + "z") - .5]);
     for (let it = 0; it < 260; it++) {
-      const F = P.map(() => [0, 0]), cool = 1 - it / 260;
-      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-        let dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d2 = dx * dx + dy * dy + 1e-4, f = .0016 / d2;
-        F[i][0] += dx * f; F[i][1] += dy * f; F[j][0] -= dx * f; F[j][1] -= dy * f;
-      }
-      nbr.forEach((list, i) => list.forEach(([j, s]) => { const dx = P[j][0] - P[i][0], dy = P[j][1] - P[i][1], k = .08 * Math.max(.05, s); F[i][0] += dx * k; F[i][1] += dy * k; F[j][0] -= dx * k * .5; F[j][1] -= dy * k * .5; }));
-      for (let i = 0; i < n; i++) { F[i][0] -= P[i][0] * .02; F[i][1] -= P[i][1] * .02; const m = Math.hypot(F[i][0], F[i][1]), lim = .05 * cool + .002; if (m > lim) { F[i][0] *= lim / m; F[i][1] *= lim / m; } P[i][0] += F[i][0]; P[i][1] += F[i][1]; }
+      const Fo = P.map(() => [0, 0, 0]), cool = 1 - it / 260;
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const d = V3.sub(P[i], P[j]), d2 = V3.dot(d, d) + 1e-4, f = .0016 / d2; for (let k = 0; k < 3; k++) { Fo[i][k] += d[k] * f; Fo[j][k] -= d[k] * f; } }
+      nbr.forEach((list, i) => list.forEach(([j, sim]) => { const d = V3.sub(P[j], P[i]), k2 = .08 * Math.max(.05, sim); for (let k = 0; k < 3; k++) { Fo[i][k] += d[k] * k2; Fo[j][k] -= d[k] * k2 * .5; } }));
+      for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) Fo[i][k] -= P[i][k] * .02; const m = V3.len(Fo[i]), lim = .05 * cool + .002; if (m > lim) Fo[i] = V3.mul(Fo[i], lim / m); P[i] = V3.add(P[i], Fo[i]); }
     }
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; P.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
-    // 데스크톱에서는 왼쪽 설명 칸과 오른쪽 칸을 피해 가운데에 놓는다
-    const wide = W >= 860, side = W >= 1100 && !document.body.classList.contains("teach"), L = side ? 470 : wide ? 140 : 40, R = side ? 440 : wide ? 140 : 40, my = wide ? 120 : 40;
-    const cxm = (L + W - R) / 2, sx = (W - L - R) / Math.max(1e-3, x1 - x0), sy = (H - my * 2) / Math.max(1e-3, y1 - y0);
-    P.forEach(([x, y], i) => { nodes[i].tx = n === 1 ? cxm : cxm + (x - (x0 + x1) / 2) * sx; nodes[i].ty = n === 1 ? H / 2 : H / 2 + (y - (y0 + y1) / 2) * sy; if (!nodes[i].x) { nodes[i].x = nodes[i].tx; nodes[i].y = nodes[i].ty; } });
+    // 가운데 = 내 점 (없으면 무리의 한가운데), 크기는 평균 거리 1이 되게
+    const mi = nodes.findIndex(nd => nd.mine), c = mi >= 0 ? P[mi] : V3.mul(P.reduce((a, b) => V3.add(a, b), [0, 0, 0]), 1 / n);
+    const rms = Math.sqrt(P.reduce((a, q) => a + V3.dot(V3.sub(q, c), V3.sub(q, c)), 0) / Math.max(1, n - (mi >= 0 ? 1 : 0))) || 1;
+    nodes.forEach((nd, i) => { nd.a = V3.mul(V3.sub(P[i], c), 1.1 / rms); if (!nd.p) { const o = field[nd.vid]; nd.p = nd.mine ? nd.a.slice() : (o ? V3.add(nd.a, o) : nd.a.slice()); } });
   }
-
   function stats(){
     $("#statL").textContent = "점 " + nodes.length + " · 같이 좋아함 " + edgesSame.length + " · 옮은 관심 " + edgesNew.length;
     if (TEACH) {
@@ -1310,29 +1309,39 @@ function initFinal(){
   }
 
   const beat = p => { const q = ((p / (2 * Math.PI)) % 1 + 1) % 1; return Math.min(1, Math.exp(-Math.pow((q - .08) / .06, 2)) + .55 * Math.exp(-Math.pow((q - .28) / .07, 2))); };
-  const nodeAt = (x, y) => { let best = -1, bd = 22; nodes.forEach((n, i) => { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = i; } }); return best; };
-
+  const nodeAt = (x, y, skipMine) => { let best = -1, bd = 26, bz = Infinity; nodes.forEach((n, i) => { if (!n.vis || (skipMine && n.mine)) return; const d = Math.hypot(n.sx - x, n.sy - y); if (d < Math.max(bd, n.rad || 0) && (d < bd - 4 || n.z < bz)) { bd = Math.max(8, d); best = i; bz = n.z; } }); return best; };
+  // ── 손: 빈 곳을 끌면 시점이 돌고, 점을 끌면 그 점이 끌려온다. 끌지 않고 누르면 그 사람의 취향
+  let drag = null;
+  const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener("pointerdown", e => { const [x, y] = pt(e); const i = nodeAt(x, y, true); drag = { x0: x, y0: y, x, y, moved: 0, grab: i >= 0 ? i : -1, t: performance.now(), depth: i >= 0 ? Math.min(nodes[i].z || 1, .9) : 0 }; try { cv.setPointerCapture(e.pointerId); } catch(_){} });
   cv.addEventListener("pointermove", e => {
+    const [x, y] = pt(e), r = cv.getBoundingClientRect();
+    if (drag) {
+      const dx = x - drag.x, dy = y - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = x; drag.y = y;
+      if (drag.grab < 0 && drag.moved > 4) { const k = 3.2 / Math.max(300, Math.min(r.width, r.height)); cam.yaw -= dx * k; cam.pitch = clamp(cam.pitch + dy * k, -1.25, 1.25); cam.wy = -dx * k * 60; cam.wp = dy * k * 60; }
+      tip.style.opacity = 0; return;
+    }
     if (e.pointerType !== "mouse") return;
-    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; hover = nodeAt(x, y);
-    if (hover < 0) { tip.style.opacity = 0; cv.style.cursor = "default"; return; }
-    cv.style.cursor = "pointer"; const rs = nodes[hover].v.resp; tip.textContent = ""; const b = document.createElement("b"); b.textContent = rs.item; tip.append(b, rs.why);
+    hover = nodeAt(x, y);
+    if (hover < 0) { tip.style.opacity = 0; cv.style.cursor = "grab"; return; }
+    cv.style.cursor = nodes[hover].mine ? "pointer" : "grab"; const rs = nodes[hover].v.resp; tip.textContent = ""; const b = document.createElement("b"); b.textContent = rs.item; tip.append(b, rs.why);
     tip.style.left = Math.min(x + 14, r.width - 250) + "px"; tip.style.top = (y + 14) + "px"; tip.style.opacity = 1;
   });
+  const up = e => { if (!drag) return; const d = drag; drag = null;
+    if (d.moved < 6) { const [x, y] = pt(e), i = nodeAt(x, y); selected = i >= 0 ? nodes[i].vid : null; renderPanel(); if (TEACH) holdUntil = performance.now() + 20000; } };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", () => { drag = null; });
   cv.addEventListener("pointerleave", () => { hover = -1; tip.style.opacity = 0; });
-  cv.addEventListener("click", e => { const r = cv.getBoundingClientRect(), i = nodeAt(e.clientX - r.left, e.clientY - r.top); selected = i >= 0 ? nodes[i].vid : null; renderPanel(); });
 
   window._enterFinal = () => { if (giftVid && !TEACH) pendingSpot = giftVid; };
   let holdUntil = 0;
   if (TEACH) {
-    cv.addEventListener("click", () => { holdUntil = performance.now() + 20000; });
     setInterval(() => {
       if (current !== "final" || !nodes.length || performance.now() < holdUntil) return;
       const pool = nodes.filter(n => n.vid !== selected); const n = (pool.length ? pool : nodes)[Math.floor(Math.random() * (pool.length || nodes.length))];
       selected = n.vid; spot = { vid: n.vid, t: 0 }; renderPanel();
     }, 7000);
   }
-  window._finalNodes = () => nodes.map(n => ({ x: n.x, y: n.y, mine: n.mine }));
+  window._finalNodes = () => nodes.map(n => ({ x: n.sx, y: n.sy, mine: n.mine, vis: n.vis }));
   let pendingSpot = null;
   $("#randBtn").onclick = () => {
     const pool = nodes.filter(n => !n.mine && n.vid !== selected);
@@ -1367,52 +1376,75 @@ function initFinal(){
     panel.appendChild(acts);
   }
 
-  let lastRows = -1, lastH = 0;
+  let lastRows = -1, lastH = 0, saveT = 0;
   store.onChange(() => { lastRows = -1; });
+  const saveField = () => { const out = {}; nodes.forEach(n => { if (!n.mine && n.p && n.a) { const o = V3.sub(n.p, n.a); if (V3.len(o) > .01) out[n.vid] = o.map(v => Math.round(v * 1000) / 1000); } }); LS.set("tp_field", out); };
   animate(cv, (dt, t) => {
     const { ctx, W, H } = fit(cv);
     if (lastRows !== store.rows.length || W !== lastW || H !== lastH) { rebuild(W, H); lastRows = store.rows.length; lastW = W; lastH = H; renderPanel(); }
     if (pendingSpot && byVid.has(pendingSpot)) { selected = pendingSpot; spot = { vid: pendingSpot, t: 0 }; pendingSpot = null; renderPanel(); }
-    ctx.fillStyle = "rgba(10,10,10,.35)"; ctx.fillRect(0, 0, W, H); // 잔상
-    if (!nodes.length) { ctx.fillStyle = "#0a0a0a"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "rgba(236,232,222,.5)"; ctx.font = "14px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.fillText("아직 점이 없습니다", W / 2, H / 2); return; }
-    // 위치 천천히 이동 + 숨쉬기
-    // 자리(비슷한 응답끼리 모인 위치)를 중심으로 천천히 떠다님
-    const A = Math.min(34, Math.max(14, W / 40));
-    nodes.forEach((n, i) => { const f = .6 + hash(n.vid + "f") * .8, g = .5 + hash(n.vid + "g") * .9;
-      const dp = hash(n.vid + "d") * 6.28; // 떠다니는 위상은 맥박(ph)과 따로: 맥박 속도로 흔들리지 않게
-      const fx = n.tx + Math.sin(t * .23 * f + dp) * A + Math.sin(t * .071 * g + i) * A * .6, fy = n.ty + Math.cos(t * .19 * g + dp * 1.3) * A * .8 + Math.sin(t * .057 * f + i * 2) * A * .5;
-      n.x += (fx - n.x) * Math.min(1, dt * .8); n.y += (fy - n.y) * Math.min(1, dt * .8); });
-    // 박자: 같은 걸 좋아한다고 이어진 점끼리 서서히 맞춰진다 (메트로놈 동조화와 같은 모형)
+    // 텅 빈 공간
+    ctx.fillStyle = "#050506"; ctx.fillRect(0, 0, W, H);
+    if (!nodes.length) { ctx.fillStyle = "rgba(236,232,222,.5)"; ctx.font = "14px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.fillText("아직 점이 없습니다", W / 2, H / 2); return; }
+    const mine = nodes.find(n => n.mine), solo = !mine || TEACH;
+    // 시점: 손을 떼면 관성으로 조금 더 돌다 멈춘다. 손을 대지 않으면 아주 천천히 돈다
+    if (!drag || drag.grab >= 0) { cam.yaw += cam.wy * dt; cam.pitch = clamp(cam.pitch + cam.wp * dt, -1.25, 1.25); cam.wy *= Math.pow(.12, dt); cam.wp *= Math.pow(.12, dt); cam.yaw += dt * (solo ? .05 : .012); }
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const f = [cp * sy, sp, cp * cy], rt = [cy, 0, -sy], upv = [-sp * sy, cp, -sp * cy];
+    const D = solo ? 2.6 : .85, target = solo ? [0, 0, 0] : mine.a, eye = V3.sub(V3.add(target, [0, .06, 0]), V3.mul(f, D));
+    const side = W >= 1100 && !document.body.classList.contains("teach"), CX = side ? (470 + W - 440) / 2 : W / 2, CY = H * .52, FL = Math.min(W, H) * .62;
+    const proj = q => { const d = V3.sub(q, eye), z = V3.dot(d, f); if (z < .06) return null; return [CX + V3.dot(d, rt) / z * FL, CY - V3.dot(d, upv) / z * FL, z]; };
+    // 먼 별: 시점이 돌 때 공간이 돈다는 것을 알려 주는 아주 옅은 점들
+    stars.forEach(st => { const z = V3.dot(st.d, f); if (z < .05) return; const x = CX + V3.dot(st.d, rt) / z * FL, y = CY - V3.dot(st.d, upv) / z * FL; if (x < 0 || y < 0 || x > W || y > H) return; ctx.fillStyle = `rgba(236,232,222,${st.a})`; ctx.fillRect(x, y, st.s, st.s); });
+    // ── 움직임: 시점을 돌리면 점들이 한 박자 늦게 출렁이고, 닻 근처에 머문다 (꼭 제자리로 돌아가지는 않는다)
+    const r0 = .14;
+    nodes.forEach(n => { if (n.mine) { n.p = n.a.slice(); n.u = [0, 0, 0]; return; }
+      const rr = V3.sub(n.p, target), acc = [0, 0, 0];
+      // 회전에 늦게 따라오는 출렁임 (가까운 것과 먼 것이 다르게)
+      const swirl = [cam.wy * rr[2] - 0, -cam.wp * (rr[2] * cy + rr[0] * sy) * .6, -cam.wy * rr[0]]; for (let k = 0; k < 3; k++) acc[k] += swirl[k] * 2.2 * n.jg;
+      // 닻에서 너무 멀어졌을 때만 당긴다
+      const o = V3.sub(n.p, n.a), ol = V3.len(o); if (ol > r0) { const k = 1.6 * (ol - r0) / ol; for (let q = 0; q < 3; q++) acc[q] -= o[q] * k; }
+      // 아주 작은 표류
+      acc[0] += Math.sin(t * .31 + n.jg * 9) * .01; acc[1] += Math.cos(t * .27 + n.jg * 7) * .01; acc[2] += Math.sin(t * .23 + n.jg * 5) * .01;
+      n.acc = acc; });
+    // 끌어당기기: 잡은 점은 손을 따라 내 쪽으로
+    if (drag && drag.grab >= 0) { const g = nodes[drag.grab]; if (g && !g.mine) { drag.depth = Math.max(.35, drag.depth - dt * .35); const r = cv.getBoundingClientRect(), dx = (drag.x - CX) / FL, dy = -(drag.y - CY) / FL;
+      const tgt = V3.add(eye, V3.mul(V3.add(f, V3.add(V3.mul(rt, dx), V3.mul(upv, dy))), drag.depth)); const d = V3.sub(tgt, g.p); for (let k = 0; k < 3; k++) g.acc[k] += d[k] * 30; } }
+    // 이어진 줄: 너무 늘어나면 서로를 끌고 온다
+    edgesSame.forEach(([a, b]) => { const A = nodes[a], B = nodes[b], d = V3.sub(B.p, A.p), dl = V3.len(d) || 1, rest = V3.len(V3.sub(B.a, A.a)) + .25; if (dl > rest) { const k = 2.5 * (dl - rest) / dl; for (let q = 0; q < 3; q++) { if (!A.mine) A.acc[q] += d[q] * k; if (!B.mine) B.acc[q] -= d[q] * k; } } });
+    nodes.forEach(n => { if (n.mine) return; for (let k = 0; k < 3; k++) { n.u[k] = (n.u[k] + n.acc[k] * dt) * Math.pow(.18, dt); n.p[k] += n.u[k] * dt; } });
+    saveT += dt; if (saveT > 3) { saveT = 0; saveField(); }
+    // ── 박자: 이어진 점끼리 서서히 맞춰진다 (메트로놈 동조화와 같은 모형)
     const K = 2.2, dph = nodes.map(n => n.w);
-    edgesSame.forEach(([a, b]) => { const s = Math.sin(nodes[b].ph - nodes[a].ph); dph[a] += K * s; dph[b] -= K * s; });
+    edgesSame.forEach(([a, b]) => { const s2 = Math.sin(nodes[b].ph - nodes[a].ph); dph[a] += K * s2; dph[b] -= K * s2; });
     nodes.forEach((n, i) => { n.ph += dph[i] * dt; });
-    // 줄 (나도 좋아해요): 5번 작품처럼 느슨하게, 닿지 않게
-    edgesSame.forEach(([a, b]) => { const A = nodes[a], B = nodes[b], L = Math.hypot(A.x - B.x, A.y - B.y) + (A.rope + B.rope) * 14 + Math.sin(t * .8 + a) * 6; ropeLine(ctx, A.x, A.y, B.x, B.y, L, "rgba(236,232,222,.3)", 1.1); });
+    // ── 화면에 옮기기
+    nodes.forEach(n => { const P = proj(n.p); n.vis = !!P && P[0] > -80 && P[1] > -80 && P[0] < W + 80 && P[1] < H + 80; if (P) { n.sx = P[0]; n.sy = P[1]; n.z = P[2]; n.k = FL / P[2]; } });
+    const cellOf = n => clamp(.06 * n.k, 3, n.mine ? 24 : 38), fogOf = n => clamp(1.25 - n.z * .28, .14, 1);
+    // 줄 (나도 좋아해요)
+    edgesSame.forEach(([a, b]) => { const A = nodes[a], B = nodes[b]; if (!A.vis || !B.vis) return; const L = Math.hypot(A.sx - B.sx, A.sy - B.sy) + (A.rope + B.rope) * (cellOf(A) + cellOf(B)) * .3 + Math.sin(t * .8 + a) * 4; ropeLine(ctx, A.sx, A.sy, B.sx, B.sy, L, `rgba(236,232,222,${.3 * Math.min(fogOf(A), fogOf(B))})`, 1.1); });
     // 관심이 생겼어요: 색이 흘러온 길
-    edgesNew.forEach(([from, to], k) => {
-      const A = nodes[from], B = nodes[to]; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.strokeStyle = rgba(A.base, .25); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
-      const q = ((t * .35 + k * .37) % 1); ctx.beginPath(); ctx.arc(A.x + (B.x - A.x) * q, A.y + (B.y - A.y) * q, 2, 0, 6.29); ctx.fillStyle = rgba(A.base, .9); ctx.fill();
-    });
-    flows = flows.filter(f => { f.t += dt * .7; if (f.a == null || f.b == null || f.t > 1) return false; const A = nodes[f.a], B = nodes[f.b]; for (let j = 0; j < 8; j++) { const q = clamp(f.t - j * .02, 0, 1); ctx.beginPath(); ctx.arc(A.x + (B.x - A.x) * q, A.y + (B.y - A.y) * q, 3 - j * .3, 0, 6.29); ctx.fillStyle = rgba(A.base, .9 - j * .1); ctx.fill(); } return true; });
+    edgesNew.forEach(([from, to], k) => { const A = nodes[from], B = nodes[to]; if (!A.vis || !B.vis) return; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.moveTo(A.sx, A.sy); ctx.lineTo(B.sx, B.sy); ctx.strokeStyle = rgba(A.base, .25 * Math.min(fogOf(A), fogOf(B))); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+      const q = ((t * .35 + k * .37) % 1); ctx.beginPath(); ctx.arc(A.sx + (B.sx - A.sx) * q, A.sy + (B.sy - A.sy) * q, 2, 0, 6.29); ctx.fillStyle = rgba(A.base, .9); ctx.fill(); });
+    flows = flows.filter(fl => { fl.t += dt * .7; if (fl.a == null || fl.b == null || fl.t > 1) return false; const A = nodes[fl.a], B = nodes[fl.b]; if (!A.vis || !B.vis) return true; for (let j = 0; j < 8; j++) { const q = clamp(fl.t - j * .02, 0, 1); ctx.beginPath(); ctx.arc(A.sx + (B.sx - A.sx) * q, A.sy + (B.sy - A.sy) * q, 3 - j * .3, 0, 6.29); ctx.fillStyle = rgba(A.base, .9 - j * .1); ctx.fill(); } return true; });
     // 무작위 추천된 점: 퍼지는 고리
-    if (spot) { const k = byVid.get(spot.vid); spot.t += dt; if (k == null || spot.t > 3) spot = null; else { const n = nodes[k]; for (let j = 0; j < 3; j++) { const q = ((spot.t * .9 + j / 3) % 1); ctx.beginPath(); ctx.arc(n.x, n.y, 10 + q * 70, 0, 6.29); ctx.strokeStyle = `rgba(237,237,234,${.6 * (1 - q)})`; ctx.lineWidth = 1; ctx.stroke(); } } }
-    // 점: 김환기식 번짐(네모 둘레) + 맥박 밝기
-    const cell = clamp(W / 40, 12, 22);
-    nodes.forEach((n, i) => {
-      const b = beat(n.ph), rings = 1 + Math.round(n.spread * 4), sel = n.vid === selected;
-      // 5번 방에서 정한 줄 길이: 닿지 않는 거리
-      ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.arc(n.x, n.y, cell * (.7 + n.rope * .55), 0, 6.29); ctx.strokeStyle = rgba(n.col, .18 + .1 * b); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
-      // 3번 방에서 남긴 번짐: 김환기식 네모 둘레 (파랑이 섞인 색)
+    if (spot) { const k = byVid.get(spot.vid); spot.t += dt; if (k == null || spot.t > 3) spot = null; else { const n = nodes[k]; if (n.vis) for (let j = 0; j < 3; j++) { const q = ((spot.t * .9 + j / 3) % 1); ctx.beginPath(); ctx.arc(n.sx, n.sy, 10 + q * 70, 0, 6.29); ctx.strokeStyle = `rgba(237,237,234,${.6 * (1 - q)})`; ctx.lineWidth = 1; ctx.stroke(); } } }
+    // 점: 먼 것부터. 김환기식 번짐(네모 둘레) + 맥박 밝기, 멀수록 어둠 속으로
+    nodes.map((n, i) => i).filter(i => nodes[i].vis).sort((a, b) => nodes[b].z - nodes[a].z).forEach(i => { const n = nodes[i], cell = cellOf(n), fog = fogOf(n), b = beat(n.ph), rings = 1 + Math.round(n.spread * 4), sel = n.vid === selected; n.rad = cell * 1.3;
+      ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.arc(n.sx, n.sy, cell * (.7 + n.rope * .55), 0, 6.29); ctx.strokeStyle = rgba(n.col, (.18 + .1 * b) * fog); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
       const ink = mix(n.col, [40, 90, 185], .5);
-      for (let k = rings; k >= 1; k--) { const sz = cell * (.5 + k * .45 * (.6 + .4 * n.spread)) * (1 + .12 * b); ctx.fillStyle = rgba(ink, (.06 + .1 * b) * (1 - k / (rings + 1)) + .03); ctx.fillRect(n.x - sz / 2, n.y - sz / 2, sz, sz); }
-      const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, cell * (1.2 + n.spread)); g.addColorStop(0, rgba(n.col, .35 + .5 * b)); g.addColorStop(1, rgba(n.col, 0));
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, cell * (1.2 + n.spread), 0, 6.29); ctx.fill();
-      const core = cell * .32 * (1 + .25 * b); ctx.fillStyle = rgba(mix(n.col, [255, 255, 255], .35 * b), .95); ctx.fillRect(n.x - core / 2, n.y - core / 2, core, core);
-      if (n.mine || sel || i === hover) { ctx.strokeStyle = n.mine ? "rgba(255,255,255,.85)" : "rgba(255,255,255,.5)"; ctx.lineWidth = 1; const s = cell * 1.3; ctx.strokeRect(n.x - s / 2, n.y - s / 2, s, s); }
-      if (n.mine) { ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "11px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.fillText("나", n.x, n.y - cell * .9); }
-    });
+      for (let k = rings; k >= 1; k--) { const sz = cell * (.5 + k * .45 * (.6 + .4 * n.spread)) * (1 + .12 * b); ctx.fillStyle = rgba(ink, ((.06 + .1 * b) * (1 - k / (rings + 1)) + .03) * fog); ctx.fillRect(n.sx - sz / 2, n.sy - sz / 2, sz, sz); }
+      const g = ctx.createRadialGradient(n.sx, n.sy, 0, n.sx, n.sy, cell * (1.2 + n.spread)); g.addColorStop(0, rgba(n.col, (.35 + .5 * b) * fog)); g.addColorStop(1, rgba(n.col, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.sx, n.sy, cell * (1.2 + n.spread), 0, 6.29); ctx.fill();
+      const core = cell * .32 * (1 + .25 * b); ctx.fillStyle = rgba(mix(n.col, [255, 255, 255], .35 * b), .95 * fog); ctx.fillRect(n.sx - core / 2, n.sy - core / 2, core, core);
+      if (n.mine || sel || i === hover || (drag && drag.grab === i)) { ctx.strokeStyle = n.mine ? "rgba(255,255,255,.85)" : "rgba(255,255,255,.5)"; ctx.lineWidth = 1; const s2 = cell * 1.3; ctx.strokeRect(n.sx - s2 / 2, n.sy - s2 / 2, s2, s2); }
+      if (n.mine) { ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "11px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.fillText("나", n.sx, n.sy - cell * .9); } });
+    // 공허의 가장자리: 화면 끝으로 갈수록 어둡게
+    const vg = ctx.createRadialGradient(CX, CY, Math.min(W, H) * .25, CX, CY, Math.max(W, H) * .75); vg.addColorStop(0, "rgba(5,5,6,0)"); vg.addColorStop(1, "rgba(5,5,6,.75)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   });
+  addEventListener("pagehide", saveField);
 }
+
 
 
 
