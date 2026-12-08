@@ -359,7 +359,7 @@ body.teach #tools{display:none}
 #final .tl .ag{margin:8px 0 2px}
 /* 옮은 점들 (데스크톱): 왼쪽 설명 / 오른쪽 통계·추천·버튼을 한 줄씩 쌓아 겹치지 않게 */
 .rcol{display:contents}
-.notebody{max-height:38vh;overflow-y:auto}
+.notebody{max-height:38vh;overflow-y:auto;white-space:pre-line;font-family:var(--sans);font-size:12.5px;line-height:1.75;color:var(--fg2);text-align:left}
 .notebody p{font-family:var(--sans);font-size:12.5px;line-height:1.75;color:var(--fg2);margin:0 0 8px;text-align:left}
 .grpform{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
 .grpform input{flex:1 1 180px;min-width:0;background:transparent;border:1px solid var(--line2);color:var(--fg);font:14px 'IBM Plex Sans KR',sans-serif;padding:8px 10px}
@@ -1576,10 +1576,10 @@ function drawLeafIn(){
 let noteKey = "";
 function renderNote(list){
   const box = $("#noteBox"), body = $("#noteBody"); if (!box) return;
-  const paras = Array.isArray(list) ? list.filter(Boolean) : [], key = paras.join("\n");
-  if (key === noteKey) return; noteKey = key;
-  body.textContent = ""; paras.forEach(t => { const p = document.createElement("p"); p.textContent = t; body.appendChild(p); });
-  box.hidden = !paras.length;
+  // 시트에 적은 그대로: 여러 칸이면 줄을 바꿔 잇고, 칸 안의 줄바꿈·빈 줄도 그대로 보여 준다
+  const text = (Array.isArray(list) ? list.join("\n") : String(list || "")).replace(/\r/g, "").trim();
+  if (text === noteKey) return; noteKey = text;
+  body.textContent = text; box.hidden = !text;
 }
 
 /* ---------- 오디오 가이드 (원고는 화면에 보이지 않음) ---------- */
