@@ -359,6 +359,9 @@ body.teach #tools{display:none}
 #final .tl .ag{margin:8px 0 2px}
 /* 옮은 점들 (데스크톱): 왼쪽 설명 / 오른쪽 통계·추천·버튼을 한 줄씩 쌓아 겹치지 않게 */
 .rcol{display:contents}
+.mixchip{display:inline-flex;align-items:center;margin-left:12px}
+.mixchip::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--c);display:block;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 0 4px rgba(10,10,10,.6)}
+.swatches{flex-wrap:wrap}
 /* 나를 따라다니는 내 점 */
 #myDot{position:fixed;left:12px;bottom:66px;z-index:24;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;background:rgba(10,10,10,.88);border:1px solid var(--line2);border-radius:10px;padding:4px 6px 5px;transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1);pointer-events:auto}
 #myDot canvas{width:46px;height:46px;display:block}
@@ -366,6 +369,7 @@ body.teach #tools{display:none}
 #myDot.bump canvas{animation:mybump .7s ease-out}
 @keyframes mybump{30%{transform:scale(1.35)}100%{transform:scale(1)}}
 #myDot.gone{opacity:0;transform:translate(40vw,-40vh) scale(.3);pointer-events:none}
+@media (max-width:899px){#myDot{left:auto;right:12px;bottom:auto;top:48px;padding:3px 5px 4px}#myDot canvas{width:38px;height:38px}#myDot span{font-size:9px}}
 @media (min-width:900px){#myDot{left:54px;bottom:22px}#myDot canvas{width:60px;height:60px}}
 body.teach #myDot{display:none}
 
@@ -621,8 +625,8 @@ body.teach #myDot{display:none}
   <div class="stage"><canvas id="artCv" data-fill></canvas><div class="tip" id="artTip"></div></div>
   <div class="ticks"><i></i><i></i><i></i><i></i></div>
   <div class="c tl card"><div class="no">06</div><h2>옮은 점들</h2><button class="ag" data-ag="final" aria-label="오디오 가이드 06 듣기"><span class="ic">▶</span> 오디오 가이드 06</button>
-    <div class="easytext"><p>이 화면의 점 하나하나는 이 전시를 다녀간 사람이에요. 점의 깜빡임은 그 사람의 맥박, 색은 그 사람이 고른 스티커 색이에요.</p><p>비슷한 것을 좋아하는 사람끼리 가까이 모여요. ‘나도 좋아해요’를 누르면 두 점이 줄로 이어지고, ‘관심이 생겼어요’를 누르면 그 사람의 색이 내 점으로 옮아 와요.</p><p class="find"><b>찾아보기</b> ‘나’ 표시가 있는 내 점을 찾아보세요. 내 점에는 누구의 색이 섞여 있나요?</p></div>
-    <p class="about" style="margin:6px 0 0">이 화면의 <b><i>점</i></b> 하나는 이 전시를 다녀간 한 사람입니다. 깜빡임의 <b><i>리듬</i></b>은 그 사람의 맥박, 점의 <b><i>색</i></b>은 가장 많이 붙인 스티커, 네모 둘레의 <b><i>번짐</i></b>은 김환기 방에서 찍은 점, 섞인 색은 가져간 사탕, 점 둘레의 점선은 5번 방에서 정한 줄 길이에서 왔습니다.</p>
+    <div class="easytext"><p>이 화면의 점 하나하나는 이 전시를 다녀간 사람이에요. 점의 깜빡임은 그 사람의 맥박, 색은 그 사람이 붙인 스티커 색들을 섞어 만든 색이에요.</p><p>비슷한 것을 좋아하는 사람끼리 가까이 모여요. ‘나도 좋아해요’를 누르면 두 점이 줄로 이어지고, ‘관심이 생겼어요’를 누르면 그 사람의 색이 내 점으로 옮아 와요.</p><p class="find"><b>찾아보기</b> ‘나’ 표시가 있는 내 점을 찾아보세요. 내 점에는 누구의 색이 섞여 있나요?</p></div>
+    <p class="about" style="margin:6px 0 0">이 화면의 <b><i>점</i></b> 하나는 이 전시를 다녀간 한 사람입니다. 깜빡임의 <b><i>리듬</i></b>은 그 사람의 맥박, 점의 <b><i>색</i></b>은 붙인 스티커 색들을 물감처럼 섞어 만든 색, 네모 둘레의 <b><i>번짐</i></b>은 김환기 방에서 찍은 점, 섞인 색은 가져간 사탕, 점 둘레의 점선은 5번 방에서 정한 줄 길이에서 왔습니다.</p>
     <p class="about" style="margin:8px 0 0">같은 것을 좋아하는 점들은 <b><i>선</i></b>으로 이어지고, 서로 다른 리듬이 서서히 맞춰집니다. 관심이 옮은 점에는 다른 사람의 색이 <b><i>혼합</i></b>됩니다. 서로 다른 점들이 <b><i>반복</i></b>과 <b><i>변화</i></b> 속에서 하나의 화면을 이룹니다.</p>
     <p class="about" style="margin:8px 0 0">점의 자리는 설문 응답으로 정해집니다. 응답의 뜻을 숫자로 바꿔 비교하고, 뜻이 가까운 사람끼리 모이도록 놓았습니다. 점 사이의 <b><i>거리</i></b>가 곧 응답 사이의 거리이고, 점들은 그 자리를 중심으로 떠다닙니다.</p>
     <p class="q" style="margin:12px 0 0">당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?</p>
@@ -722,7 +726,10 @@ function fit(cv){
   const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return { ctx, W, H: h };
 }
-const KCOL = ["#e8412c", "#f5c02b", "#2a6bd1", "#29a35a", "#f07aa8", "#ff8a1f"];
+// 스티커 색 (번호는 저장값이라 바꾸지 않음): 0 빨강 · 1 노랑 · 2 파랑 · 3 초록 · 4 분홍 · 5 주황 · 6 남색 · 7 보라
+const KCOL = ["#e8412c", "#f5c02b", "#2a6bd1", "#29a35a", "#f07aa8", "#ff8a1f", "#2c3596", "#7d3ac1"];
+const KORDER = [0, 5, 1, 3, 2, 6, 7, 4]; // 고를 수 있는 색: 빨 주 노 초 파 남 보 + 분홍(처음부터 있던 색)
+const KNAME = ["빨강", "노랑", "파랑", "초록", "분홍", "주황", "남색", "보라"];
 const hex2rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 const mix = (a, b, t) => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t);
 const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
@@ -978,12 +985,12 @@ function initHeroMetro(cv){
 
 /* ---------- 관람객별 기록 모으기 ---------- */
 function visitors(){
-  const V = new Map(); const get = vid => { if (!V.has(vid)) V.set(vid, { vid, resp: null, colors: [0, 0, 0, 0, 0, 0], bpm: null, spread: null, candies: [], rope: null }); return V.get(vid); };
+  const V = new Map(); const get = vid => { if (!V.has(vid)) V.set(vid, { vid, resp: null, colors: KCOL.map(() => 0), bpm: null, spread: null, candies: [], rope: null }); return V.get(vid); };
   store.rows.forEach(r => {
     const vid = r.vid || r.rid || r.id;
     if (r.kind === "response" && r.item && r.why) { const v = get(vid); if (!v.resp || r.t > v.resp.t) v.resp = r; }
     else if (r.kind === "pulse") get(vid).bpm = r.bpm;
-    else if (r.kind === "dot") { const v = get(vid); (r.pts || []).forEach(p => { if (p[2] >= 0 && p[2] < 6) v.colors[p[2]]++; }); }
+    else if (r.kind === "dot") { const v = get(vid); (r.pts || []).forEach(p => { if (p[2] >= 0 && p[2] < KCOL.length) v.colors[p[2]]++; }); }
     else if (r.kind === "ink") get(vid).spread = r.s;
     else if (r.kind === "candy" && r.c != null) get(vid).candies.push(r.c);
     else if (r.kind === "rope") get(vid).rope = r.len;
@@ -991,6 +998,15 @@ function visitors(){
   return V;
 }
 function colorOf(v){ const m = Math.max(...v.colors); return m > 0 ? v.colors.indexOf(m) : Math.floor(hash(v.vid) * KCOL.length); }
+/* 내 점의 색: 붙인 스티커 색을 붙인 개수만큼 섞는다. 물감처럼 섞이도록(빨+노=주황, 노+파=초록) 곱셈 평균을 쓴다 */
+function mixPaint(counts){
+  let tot = 0; const acc = [0, 0, 0];
+  counts.forEach((n, i) => { if (!n) return; tot += n; hex2rgb(KCOL[i]).forEach((c, k) => { acc[k] += n * Math.log(Math.max(.05, c / 255)); }); });
+  if (!tot) return null;
+  const out = acc.map(a => 255 * Math.exp(a / tot)), mx = Math.max(...out), lift = mx < 150 ? 150 / Math.max(1, mx) : 1; // 너무 어두워지지 않게 밝기만 살짝 올림
+  return out.map(c => Math.min(255, c * lift));
+}
+function baseColor(v){ return (v && mixPaint(v.colors)) || hex2rgb(KCOL[v ? colorOf(v) : 2]); }
 
 /* ---------- 1. Pulse Room ---------- */
 function initPulse(){
@@ -1040,10 +1056,11 @@ function initPulse(){
 
 /* ---------- 2. Obliteration Room ---------- */
 function initOblit(){
-  const cv = $("#oblitCv"); let pending = [], timer = 0, sel = LS.get("tp_color", Math.floor(Math.random() * 6));
+  const cv = $("#oblitCv"); let pending = [], timer = 0, sel = LS.get("tp_color", KORDER[Math.floor(Math.random() * KORDER.length)]); if (!KORDER.includes(sel)) sel = KORDER[0];
   const sw = $("#swatches");
-  KCOL.forEach((c, i) => { const b = document.createElement("button"); b.style.background = c; b.setAttribute("aria-label", "색 " + (i + 1)); b.onclick = () => { sel = i; LS.set("tp_color", i); paint(); }; sw.appendChild(b); });
-  const paint = () => $$("button", sw).forEach((b, i) => b.classList.toggle("on", i === sel)); paint();
+  KORDER.forEach(i => { const b = document.createElement("button"); b.style.background = KCOL[i]; b.dataset.i = i; b.title = KNAME[i]; b.setAttribute("aria-label", KNAME[i]); b.onclick = () => { sel = i; LS.set("tp_color", i); paint(); }; sw.appendChild(b); });
+  const mixChip = document.createElement("span"); mixChip.className = "mixchip"; mixChip.title = "내 점의 색"; sw.after(mixChip);
+  const paint = () => $$("button", sw).forEach(b => b.classList.toggle("on", +b.dataset.i === sel)); paint();
   const flush = () => { if (!pending.length) return; store.add("dot", { pts: pending.slice(0, 80) }); pending = []; };
   cv.addEventListener("pointerdown", e => {
     const r = cv.getBoundingClientRect();
@@ -1109,6 +1126,9 @@ function initOblit(){
     const rad = Math.max(3, W / 108), now = performance.now(); // 예전보다 조금 작게 (위치는 그대로)
     all.slice(-5000).forEach(p => { const [x, y, c, big] = p, pp = pops.find(q => q.p === p), sc = pp ? 1 + .45 * Math.max(0, 1 - (now - pp.t) / 260) : 1; dotAt(ctx, x * W, y * H, (big ? rad * 1.8 : rad) * sc, KCOL[c] || KCOL[0]); });
     $("#oblitCount").textContent = "지금까지 " + all.length + "개";
+    // 내 점의 색: 내가 붙인 스티커들이 섞인 색
+    const cnt = KCOL.map(() => 0); store.of("dot").forEach(r => { if (r.vid === VID) (r.pts || []).forEach(p => { if (cnt[p[2]] != null) cnt[p[2]]++; }); }); pending.forEach(p => { if (cnt[p[2]] != null) cnt[p[2]]++; });
+    const mc = mixPaint(cnt); mixChip.hidden = !mc; if (mc) { mixChip.style.setProperty("--c", rgba(mc, 1)); }
   }
   store.onChange(draw); window.addEventListener("resize", draw);
   animate(cv, () => { const r = cv.getBoundingClientRect(); pops = pops.filter(q => performance.now() - q.t < 300); if (pops.length || cv._w !== r.width || cv._h !== Math.max(160, r.height)) draw(); });
@@ -1239,7 +1259,7 @@ function initFinal(){
     const prev = new Map(nodes.map(n => [n.vid, n]));
     nodes = list.map(v => {
       const p = prev.get(v.vid);
-      const base = hex2rgb(KCOL[colorOf(v)]);
+      const base = baseColor(v);
       return { vid: v.vid, v, base, col: base.slice(), x: p ? p.x : 0, y: p ? p.y : 0, tx: p ? p.tx : null, ty: p ? p.ty : null, ph: p ? p.ph : hash(v.vid) * 6.28,
         w: 2 * Math.PI * (v.bpm || 60 + Math.round(hash(v.vid + "b") * 30)) / 60, spread: v.spread == null ? .35 : v.spread, rope: v.rope == null ? 2.4 : +v.rope, mine: v.vid === VID };
     });
@@ -1446,7 +1466,7 @@ function initGift(){
   animate(cv, (dt, t) => {
     const { ctx, W, H } = fit(cv); ctx.fillStyle = "#070707"; ctx.fillRect(0, 0, W, H);
     const v = giftVid ? visitors().get(giftVid) : null; if (!v) return;
-    let col = hex2rgb(KCOL[colorOf(v)]); v.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
+    let col = baseColor(v); v.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
     const spread = v.spread == null ? .35 : v.spread, bpm = v.bpm || 70, q = (t * bpm / 60) % 1;
     const b = Math.min(1, Math.exp(-Math.pow((q - .08) / .06, 2)) + .55 * Math.exp(-Math.pow((q - .28) / .07, 2)));
     const cx = W / 2, cy = H / 2, cell = Math.min(W, H) / 7, rings = 1 + Math.round(spread * 4);
@@ -1516,7 +1536,7 @@ function drawCircle(){
   const R = [118, 222, 326, 420, 502];
   R.forEach((r, i) => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); const last = i === R.length - 1; ctx.strokeStyle = last ? "#aaa" : i === 3 ? "#555" : "#111"; ctx.lineWidth = last ? 2 : 2.5; ctx.setLineDash(last ? [10, 10] : i === 3 ? [4, 6] : []); ctx.stroke(); });
   ctx.setLineDash([]);
-  let col = hex2rgb(KCOL[mine ? colorOf(mine) : 2]); if (mine) mine.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
+  let col = baseColor(mine); if (mine) mine.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
   ctx.fillStyle = rgba(col, .9); ctx.fillRect(cx - 12, cy - 88, 24, 24);
   ctx.textAlign = "center"; ctx.fillStyle = "#111"; ctx.font = `700 34px ${F}`; ctx.fillText("나", cx, cy - 28);
   ctx.font = `600 24px ${F}`; drawText(ctx, m ? m.item : "(좋아하는 것)", cx, cy + 10, 200, 30, 3);
@@ -1676,7 +1696,7 @@ function renderNote(list){
 }
 
 /* ---------- 오디오 가이드 (원고는 화면에 보이지 않음) ---------- */
-const GUIDE = {"intro": ["〈취향은 옮는다〉에 오신 것을 환영합니다.", "입구에서 보신 영상은 메트로놈 실험입니다. 한 판 위에 놓인 메트로놈들은 처음에는 제각각 흔들리지만, 판을 타고 전해지는 아주 작은 진동 때문에 서로를 조금씩 끌어당깁니다. 누가 누구를 따라간 것인지는 알 수 없습니다.", "이 전시는 그 메트로놈들처럼, 우리가 서로에게 조금씩 옮아 있다는 이야기입니다. 내가 좋아하는 노래, 자주 가는 곳, 입버릇 하나까지, 그 처음을 따라가 보면 누군가가 있을 때가 많습니다.", "전시는 세 개의 전시실로 되어 있습니다. 첫 번째 전시실에서는 나에게서 나간 것을, 두 번째 전시실에서는 나에게 들어온 것을, 세 번째 전시실에서는 그 사이의 거리를 봅니다.", "방마다 작은 체험이 있고, 남긴 기록은 이름 없이 모여 마지막 작품이 됩니다. 그럼 먼저, 좋아하는 것 하나를 적어 주세요."], "pulse": ["01번, 라파엘 로사노-헤머의 〈Pulse Room〉입니다.", "이 방에는 백열전구 수백 개가 같은 간격으로 매달려 있습니다. 잠깐 방 전체를 한눈에 보세요. 모두 같은 모양인데, 깜빡이는 박자는 하나도 같지 않습니다.", "이 불빛들은 이 방을 다녀간 사람들의 심장박동입니다. 입구의 손잡이를 두 손으로 잡으면, 그 사람의 박동이 바로 앞 전구로 옮겨 가 깜빡이기 시작합니다. 다음 사람이 오면 그 불빛은 한 칸 옆으로 밀려나고, 가장 오래된 박동은 결국 방에서 꺼집니다.", "작가는 우리 몸속 가장 내밀한 전기를 건물 크기로 키우고 싶었다고 말했습니다. 평소에는 나만 느끼는 박동이, 여기서는 모르는 사람들의 박동 사이에서 함께 방을 밝힙니다.", "가까운 전구 하나를 골라 보세요. 이 빛은 누구의 심장박동일까요?"], "oblit": ["02번, 쿠사마 야요이의 〈The Obliteration Room〉입니다.", "이 방은 처음에는 온통 하얀색입니다. 의자도, 식탁도, 벽에 걸린 액자도 모두 하얗게 칠한 평범한 가정집 거실입니다. 관람객은 입구에서 동그란 색 스티커를 받아 방 어디에든 붙입니다.", "사진 속 방을 보세요. 몇 주가 지나면 하얀 방은 셀 수 없이 많은 점으로 뒤덮입니다. 가구의 윤곽도, 벽과 바닥의 경계도 점 아래로 흐려집니다.", "쿠사마는 어릴 때부터 눈앞에 점과 무늬가 번지는 환각을 겪었고, 점으로 자신과 세상을 덮는 일을 ‘자기 소멸’이라고 불렀습니다. 이 방에서는 그 점을 수많은 사람이 함께 찍습니다.", "내가 붙인 점은 붙이는 순간 다른 사람들의 점과 섞여, 다시 찾기 어려워집니다. 그렇다면 이 방은 누가 만들었을까요?"], "whanki": ["03번, 김환기의 〈어디서 무엇이 되어 다시 만나랴〉입니다. 1970년, 뉴욕에서 그린 그림입니다.", "사람 키보다 큰 화면이 작은 푸른 점으로 가득합니다. 먼저 멀리서 보세요. 하나의 푸른 바다나 밤하늘처럼 보입니다. 이제 가까이 다가가 보세요. 점마다 진하기도, 물감이 번진 모양도 조금씩 다릅니다. 화가는 점 하나를 찍고, 그 둘레를 네모로 여러 번 둘러쌌습니다.", "뉴욕에서 홀로 작업하던 김환기는, 점을 찍으며 서울의 친구들과 고향의 하늘과 산을 생각했다고 일기에 적었습니다. 제목은 친구였던 김광섭 시인의 시 「저녁에」의 마지막 구절에서 가져왔습니다. 이 그림은 그해 한국미술대상전에서 대상을 받았습니다.", "한 사람의 화면을, 그가 그리워한 사람들이 가득 채우고 있습니다. 이 점들은 누구일까요?"], "fgt": ["04번, 펠릭스 곤잘레스-토레스의 〈무제, 로스의 초상〉입니다.", "전시장 한쪽 모서리에 알록달록한 포장 사탕이 쌓여 있습니다. 텅 빈 벽과 바닥 사이에서, 사탕 더미만 작은 산처럼 솟아 있습니다.", "사탕 더미의 무게는 약 79킬로그램, 작가의 연인 로스가 건강했을 때의 몸무게입니다. 로스는 1991년, 병으로 세상을 떠났습니다.", "관람객은 사탕을 하나씩 가져갈 수 있습니다. 사람들이 가져갈수록 더미는 줄어들어, 병으로 야위어 가던 몸을 떠올리게 합니다. 하지만 미술관은 사탕을 다시 채워 넣습니다. 줄어들고 다시 차오르기를 끝없이 되풀이하는 것입니다.", "사탕 하나를 입에 넣는 순간, 한 사람의 그리움이 모르는 사람에게로 옮아 옵니다. 이 사탕은, 이 슬픔은 지금 누구에게 있을까요?"], "rope": ["05번, 테칭 시에와 린다 몬타노의 〈아트/라이프: 1년 퍼포먼스〉, 흔히 ‘로프 피스’라고 부르는 작품입니다.", "1983년 7월 4일부터 꼭 1년 동안, 두 작가는 약 2.4미터의 줄로 서로의 허리를 묶고 지냈습니다. 밥을 먹을 때도, 잠을 잘 때도, 밖에 나갈 때도 늘 함께였습니다. 규칙은 하나 더 있었습니다. 1년 동안 서로의 몸에 닿지 않는 것입니다.", "사진 속 두 사람 사이의 줄을 보세요. 한 사람이 움직이면 다른 사람도 따라 움직여야 합니다. 대만에서 온 남성 작가와 미국의 여성 작가, 자란 나라도 성별도 다른 두 사람이 한 줄 위에서 1년 내내 균형을 맞추었습니다.", "두 사람은 늘 묶여 있었지만 하나가 되지 않았고, 떨어져 있었지만 혼자도 아니었습니다. 이 1년은 누구의 삶일까요?"], "final": ["마지막, 06번 〈옮은 점들〉입니다. 이 작품은 이 전시를 다녀간 여러분이 함께 만들었습니다.", "화면의 점 하나는 한 사람입니다. 점의 깜빡임은 첫 번째 방에서 남긴 맥박, 색은 두 번째 방에서 고른 스티커, 네모로 번진 둘레는 세 번째 방에서 찍은 점, 섞인 색은 가져간 사탕, 점을 둘러싼 점선은 다섯 번째 방에서 정한 줄 길이에서 왔습니다.", "점의 자리는 처음에 적은 ‘좋아하는 것’으로 정해집니다. 비슷한 것을 좋아하는 사람끼리 가까이 모입니다. ‘나도 좋아해요’를 누르면 두 점이 줄로 이어지고, 입구의 메트로놈처럼 서로의 박자가 조금씩 맞춰집니다. ‘관심이 생겼어요’를 누르면 그 사람의 색이 내 점으로 옮아 옵니다.", "‘나’라고 쓰인 점을 찾아보세요. 그 점에는 누구의 박동과 누구의 색이 섞여 있나요? 당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?"]};
+const GUIDE = {"intro": ["〈취향은 옮는다〉에 오신 것을 환영합니다.", "입구에서 보신 영상은 메트로놈 실험입니다. 한 판 위에 놓인 메트로놈들은 처음에는 제각각 흔들리지만, 판을 타고 전해지는 아주 작은 진동 때문에 서로를 조금씩 끌어당깁니다. 누가 누구를 따라간 것인지는 알 수 없습니다.", "이 전시는 그 메트로놈들처럼, 우리가 서로에게 조금씩 옮아 있다는 이야기입니다. 내가 좋아하는 노래, 자주 가는 곳, 입버릇 하나까지, 그 처음을 따라가 보면 누군가가 있을 때가 많습니다.", "전시는 세 개의 전시실로 되어 있습니다. 첫 번째 전시실에서는 나에게서 나간 것을, 두 번째 전시실에서는 나에게 들어온 것을, 세 번째 전시실에서는 그 사이의 거리를 봅니다.", "방마다 작은 체험이 있고, 남긴 기록은 이름 없이 모여 마지막 작품이 됩니다. 그럼 먼저, 좋아하는 것 하나를 적어 주세요."], "pulse": ["01번, 라파엘 로사노-헤머의 〈Pulse Room〉입니다.", "이 방에는 백열전구 수백 개가 같은 간격으로 매달려 있습니다. 잠깐 방 전체를 한눈에 보세요. 모두 같은 모양인데, 깜빡이는 박자는 하나도 같지 않습니다.", "이 불빛들은 이 방을 다녀간 사람들의 심장박동입니다. 입구의 손잡이를 두 손으로 잡으면, 그 사람의 박동이 바로 앞 전구로 옮겨 가 깜빡이기 시작합니다. 다음 사람이 오면 그 불빛은 한 칸 옆으로 밀려나고, 가장 오래된 박동은 결국 방에서 꺼집니다.", "작가는 우리 몸속 가장 내밀한 전기를 건물 크기로 키우고 싶었다고 말했습니다. 평소에는 나만 느끼는 박동이, 여기서는 모르는 사람들의 박동 사이에서 함께 방을 밝힙니다.", "가까운 전구 하나를 골라 보세요. 이 빛은 누구의 심장박동일까요?"], "oblit": ["02번, 쿠사마 야요이의 〈The Obliteration Room〉입니다.", "이 방은 처음에는 온통 하얀색입니다. 의자도, 식탁도, 벽에 걸린 액자도 모두 하얗게 칠한 평범한 가정집 거실입니다. 관람객은 입구에서 동그란 색 스티커를 받아 방 어디에든 붙입니다.", "사진 속 방을 보세요. 몇 주가 지나면 하얀 방은 셀 수 없이 많은 점으로 뒤덮입니다. 가구의 윤곽도, 벽과 바닥의 경계도 점 아래로 흐려집니다.", "쿠사마는 어릴 때부터 눈앞에 점과 무늬가 번지는 환각을 겪었고, 점으로 자신과 세상을 덮는 일을 ‘자기 소멸’이라고 불렀습니다. 이 방에서는 그 점을 수많은 사람이 함께 찍습니다.", "내가 붙인 점은 붙이는 순간 다른 사람들의 점과 섞여, 다시 찾기 어려워집니다. 그렇다면 이 방은 누가 만들었을까요?"], "whanki": ["03번, 김환기의 〈어디서 무엇이 되어 다시 만나랴〉입니다. 1970년, 뉴욕에서 그린 그림입니다.", "사람 키보다 큰 화면이 작은 푸른 점으로 가득합니다. 먼저 멀리서 보세요. 하나의 푸른 바다나 밤하늘처럼 보입니다. 이제 가까이 다가가 보세요. 점마다 진하기도, 물감이 번진 모양도 조금씩 다릅니다. 화가는 점 하나를 찍고, 그 둘레를 네모로 여러 번 둘러쌌습니다.", "뉴욕에서 홀로 작업하던 김환기는, 점을 찍으며 서울의 친구들과 고향의 하늘과 산을 생각했다고 일기에 적었습니다. 제목은 친구였던 김광섭 시인의 시 「저녁에」의 마지막 구절에서 가져왔습니다. 이 그림은 그해 한국미술대상전에서 대상을 받았습니다.", "한 사람의 화면을, 그가 그리워한 사람들이 가득 채우고 있습니다. 이 점들은 누구일까요?"], "fgt": ["04번, 펠릭스 곤잘레스-토레스의 〈무제, 로스의 초상〉입니다.", "전시장 한쪽 모서리에 알록달록한 포장 사탕이 쌓여 있습니다. 텅 빈 벽과 바닥 사이에서, 사탕 더미만 작은 산처럼 솟아 있습니다.", "사탕 더미의 무게는 약 79킬로그램, 작가의 연인 로스가 건강했을 때의 몸무게입니다. 로스는 1991년, 병으로 세상을 떠났습니다.", "관람객은 사탕을 하나씩 가져갈 수 있습니다. 사람들이 가져갈수록 더미는 줄어들어, 병으로 야위어 가던 몸을 떠올리게 합니다. 하지만 미술관은 사탕을 다시 채워 넣습니다. 줄어들고 다시 차오르기를 끝없이 되풀이하는 것입니다.", "사탕 하나를 입에 넣는 순간, 한 사람의 그리움이 모르는 사람에게로 옮아 옵니다. 이 사탕은, 이 슬픔은 지금 누구에게 있을까요?"], "rope": ["05번, 테칭 시에와 린다 몬타노의 〈아트/라이프: 1년 퍼포먼스〉, 흔히 ‘로프 피스’라고 부르는 작품입니다.", "1983년 7월 4일부터 꼭 1년 동안, 두 작가는 약 2.4미터의 줄로 서로의 허리를 묶고 지냈습니다. 밥을 먹을 때도, 잠을 잘 때도, 밖에 나갈 때도 늘 함께였습니다. 규칙은 하나 더 있었습니다. 1년 동안 서로의 몸에 닿지 않는 것입니다.", "사진 속 두 사람 사이의 줄을 보세요. 한 사람이 움직이면 다른 사람도 따라 움직여야 합니다. 대만에서 온 남성 작가와 미국의 여성 작가, 자란 나라도 성별도 다른 두 사람이 한 줄 위에서 1년 내내 균형을 맞추었습니다.", "두 사람은 늘 묶여 있었지만 하나가 되지 않았고, 떨어져 있었지만 혼자도 아니었습니다. 이 1년은 누구의 삶일까요?"], "final": ["마지막, 06번 〈옮은 점들〉입니다. 이 작품은 이 전시를 다녀간 여러분이 함께 만들었습니다.", "화면의 점 하나는 한 사람입니다. 점의 깜빡임은 첫 번째 방에서 남긴 맥박, 색은 두 번째 방에서 붙인 스티커 색들을 물감처럼 섞어 만든 색, 네모로 번진 둘레는 세 번째 방에서 찍은 점, 섞인 색은 가져간 사탕, 점을 둘러싼 점선은 다섯 번째 방에서 정한 줄 길이에서 왔습니다.", "점의 자리는 처음에 적은 ‘좋아하는 것’으로 정해집니다. 비슷한 것을 좋아하는 사람끼리 가까이 모입니다. ‘나도 좋아해요’를 누르면 두 점이 줄로 이어지고, 입구의 메트로놈처럼 서로의 박자가 조금씩 맞춰집니다. ‘관심이 생겼어요’를 누르면 그 사람의 색이 내 점으로 옮아 옵니다.", "‘나’라고 쓰인 점을 찾아보세요. 그 점에는 누구의 박동과 누구의 색이 섞여 있나요? 당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?"]};
 let agCur = null, agAudio = null;
 function agReset(){ $$(".ag").forEach(b => { b.classList.remove("on"); b.querySelector(".ic").textContent = "▶"; }); agCur = null; if (agAudio) { agAudio.pause(); agAudio = null; } }
 function agPlay(id, btn){
@@ -1754,7 +1774,7 @@ function initMyDot(){
       const v = visitors().get(VID), W = 72, H = 72, cx = 36, cy = 36, t = performance.now() / 1000;
       ctx.clearRect(0, 0, W, H);
       const hasDot = v && v.colors.some(x => x > 0);
-      let col = hex2rgb(v && hasDot ? KCOL[colorOf(v)] : "#bdbab2"); if (v) v.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
+      let col = v && hasDot ? baseColor(v) : hex2rgb("#bdbab2"); if (v) v.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
       const b = v && v.bpm ? beatF((t * v.bpm / 60) % 1) : 0, cell = 12;
       if (v && v.rope != null) { ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.arc(cx, cy, 10 + v.rope * 5.5, 0, 6.29); ctx.strokeStyle = rgba(col, .45); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); }
       if (v && v.spread != null) { const ink = mix(col, [40, 90, 185], .5), rings = 1 + Math.round(v.spread * 4); for (let k = rings; k >= 1; k--) { const sz = cell * (.5 + k * .45 * (.6 + .4 * v.spread)) * (1 + .12 * b); ctx.fillStyle = rgba(ink, (.08 + .12 * b) * (1 - k / (rings + 1)) + .05); ctx.fillRect(cx - sz / 2, cy - sz / 2, sz, sz); } }
