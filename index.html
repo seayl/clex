@@ -13,6 +13,7 @@
 /* =====================================================================
    ✏️ 여기만 고치면 되는 설정
    ===================================================================== */
+
 // 1) 구글 Apps Script 웹앱 URL (/exec 로 끝나는 주소). 비워 두면 내 브라우저에만 저장되는 미리보기 모드
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDe66MNWu5YUkvwMLwVc01htnEFajFnCbektqbsfWTgg92N-WbnJCRSS4G6zK0j3p59w/exec";
 
@@ -26,7 +27,6 @@ const MEDIA = {
   whanki:    { video: "", img: ["https://whankimuseum.org/wp-content/uploads/2021/11/20211118_070005.jpg"], credit: "" },   // 3. 김환기
   fgt:       { video: "", img: "https://static-assets.artlogic.net/w_600,h_450,c_lfill/exhibit-e/5b844b306aa72cea5f8b4567/ab6477bd18fa6effd4af4c38d97b4f3f.jpeg", credit: "" },   // 4. 곤잘레스-토레스
   rope:      { video: "https://youtube.com/shorts/gK8umdgSTFU?si=yXZr8YY5dmYZHJTl", img: "https://momus.ca/wp-content/uploads/2026/03/Lead_RopePiece_Day326-6.jpeg?ver=1.0.219", credit: "" },   // 5. Art/Life};
-
 };
 
 // 3) 예시 관람객: 아무도 설문하지 않았을 때도 받은 취향·마지막 페이지에 나오는 두 명 (시트에는 저장되지 않음, 지우려면 [] 로)
@@ -304,12 +304,50 @@ body.teach #final .c.bl{max-width:min(720px,70vw)}
 body.teach #panel .item{font-size:clamp(30px,4.2vw,60px);line-height:1.2}
 body.teach #panel .whyt{font-size:clamp(16px,1.6vw,22px)}
 body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
+/* 모든 페이지 위 도구 막대 */
+#tools{position:fixed;top:10px;right:12px;z-index:45;display:flex;gap:5px;align-items:center}
+#tools .tog{background:rgba(10,10,10,.82)}
+#tools .tog[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+@media (min-width:900px){#tools{right:58px}}
+body.teach #tools{display:none}
+#hero .c.tr{top:52px}
+/* 바로 가기 점 (데스크톱) */
+#top{pointer-events:auto;display:flex;align-items:center}
+#rail{display:none}
+@media (min-width:900px) and (hover:hover){
+  #rail{display:flex;gap:7px;margin-left:14px;align-items:center}
+  #rail button{width:8px;height:8px;padding:0;border:1px solid var(--fg2);background:transparent;cursor:pointer;transition:.15s;position:relative}
+  #rail button.rd{background:var(--fg2)}
+  #rail button.rc{background:var(--fg);border-color:var(--fg);transform:scale(1.35)}
+  #rail button.rl{opacity:.25;cursor:not-allowed}
+  #rail button.rh{border-radius:50%}
+  #rail button:hover:not(.rl){border-color:var(--fg);background:var(--fg)}
+  #rail button::after{content:attr(data-tip);position:absolute;top:16px;left:50%;transform:translateX(-50%);white-space:nowrap;font:10px var(--mono);color:var(--fg);background:var(--card);padding:3px 7px;opacity:0;pointer-events:none;transition:.15s}
+  #rail button:hover::after{opacity:1}
+}
+/* 목차 */
+#toc{z-index:62;background:#0a0a0a}
+@media (max-width:899px){#top{left:12px;transform:none}}
+.tocwrap{max-width:560px;margin:0 auto}
+.tocgrp{margin-top:18px}
+.tocgrp .gh{font:500 11px var(--mono);letter-spacing:.08em;color:var(--fg3);margin-bottom:6px}
+.tocit{display:flex;width:100%;gap:12px;align-items:baseline;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);color:var(--fg);padding:11px 4px;cursor:pointer;font:15px 'IBM Plex Sans KR',sans-serif}
+.tocit .n{font:500 11px var(--mono);color:var(--fg3);min-width:22px}
+.tocit .st{margin-left:auto;font:11px var(--mono);color:var(--fg3)}
+.tocit.cur{background:rgba(255,255,255,.06)}
+.tocit:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.tocit:disabled{opacity:.35;cursor:not-allowed}
+/* 물결: 누른 자리에서 다음 페이지가 퍼져 나옴 */
+.wave{position:fixed;z-index:44;border:1px solid var(--fg);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:wave .9s ease-out forwards}
+@keyframes wave{from{width:16px;height:16px;opacity:.8}to{width:150vmax;height:150vmax;opacity:0}}
 @media (prefers-reduced-motion:reduce){.room{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
-<div id="top"><b>취향은 옮는다</b> &nbsp;<span id="count"></span></div>
+<div id="top"><b>취향은 옮는다</b> &nbsp;<span id="count"></span><span id="rail" aria-label="페이지 바로 가기"></span></div>
+<div id="tools"><button class="tog" id="tocTog" aria-label="전체 페이지 보기">목차</button><button class="tog" id="easyTog" aria-pressed="false">쉬운 말</button><button class="tog" id="ttsTog" aria-pressed="false">듣기</button><select class="tog" id="voiceSel" aria-label="목소리 고르기" hidden></select></div>
+<div id="toc" class="ov" aria-label="목차"><button class="btn ghost x" onclick="closeToc()">닫기 ✕</button><div class="tocwrap"><p class="k">목차</p><h2 style="margin-bottom:6px">어디로 갈까요?</h2><p class="note" style="margin-bottom:18px">남긴 방까지는 어디로든 바로 갈 수 있습니다. 아직 남기지 않은 방 다음은 잠겨 있습니다.</p><div id="tocList"></div></div></div>
 
 <!-- ========== 입구 ========== -->
 <div id="bgLayer"><div class="bg" id="heroBg"></div></div>
@@ -318,7 +356,7 @@ body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
   <div class="ticks"><i></i><i></i><i></i><i></i></div>
   <h1>취향은<br>옮는다</h1>
   <div class="c tl"><p class="k">온라인 전시</p><p class="artist">기획 이시윤</p></div>
-  <div class="c tr"><p class="k" id="groupTag">작품 5 + 1</p><button class="btn ghost" style="font-size:11px;padding:6px 10px" onclick="openGuide()">교실에서 함께 보기</button><div class="modes"><button class="tog" id="easyTog" aria-pressed="false">쉬운 말</button><button class="tog" id="ttsTog" aria-pressed="false">듣기</button><select class="tog" id="voiceSel" aria-label="목소리 고르기" hidden></select></div></div>
+  <div class="c tr"><p class="k" id="groupTag">작품 5 + 1</p><button class="btn ghost" style="font-size:11px;padding:6px 10px" onclick="openGuide()">교실에서 함께 보기</button></div>
   <div class="c bl"><p class="epi">님은 내가 사랑할 뿐 아니라 나를 사랑하나니라.</p><p class="src">한용운, 「군말」, 『님의 침묵』, 1926</p></div>
   <div class="c br"><p class="src" style="margin:0 0 10px">스마트폰 세로 화면에서, 크롬이나 사파리로 보기를 권합니다.</p><button class="btn" onclick="step(1)">입장 →</button><div class="credit" id="heroCredit"></div></div>
 </header>
@@ -361,7 +399,7 @@ body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
     <div class="media" data-media="pulse"></div>
     <p class="spec1">백열전구, 전압 조절기, 심박 센서, 컴퓨터, 금속 구조물 · 가변 크기 · 몬트리올 현대미술관 등 소장</p>
     <p class="k easytext">쉽게 읽기</p>
-    <div class="easytext"><p>어두운 방 천장에 전구 수백 개가 매달려 있어요. 손잡이를 잡으면 내 심장이 뛰는 박자대로 전구 하나가 깜빡여요.</p><p>다음 사람이 손잡이를 잡으면 내 불빛은 한 칸 옆으로 밀려나요. 방 안의 불빛은 모두 다른 사람들의 심장 박자예요. 같은 모양의 점이 반복되지만, 박자는 저마다 달라요.</p><p>내 몸 안에만 있던 심장 박동이 밖으로 나가, 다른 사람들의 박동과 함께 하나의 작품이 돼요.</p><p class="find"><b>찾아보기</b> 화면에서 내 불빛을 찾아보세요. 다른 불빛과 박자가 어떻게 다른가요?</p></div>
+    <div class="easytext"><p>어두운 방 천장에 전구 수백 개가 매달려 있어요. 손잡이를 잡으면 내 심장이 뛰는 박자대로 전구 하나가 깜빡여요.</p><p>다음 사람이 손잡이를 잡으면 내 불빛은 한 칸 옆으로 밀려나요. 방 안의 불빛은 모두 다른 사람들의 심장 박자예요. 같은 모양의 점이 반복되지만, 박자는 저마다 달라요.</p><p>내 몸 안에만 있던 심장 박동이 밖으로 나가, 다른 사람들의 박동과 함께 하나의 작품이 돼요.</p><p class="find"><b>찾아보기</b> 작품 사진에서 전구들이 어떻게 놓여 있는지 보세요. 같은 모양이 어떻게 반복되나요?</p></div>
     <p class="k hard">작품</p>
     <div class="about">
       <p>어두운 방 천장에 백열전구 수백 개가 격자로 매달려 있습니다. 같은 크기의 빛의 <b><i>점</i></b>이 일정한 간격으로 <b><i>반복</i></b>되는 구조입니다. 입구 쪽 센서를 두 손으로 잡으면 그 사람의 심장박동이 측정되고, 바로 앞의 전구 하나가 그 박동에 맞춰 밝아졌다 어두워지기를 되풀이합니다.</p>
@@ -388,7 +426,7 @@ body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
     <div class="media" data-media="oblit"></div>
     <p class="spec1">가구, 흰 페인트, 원형 스티커 · 가변 크기 · 퀸즐랜드 미술관·현대미술관(QAGOMA) 소장</p>
     <p class="k easytext">쉽게 읽기</p>
-    <div class="easytext"><p>처음에는 가구까지 온통 하얀 방이에요. 관람객은 동그란 색 스티커를 받아 방 어디에나 붙일 수 있어요.</p><p>사람들이 붙인 점이 쌓이면 하얀 방은 알록달록한 점으로 뒤덮여요. 어떤 점을 누가 붙였는지는 이제 아무도 몰라요.</p><p>내가 붙인 점도 붙이는 순간 다른 사람들의 점과 섞여, 모두가 함께 만든 방의 일부가 돼요.</p><p class="find"><b>찾아보기</b> 스티커를 붙이고, 내가 붙인 점을 다시 찾을 수 있는지 보세요.</p></div>
+    <div class="easytext"><p>처음에는 가구까지 온통 하얀 방이에요. 관람객은 동그란 색 스티커를 받아 방 어디에나 붙일 수 있어요.</p><p>사람들이 붙인 점이 쌓이면 하얀 방은 알록달록한 점으로 뒤덮여요. 어떤 점을 누가 붙였는지는 이제 아무도 몰라요.</p><p>내가 붙인 점도 붙이는 순간 다른 사람들의 점과 섞여, 모두가 함께 만든 방의 일부가 돼요.</p><p class="find"><b>찾아보기</b> 처음의 하얀 방과 점으로 덮인 방을 비교해 보세요. 무엇이 달라졌나요?</p></div>
     <p class="k hard">작품</p>
     <div class="about">
       <p>가구와 소품까지 전부 하얗게 칠한 가정집 거실입니다. 처음의 방은 형태만 남은 흰 <b><i>면</i></b>들로 이루어져 있습니다. 관람객은 입구에서 색색의 원형 스티커를 받아 방 안 어디에든 붙입니다.</p>
@@ -422,7 +460,7 @@ body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
     <div class="media" data-media="whanki"></div>
     <p class="spec1">캔버스에 유채 · 236 × 172 cm · 개인 소장 · 제1회 한국미술대상전 대상</p>
     <p class="k easytext">쉽게 읽기</p>
-    <div class="easytext"><p>김환기 화가는 뉴욕에서 고향과 친구들을 그리워하며, 파란 점을 하나하나 찍어 큰 화면을 채웠어요.</p><p>점마다 진하기와 번진 모양이 조금씩 달라요. 그래도 멀리서 보면 하나의 푸른 그림이 돼요.</p><p>제목은 친구였던 김광섭 시인의 시에서 따왔어요. 그림 속 점들에는 화가가 보고 싶어 한 사람들이 들어 있어요.</p><p class="find"><b>찾아보기</b> 점을 하나 찍어 보세요. 내 점은 다른 점들 사이에서 어떻게 보이나요?</p></div>
+    <div class="easytext"><p>김환기 화가는 뉴욕에서 고향과 친구들을 그리워하며, 파란 점을 하나하나 찍어 큰 화면을 채웠어요.</p><p>점마다 진하기와 번진 모양이 조금씩 달라요. 그래도 멀리서 보면 하나의 푸른 그림이 돼요.</p><p>제목은 친구였던 김광섭 시인의 시에서 따왔어요. 그림 속 점들에는 화가가 보고 싶어 한 사람들이 들어 있어요.</p><p class="find"><b>찾아보기</b> 그림 속 점들을 가까이 들여다보세요. 점마다 색의 진하기가 어떻게 다른가요?</p></div>
     <p class="k hard">작품</p>
     <div class="about">
       <p>김환기는 1963년 상파울루 비엔날레 참가를 계기로 뉴욕에 자리를 잡았습니다. 뉴욕 시절 그는 화면 전체를 작은 점으로 채우는 ‘전면 점화’를 시작했고, 이 작품은 그 초기 대표작입니다.</p>
@@ -449,7 +487,7 @@ body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
     <div class="media" data-media="fgt"></div>
     <p class="spec1">색색의 포장지로 싼 사탕, 무한 공급 · 이상적 무게 175파운드(약 79kg) · 시카고 미술관 소장</p>
     <p class="k easytext">쉽게 읽기</p>
-    <div class="easytext"><p>방 한쪽 구석에 알록달록한 사탕이 수북이 쌓여 있어요. 관람객은 사탕을 하나씩 가져갈 수 있어요.</p><p>작가는 세상을 떠난 연인 로스를 그리워하며 이 작품을 만들었어요. 사탕 더미의 무게는 건강했던 때의 로스의 몸무게와 같아요.</p><p>사람들이 가져갈수록 더미는 줄어들고, 미술관은 다시 채워 넣어요. 사탕을 가져간 사람은 작가의 그리움도 조금 나눠 가지게 돼요.</p><p class="find"><b>찾아보기</b> 사탕을 하나 가져가 보세요. 사탕의 색은 누가 고른 색일까요?</p></div>
+    <div class="easytext"><p>방 한쪽 구석에 알록달록한 사탕이 수북이 쌓여 있어요. 관람객은 사탕을 하나씩 가져갈 수 있어요.</p><p>작가는 세상을 떠난 연인 로스를 그리워하며 이 작품을 만들었어요. 사탕 더미의 무게는 건강했던 때의 로스의 몸무게와 같아요.</p><p>사람들이 가져갈수록 더미는 줄어들고, 미술관은 다시 채워 넣어요. 사탕을 가져간 사람은 작가의 그리움도 조금 나눠 가지게 돼요.</p><p class="find"><b>찾아보기</b> 사탕 더미가 놓인 모서리와 텅 빈 벽을 비교해 보세요. 어떤 느낌이 다른가요?</p></div>
     <p class="k hard">작품</p>
     <div class="about">
       <p>전시장의 한 모서리에 색색의 포장 사탕이 쌓여 있습니다. 같은 모양의 작은 사탕이 수없이 <b><i>반복</i></b>되어 하나의 더미를 이룹니다. 사탕의 이상적인 무게는 175파운드로, 작가의 연인 로스 레이콕이 병들기 전 몸무게입니다. 로스는 1991년 에이즈 합병증으로 세상을 떠났고, 작가 자신도 1996년 같은 병으로 세상을 떠났습니다.</p>
@@ -483,7 +521,7 @@ body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
     <div class="media" data-media="rope"></div>
     <p class="spec1">1983년 7월 4일 오후 6시 – 1984년 7월 4일 오후 6시 · 길이 8피트(약 2.4m) 밧줄 · 매일의 사진과 대화 녹음으로 기록 · 흔히 〈Rope Piece〉로 불림</p>
     <p class="k easytext">쉽게 읽기</p>
-    <div class="easytext"><p>두 작가는 1년 동안 2.4m 줄로 허리를 서로 묶고 지냈어요. 밥을 먹을 때도, 잠을 잘 때도 늘 함께였어요.</p><p>그런데 약속이 하나 있었어요. 1년 동안 서로 몸이 닿지 않기로 한 거예요.</p><p>성별도, 자란 나라도 다른 두 사람이 한 줄 위에서 균형을 맞추며 지냈어요. 가까이 있으면서도 서로를 지우지 않는 거리는 얼마일까요?</p><p class="find"><b>찾아보기</b> 줄 길이를 바꿔 보세요. 어느 정도 거리가 편안한가요?</p></div>
+    <div class="easytext"><p>두 작가는 1년 동안 2.4m 줄로 허리를 서로 묶고 지냈어요. 밥을 먹을 때도, 잠을 잘 때도 늘 함께였어요.</p><p>그런데 약속이 하나 있었어요. 1년 동안 서로 몸이 닿지 않기로 한 거예요.</p><p>성별도, 자란 나라도 다른 두 사람이 한 줄 위에서 균형을 맞추며 지냈어요. 가까이 있으면서도 서로를 지우지 않는 거리는 얼마일까요?</p><p class="find"><b>찾아보기</b> 사진 속 두 사람과 그 사이의 줄을 보세요. 두 사람은 얼마나 떨어져 있나요?</p></div>
     <p class="k hard">작품</p>
     <div class="about">
       <p>대만 출신의 테칭 시에는 1978년부터 1년 단위의 퍼포먼스를 이어 온 작가입니다. 예술을 삶과 따로 하지 않기 위해, 삶 전체를 규칙 아래 두고 1년을 살아냈습니다.</p>
@@ -541,7 +579,7 @@ body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
   <div class="c tr card"><p class="statline" id="statL"></p><p class="statline" id="statR" style="color:var(--fg3)"></p></div>
   <div class="c bl card panel" id="panel"><p class="hint">점을 누르면 그 사람이 좋아하는 것이 보입니다.</p></div>
   <div class="c br card"><p class="how">나도 좋아해요: 두 점이 두 사람이 정한 길이의 줄로 이어지고, 박자가 서서히 맞춰집니다.<br>관심이 생겼어요: 그 점의 색이 당신의 점으로 옮아 옵니다.</p>
-    <div class="ctrl"><button class="btn ghost" id="circleBtn">나의 동심원 만들기</button><button class="btn" id="randBtn">누군가의 취향 받아 보기</button></div>
+    <div class="ctrl"><button class="btn ghost" id="circleBtn">나의 동심원 만들기</button><a class="btn ghost" href="leaflet.html" target="_blank" onclick="this.href='leaflet.html'+location.search">리플릿 보기</a><button class="btn" id="randBtn">누군가의 취향 받아 보기</button></div>
     <details style="margin-top:12px"><summary class="note" style="cursor:pointer;text-align:right">크레딧</summary><div class="credits" style="margin-top:8px">
       라파엘 로사노-헤머, 〈Pulse Room〉, 2006 · 쿠사마 야요이, 〈The Obliteration Room〉, 2002– · 김환기, 〈어디서 무엇이 되어 다시 만나랴〉, 1970 · 펠릭스 곤잘레스-토레스, 〈“Untitled” (Portrait of Ross in L.A.)〉, 1991 · 테칭 시에·린다 몬타노, 〈Art/Life: One Year Performance 1983–1984〉<br>
       배경 영상: 메트로놈 동조화 실험, 사이타마대학 이케구치 연구실 · 인용: 한용운, 「군말」(1926) · 윌리엄 제임스, 『심리학의 원리』(1890)<br>
@@ -582,8 +620,8 @@ body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
         <li><b>조형언어로 감상합니다.</b> 작품과 우리 반 판에서 점·선·면, 반복과 변화, 대비와 조화를 찾아 말해 봅니다.</li>
         <li><b>함께 만드는 미술을 경험합니다.</b> 각자 남긴 박동과 점이 모여 하나의 화면이 되는 과정을 보며, 관객의 참여로 완성되는 작품을 이해합니다.</li>
       </ul>
-      <p class="note">초등학생과 함께 볼 때: 첫 화면의 ‘쉬운 말’을 켜면 작품 설명이 쉬운 말로 바뀌고, ‘듣기’를 켜면 문단을 눌러 그 부분부터 소리로 들을 수 있습니다. 4번 작품은 ‘보고 싶은 사람을 기억하려고 쌓은 사탕’ 정도로 먼저 소개하고, 원래 맥락은 교사가 상황에 맞게 덧붙여 주세요.</p>
-      <div style="margin-top:14px"><button class="btn ghost" id="guideBack" onclick="openCircle()" hidden>← 나의 동심원으로</button></div>
+      <p class="note">초등학생과 함께 볼 때: 아래 ‘리플릿 인쇄하기’로 A4 3단 리플릿(쉬운 작품 설명, 찾아보기, 동심원·조형언어 활동, 사이트 QR)을 뽑을 수 있습니다. 첫 화면의 ‘쉬운 말’을 켜면 작품 설명이 쉬운 말로 바뀌고, ‘듣기’를 켜면 문단을 눌러 그 부분부터 소리로 들을 수 있습니다. 4번 작품은 ‘보고 싶은 사람을 기억하려고 쌓은 사탕’ 정도로 먼저 소개하고, 원래 맥락은 교사가 상황에 맞게 덧붙여 주세요.</p>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="leaflet.html" target="_blank" onclick="this.href='leaflet.html'+location.search">리플릿 인쇄하기</a><button class="btn ghost" id="guideBack" onclick="openCircle()" hidden>← 나의 동심원으로</button></div>
     </div>
   </div>
 </div>
@@ -747,7 +785,7 @@ function showDone(){ const m = me.get(); if (!m) return; $("#survey").hidden = t
 const REQ = { intro: "response", pulse: "pulse", oblit: "dot", whanki: "ink", fgt: "candy", rope: "rope" };
 const HINT = { intro: "설문을 남기면 다음으로 넘어갈 수 있어요", pulse: "맥박에 맞춰 다섯 번 눌러야 넘어갈 수 있어요", oblit: "스티커를 하나라도 붙여야 넘어갈 수 있어요", whanki: "점을 하나라도 찍어야 넘어갈 수 있어요", fgt: "사탕을 하나 가져가야 넘어갈 수 있어요", rope: "줄 길이를 정해야 넘어갈 수 있어요" };
 const done = new Set(LS.get("tp_done", []));
-function markDone(room){ if (done.has(room)) return; done.add(room); LS.set("tp_done", [...done]); if (typeof updateNext === "function" && current) updateNext(); }
+function markDone(room){ if (done.has(room)) return; done.add(room); LS.set("tp_done", [...done]); if (typeof updateNext === "function" && current) { updateNext(); renderRail(); } }
 const isDone = id => TEACH || !REQ[id] || done.has(id);
 function firstLocked(){ const i = ORDER.findIndex(id => !isDone(id)); return i < 0 ? ORDER.length - 1 : i; }
 store.onChange(() => { if (me.get()) markDone("intro"); store.rows.forEach(r => { if (r.vid === VID) { const room = Object.keys(REQ).find(k => REQ[k] === r.kind); if (room) markDone(room); } }); });
@@ -759,8 +797,9 @@ function go(id, push){
   ttsStop();
   const lim = firstLocked(); if (ORDER.indexOf(id) > lim) id = ORDER[lim]; // 아직 열리지 않은 방으로는 못 감
   if (current === id) return;
-  const sec = document.getElementById(id);
+  const sec = document.getElementById(id), first = current === null;
   sections.forEach(s => s.classList.toggle("on", s === sec)); sec.scrollTop = 0; current = id;
+  if (!first) reveal(sec);
   const i = ORDER.indexOf(id), dark = id === "final";
   $("#where").textContent = sec.dataset.name;
   $("#count").textContent = String(i).padStart(2, "0") + " / " + String(ORDER.length - 1).padStart(2, "0");
@@ -773,7 +812,43 @@ function go(id, push){
   $("#prevBtn").disabled = i === 0; $("#nextBtn").disabled = i === ORDER.length - 1; updateNext();
   $("#pager").classList.toggle("dark", dark); $("#pager").classList.toggle("hide", i === 0);
   try { if (push) history.pushState(null, "", "#" + id); else history.replaceState(null, "", "#" + id); } catch(e) {}
+  renderRail();
 }
+/* 물결 전환: 마지막으로 누른 자리(없으면 화면 가운데)에서 새 페이지가 원으로 퍼진다 */
+let lastPt = null;
+addEventListener("pointerdown", e => { lastPt = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+function reveal(sec){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !sec.animate) return;
+  const recent = lastPt && performance.now() - lastPt.t < 1500, x = recent ? lastPt.x : innerWidth / 2, y = recent ? lastPt.y : innerHeight / 2;
+  const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  sec.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 760, easing: "cubic-bezier(.3,.7,.2,1)" });
+  const w = document.createElement("div"); w.className = "wave"; w.style.left = x + "px"; w.style.top = y + "px"; document.body.appendChild(w); setTimeout(() => w.remove(), 950);
+}
+/* 바로 가기: 데스크톱 상단 점 + 목차 */
+const GROUPS = [["", ["hero", "intro"]], ["hall1", ["pulse", "oblit"]], ["hall2", ["whanki", "fgt"]], ["hall3", ["rope", "gift", "final"]]];
+const NUM = { pulse: "01", oblit: "02", whanki: "03", fgt: "04", rope: "05", final: "06" };
+function canGo(id){ return ORDER.indexOf(id) <= firstLocked(); }
+function renderRail(){
+  const r = $("#rail"); if (!r) return; r.textContent = "";
+  ORDER.forEach(id => { const b = document.createElement("button"), sec = document.getElementById(id); b.dataset.tip = (NUM[id] ? NUM[id] + " " : "") + sec.dataset.name;
+    b.className = (id === current ? "rc " : "") + (REQ[id] && done.has(id) ? "rd " : "") + (canGo(id) ? "" : "rl ") + (id.startsWith("hall") ? "rh" : "");
+    b.onclick = () => { if (!canGo(id)) { toast("앞의 방에서 먼저 남겨야 열려요"); return; } go(id, true); }; r.appendChild(b); });
+}
+function openToc(){
+  const L = $("#tocList"); L.textContent = "";
+  GROUPS.forEach(([hall, ids]) => {
+    const g = document.createElement("div"); g.className = "tocgrp";
+    const all = hall ? [hall, ...ids] : ids;
+    all.forEach(id => { const sec = document.getElementById(id), b = document.createElement("button"); b.className = "tocit" + (id === current ? " cur" : "");
+      const n = document.createElement("span"); n.className = "n"; n.textContent = NUM[id] || (id.startsWith("hall") ? "" : "·");
+      const t = document.createElement("span"); t.textContent = sec.dataset.name; if (id.startsWith("hall")) { t.style.fontWeight = 600; }
+      const st = document.createElement("span"); st.className = "st"; st.textContent = !canGo(id) ? "잠김" : (REQ[id] && done.has(id) ? "남김 ✓" : (id === current ? "지금" : ""));
+      b.append(n, t, st); b.disabled = !canGo(id); b.onclick = () => { closeToc(); go(id, true); }; g.appendChild(b); });
+    L.appendChild(g);
+  });
+  $("#toc").classList.add("on");
+}
+function closeToc(){ $("#toc").classList.remove("on"); }
 function updateNext(){
   const nb = $("#nextBtn"), lock = !isDone(current), nx = document.getElementById(ORDER[ORDER.indexOf(current) + 1]);
   nb.classList.toggle("locked", lock); $("#nextName").textContent = lock ? "남기면 열려요" : (nx ? nx.dataset.name : "");
@@ -1356,7 +1431,7 @@ function openTeach(){
 }
 
 /* ---------- 시작 ---------- */
-renderMedia(); initSurvey(); initModes(); if (TEACH) document.body.classList.add("teach"); initPager();
+renderMedia(); initSurvey(); initModes(); $("#tocTog").onclick = openToc; addEventListener("keydown", e => { if (e.key === "Escape") closeToc(); }); if (TEACH) document.body.classList.add("teach"); initPager();
 if (GROUP) { $("#groupTag").textContent = GROUP + "의 판"; $("#top b").textContent = "취향은 옮는다 · " + GROUP; }
 $("#circleBtn").onclick = openCircle;
 initPulse(); initOblit(); initWhanki(); initCandy(); initRope(); initGift(); initFinal();
