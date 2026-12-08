@@ -1100,7 +1100,6 @@ function initOblit(){
     roomCache = oc; roomKey = key; return oc;
   }
   function dotAt(ctx, x, y, r, col){
-    ctx.beginPath(); ctx.arc(x + r * .16, y + r * .22, r, 0, 6.29); ctx.fillStyle = "rgba(40,30,20,.13)"; ctx.fill();   // 살짝 진 그림자
     ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fillStyle = col; ctx.fill();
   }
   function draw(){
