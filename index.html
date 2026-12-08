@@ -26,6 +26,7 @@ const MEDIA = {
   whanki:    { video: "", img: ["https://whankimuseum.org/wp-content/uploads/2021/11/20211118_070005.jpg"], credit: "" },   // 3. 김환기
   fgt:       { video: "", img: "https://static-assets.artlogic.net/w_600,h_450,c_lfill/exhibit-e/5b844b306aa72cea5f8b4567/ab6477bd18fa6effd4af4c38d97b4f3f.jpeg", credit: "" },   // 4. 곤잘레스-토레스
   rope:      { video: "https://youtube.com/shorts/gK8umdgSTFU?si=yXZr8YY5dmYZHJTl", img: "https://momus.ca/wp-content/uploads/2026/03/Lead_RopePiece_Day326-6.jpeg?ver=1.0.219", credit: "" },   // 5. Art/Life};
+
 };
 
 // 3) 예시 관람객: 아무도 설문하지 않았을 때도 받은 취향·마지막 페이지에 나오는 두 명 (시트에는 저장되지 않음, 지우려면 [] 로)
@@ -283,6 +284,9 @@ a.btn{text-decoration:none;display:inline-block}
 /* 쉬운 말 · 듣기 */
 .modes{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
 .tog{font:500 11px var(--mono);letter-spacing:.04em;color:var(--fg2);background:transparent;border:1px solid var(--line2);padding:5px 9px;cursor:pointer}
+#voiceSel{max-width:120px;display:none}
+body.tts #voiceSel:not([hidden]){display:inline-block}
+#voiceSel option{background:var(--bg);color:var(--fg)}
 .tog[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .easytext{display:none}
 body.easy .easytext{display:block}
@@ -314,7 +318,7 @@ body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
   <div class="ticks"><i></i><i></i><i></i><i></i></div>
   <h1>취향은<br>옮는다</h1>
   <div class="c tl"><p class="k">온라인 전시</p><p class="artist">기획 이시윤</p></div>
-  <div class="c tr"><p class="k" id="groupTag">작품 5 + 1</p><button class="btn ghost" style="font-size:11px;padding:6px 10px" onclick="openGuide()">교실에서 함께 보기</button><div class="modes"><button class="tog" id="easyTog" aria-pressed="false">쉬운 말</button><button class="tog" id="ttsTog" aria-pressed="false">듣기</button></div></div>
+  <div class="c tr"><p class="k" id="groupTag">작품 5 + 1</p><button class="btn ghost" style="font-size:11px;padding:6px 10px" onclick="openGuide()">교실에서 함께 보기</button><div class="modes"><button class="tog" id="easyTog" aria-pressed="false">쉬운 말</button><button class="tog" id="ttsTog" aria-pressed="false">듣기</button><select class="tog" id="voiceSel" aria-label="목소리 고르기" hidden></select></div></div>
   <div class="c bl"><p class="epi">님은 내가 사랑할 뿐 아니라 나를 사랑하나니라.</p><p class="src">한용운, 「군말」, 『님의 침묵』, 1926</p></div>
   <div class="c br"><p class="src" style="margin:0 0 10px">스마트폰 세로 화면에서, 크롬이나 사파리로 보기를 권합니다.</p><button class="btn" onclick="step(1)">입장 →</button><div class="credit" id="heroCredit"></div></div>
 </header>
@@ -1302,14 +1306,24 @@ function drawCircle(){
 /* ---------- 쉬운 말 · 듣기 ---------- */
 const SPK_SEL = ".side .easytext p, .side .about p, .side .why p, .side h2, .side .q, .side .how, #intro .center > h2, #intro .center > p:not(.k), #intro .easytext p, .hall h2, .hall .k, #gift h2, #gift .note, #final .tl h2, #final .tl p, #hero h1, #hero .epi";
 let ttsQueue = [], ttsOn = false, koVoice = null;
-function pickVoice(){ try { koVoice = speechSynthesis.getVoices().find(v => /^ko/i.test(v.lang)) || null; } catch(e) {} }
+/* 목소리: 저장한 선택 → 자연스러운 음성 순서(Edge Natural, 애플 유나, 구글) → 나머지 */
+const VOICE_RANK = [/natural|online/i, /yuna|유나/i, /google/i, /sunhi|injoon|hyunsu|seoyeon/i];
+function koVoices(){ try { return speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)); } catch(e) { return []; } }
+function rankVoice(v){ const i = VOICE_RANK.findIndex(r => r.test(v.name)); return i < 0 ? 99 : i; }
+function pickVoice(){
+  const list = koVoices().sort((a, b) => rankVoice(a) - rankVoice(b)), saved = LS.get("tp_voice", "");
+  koVoice = list.find(v => v.name === saved) || list[0] || null;
+  const sel = $("#voiceSel"); if (!sel) return;
+  sel.textContent = ""; list.forEach(v => { const o = document.createElement("option"); o.value = v.name; o.textContent = v.name.replace(/Microsoft |Google |\(.*?\)|- Korean.*|Korean|한국의/g, "").trim() || v.name; if (koVoice && v.name === koVoice.name) o.selected = true; sel.appendChild(o); });
+  sel.hidden = list.length < 2;
+}
 function ttsStop(){ ttsQueue = []; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e) {} $$(".speaking").forEach(el => el.classList.remove("speaking")); }
 function speakables(){ const room = document.getElementById(current); return room ? [...room.querySelectorAll(SPK_SEL)].filter(el => el.offsetParent !== null && el.textContent.trim()) : []; }
 function ttsNext(){
   $$(".speaking").forEach(el => el.classList.remove("speaking"));
   const el = ttsQueue.shift(); if (!el) return;
   el.classList.add("speaking"); el.scrollIntoView({ behavior: "smooth", block: "center" });
-  const u = new SpeechSynthesisUtterance(el.textContent.replace(/\s+/g, " ").trim()); u.lang = "ko-KR"; u.rate = 1; if (koVoice) u.voice = koVoice;
+  const u = new SpeechSynthesisUtterance(el.textContent.replace(/\s+/g, " ").trim()); u.lang = "ko-KR"; u.rate = .95; if (koVoice) u.voice = koVoice;
   u.onend = () => { if (el.classList.contains("speaking")) ttsNext(); }; u.onerror = () => el.classList.remove("speaking");
   speechSynthesis.speak(u);
 }
@@ -1325,6 +1339,7 @@ function initModes(){
   ttsT.onclick = () => setTts(!ttsOn);
   setEasy(!!LS.get("tp_easy", false)); setTts(!!LS.get("tp_tts", false), true);
   if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  $("#voiceSel").onchange = e => { LS.set("tp_voice", e.target.value); pickVoice(); ttsStop(); const u = new SpeechSynthesisUtterance("이 목소리로 읽어 드릴게요."); u.lang = "ko-KR"; u.rate = .95; if (koVoice) u.voice = koVoice; speechSynthesis.speak(u); };
   document.addEventListener("click", e => {
     if (!ttsOn || e.target.closest("button,a,input,textarea,select,label,summary,canvas,.tog")) return;
     const list = speakables(), el = e.target.closest(SPK_SEL); if (!el) return; const i = list.indexOf(el); if (i < 0) return;
