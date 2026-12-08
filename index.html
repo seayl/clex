@@ -359,6 +359,16 @@ body.teach #tools{display:none}
 #final .tl .ag{margin:8px 0 2px}
 /* 옮은 점들 (데스크톱): 왼쪽 설명 / 오른쪽 통계·추천·버튼을 한 줄씩 쌓아 겹치지 않게 */
 .rcol{display:contents}
+/* 나를 따라다니는 내 점 */
+#myDot{position:fixed;left:12px;bottom:66px;z-index:24;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;background:rgba(10,10,10,.88);border:1px solid var(--line2);border-radius:10px;padding:4px 6px 5px;transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1);pointer-events:auto}
+#myDot canvas{width:46px;height:46px;display:block}
+#myDot span{font:10px var(--mono);color:var(--fg3);letter-spacing:.08em}
+#myDot.bump canvas{animation:mybump .7s ease-out}
+@keyframes mybump{30%{transform:scale(1.35)}100%{transform:scale(1)}}
+#myDot.gone{opacity:0;transform:translate(40vw,-40vh) scale(.3);pointer-events:none}
+@media (min-width:900px){#myDot{left:54px;bottom:22px}#myDot canvas{width:60px;height:60px}}
+body.teach #myDot{display:none}
+
 .notebody{white-space:pre-line;font-family:var(--sans);font-size:16px;line-height:1.9;color:var(--fg);text-align:left;margin-top:14px}
 .notebtn{background:none;border:0;padding:0;cursor:pointer;color:var(--fg3)}
 .notebtn:hover{color:var(--fg)}
@@ -409,7 +419,7 @@ body.teach #tools{display:none}
     <p>무언가를 좋아하는 사람의 모습은 참 멋있습니다. 그런 사람 곁에 있으면 나도 어느새 그것에 마음이 가고, 취향은 그렇게 옮습니다.</p>
     <p>윌리엄 제임스는 내가 ‘내 것’이라 부를 수 있는 모든 것의 합이 곧 나라고 했습니다. 그렇다면 좋아하는 것이 생기는 일은 나의 범위가 넓어지는 일이자, 다른 사람과의 경계가 허물어지는 일일 것입니다. 그리고 부제로 쓴 한용운의 「군말」 구절, “님은 내가 사랑할 뿐 아니라 나를 사랑하나니라”처럼, 이 영향은 한쪽으로만 흐르지도 않습니다.</p>
     <p>지금은 그 경계가 더 흐릿합니다. 알고리즘이 추천해 준 노래가 어느새 내 취향이 되고, 누군가 올린 사진 한 장에서 시작된 유행이 며칠 만에 모두에게 옮습니다. 우리는 늘 서로에게 연결되어 있어서, 내가 고른 줄 알았던 것이 어디서 왔는지 따져 보기 어려울 때가 많습니다.</p>
-    <p>이 전시는 우리가 서로의 덕분에 살아간다는 생각에서 시작했습니다. 그 생각을 가장 가볍게 꺼낼 수 있는 말이 ‘취향은 옮는다’였습니다.</p>
+    <p>이 전시는 우리가 서로의 덕분에 살아간다는 생각에서 시작했습니다. 서로의 덕분에 산다는 것은, 서로에게 끊임없이 영향을 주고받으며 산다는 뜻이기도 합니다. 그 영향이 가장 가볍고 쉽게 드러나는 곳이 취향이라서, 전시의 이름을 ‘취향은 옮는다’로 정했습니다.</p>
     <p class="faint">입구의 배경 영상은 메트로놈 동조화 실험입니다. 같은 판 위의 메트로놈들은 서로를 끌어당기다 박자가 맞춰지기도 합니다. 진동이 전혀 전해지지 않는 판은 없으니, 서로를 조금씩 당기고 있는 셈입니다. 누가 누구를 따라간 것인지는 알 수 없습니다.</p>
     <p class="faint">추상적인 주제로 다시 엮는 만큼, 익숙한 작품을 이 주제의 시선으로 다시 보는 편이 더 와닿으리라 생각해, 완전히 새로운 것보다는 한 번쯤 접해 보았을 법한 작품들로 골랐습니다.</p>
     <p class="faint">다수의 작품이 평면이 아니라 공간과 관객의 참여로 완성되는 작품들입니다. 화면 속 전시장을 혼자 둘러보는 방식으로는 그 참여까지 옮길 수 없어서, 관람객이 남긴 것이 실제로 서로에게 영향을 줄 수 있는 웹사이트로 만들었습니다. 사이트는 바이브 코딩으로 제작했습니다.</p>
@@ -690,6 +700,7 @@ body.teach #tools{display:none}
 </div>
 <span id="where" hidden></span>
 <div class="toast" id="toast"></div>
+<div id="myDot" hidden title="내 점: 방을 지날 때마다 변해요"><canvas id="myDotCv" width="72" height="72"></canvas><span>내 점</span></div>
 
 <script>
 /* ---------- 유틸 ---------- */
@@ -1729,8 +1740,34 @@ function initModes(){
 }
 
 
+/* ---------- 나를 따라다니는 내 점: 방을 지날 때마다 박동·색·번짐·사탕·줄 길이가 더해진다 ---------- */
+let myLast = "";
+function initMyDot(){
+  const box = $("#myDot"), cv = $("#myDotCv"), ctx = cv.getContext("2d");
+  box.onclick = () => toast("방을 지날 때마다 내 점이 변해요. 마지막 페이지에서 다른 점들 사이에 놓입니다");
+  const sig = v => v ? [v.bpm, v.colors.join(""), v.spread, v.candies.length, v.rope].join("|") : "";
+  store.onChange(() => { const v = visitors().get(VID), k = sig(v); if (myLast && k !== myLast) { box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump"); } myLast = k; });
+  const beatF = q => Math.min(1, Math.exp(-Math.pow((q - .08) / .06, 2)) + .55 * Math.exp(-Math.pow((q - .28) / .07, 2)));
+  (function loop(){
+    const hide = !me.get() || current === "hero" || (current === "intro" && !me.get()) || TEACH;
+    box.hidden = hide; box.classList.toggle("gone", current === "final");
+    if (!hide && current !== "final") {
+      const v = visitors().get(VID), W = 72, H = 72, cx = 36, cy = 36, t = performance.now() / 1000;
+      ctx.clearRect(0, 0, W, H);
+      const hasDot = v && v.colors.some(x => x > 0);
+      let col = hex2rgb(v && hasDot ? KCOL[colorOf(v)] : "#bdbab2"); if (v) v.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
+      const b = v && v.bpm ? beatF((t * v.bpm / 60) % 1) : 0, cell = 12;
+      if (v && v.rope != null) { ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.arc(cx, cy, 10 + v.rope * 5.5, 0, 6.29); ctx.strokeStyle = rgba(col, .45); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); }
+      if (v && v.spread != null) { const ink = mix(col, [40, 90, 185], .5), rings = 1 + Math.round(v.spread * 4); for (let k = rings; k >= 1; k--) { const sz = cell * (.5 + k * .45 * (.6 + .4 * v.spread)) * (1 + .12 * b); ctx.fillStyle = rgba(ink, (.08 + .12 * b) * (1 - k / (rings + 1)) + .05); ctx.fillRect(cx - sz / 2, cy - sz / 2, sz, sz); } }
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, cell * 1.6); g.addColorStop(0, rgba(col, .35 + .5 * b)); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const core = cell * .55 * (1 + .25 * b); ctx.fillStyle = rgba(mix(col, [255, 255, 255], .35 * b), .95); ctx.fillRect(cx - core / 2, cy - core / 2, core, core);
+    }
+    requestAnimationFrame(loop);
+  })();
+}
+
 /* ---------- 시작 ---------- */
-renderMedia(); initSurvey(); initModes(); initGrp(); $("#tocTog").onclick = openToc; addEventListener("keydown", e => { if (e.key === "Escape") closeToc(); }); if (TEACH) document.body.classList.add("teach"); initPager();
+renderMedia(); initSurvey(); initMyDot(); initModes(); initGrp(); $("#tocTog").onclick = openToc; addEventListener("keydown", e => { if (e.key === "Escape") closeToc(); }); if (TEACH) document.body.classList.add("teach"); initPager();
 if (GROUP) { $("#groupTag").textContent = GROUP + "의 판"; $("#top b").textContent = "취향은 옮는다 · " + GROUP; }
 $("#circleBtn").onclick = openCircle;
 initPulse(); initOblit(); initWhanki(); initCandy(); initRope(); initGift(); initFinal();
