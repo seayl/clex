@@ -124,6 +124,1919 @@ h2{font-size:clamp(22px,2.6vw,34px);line-height:1.15;margin:0 0 6px;font-weight:
 /* ---------- 입구 ---------- */
 /* 배경 영상: 입구와 서문에서 끊기지 않고 이어서 재생 */
 #bgLayer{position:fixed;inset:0;z-index:0;transition:opacity .6s ease,visibility 0s linear 0s}
+#bgLayer .revisit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;animation:revisit 26s ease-in-out infinite alternate;mix-blend-mode:screen;z-index:1}
+#bgLayer .revisit[hidden]{display:none}
+@keyframes revisit{0%{opacity:.35;transform:scale(1.02)}40%{opacity:1}70%{opacity:1}100%{opacity:.35;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){#bgLayer .revisit{animation:none;opacity:.45}}
+#bgLayer.off{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.room{z-index:1}
+#hero{background:transparent}
+#intro{background:rgba(10,10,10,.7)}
+#bgLayer .bg{position:absolute;inset:0;overflow:hidden;opacity:.4;filter:grayscale(1) contrast(1.15);pointer-events:none}
+#bgLayer .bg iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);border:0}
+#bgLayer .bg canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero .veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,10,.35) 0%,rgba(10,10,10,.85) 75%)}
+body.bgart #hero .veil{background:radial-gradient(ellipse at center,rgba(10,10,10,.2) 0%,rgba(10,10,10,.55) 85%)}
+#hero h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);z-index:2;margin:0;text-align:center;font-size:clamp(60px,15vw,210px);line-height:.9;font-weight:700;letter-spacing:-.05em;white-space:nowrap}
+#hero .epi{font-size:15px;margin:0 0 2px}
+#hero .src{font-family:var(--mono);font-size:10.5px;color:var(--fg2);margin:0}
+#hero .credit{font-family:var(--mono);font-size:10px;color:var(--fg3);margin-top:10px;max-width:260px;margin-left:auto}
+
+/* ---------- 서문: 가운데 한 줄 ---------- */
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.center{max-width:560px;margin:0 auto;padding:110px 22px 140px}
+.center h2{font-size:clamp(28px,6vw,44px);text-align:center;margin-bottom:34px}
+.center p{font-size:16px}
+.center p.sub{font-size:13.5px;color:var(--fg2)}
+.note{font-family:var(--mono);font-size:10.5px;color:var(--fg3);line-height:1.6}
+form.survey{margin-top:36px;border:1px solid var(--line2);padding:22px 20px}
+form.survey h4{font-size:19px;margin:0 0 16px;font-weight:600}
+.field{margin-bottom:20px}
+.field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--fg2);margin-bottom:2px}
+.field input,.field textarea{width:100%;border:0;border-bottom:1px solid var(--line2);background:transparent;padding:8px 0;font-size:20px;font-family:var(--sans);outline:none;border-radius:0;color:var(--fg)}
+.field input::placeholder,.field textarea::placeholder{color:var(--fg3)}
+.field textarea{resize:none;height:52px}
+.field input:focus,.field textarea:focus{border-bottom-color:var(--fg)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sugg button{border:1px solid var(--line2);background:transparent;padding:3px 9px;font-family:var(--mono);font-size:10.5px;color:var(--fg2);cursor:pointer}
+.sugg button:hover{border-color:var(--fg);color:var(--fg)}
+.done{margin-top:36px;padding:20px;border:1px solid var(--fg);text-align:center}
+.done .mine{font-size:26px;font-weight:700;margin:4px 0}
+.done .sm{font-family:var(--mono);font-size:10.5px;color:var(--fg2)}
+
+/* ---------- 마지막 ---------- */
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);font-size:13px;padding:7px 11px;max-width:240px;line-height:1.5;opacity:0;transition:opacity .15s;z-index:5}
+.tip b{font-size:15px;display:block}
+.panel .hint{font-family:var(--mono);font-size:11px;color:var(--fg3);margin:0}
+.panel .item{font-size:26px;font-weight:700;line-height:1.3;margin:2px 0 2px;word-break:keep-all}
+.panel .whyt{font-size:15px;color:var(--fg2);margin:0 0 12px}
+.panel .acts{display:flex;gap:8px;flex-wrap:wrap}
+.panel .px{display:none}
+/* 휴대폰: 점 정보는 작품 화면 위 왼쪽에 겹쳐 뜸 (스크롤하지 않아도 보이게) */
+@media (max-width:899px){
+  #final .stage > #panel{position:absolute;left:10px;bottom:10px;top:auto;right:auto;z-index:4;margin:0;width:min(64%,260px);max-height:72%;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 14px;background:rgba(10,10,10,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line2);text-align:left;order:0;animation:pin .25s ease}
+  #final .stage > #panel.empty{display:none}
+  #final .stage > #panel .item{font-size:20px}
+  #final .stage > #panel .whyt{font-size:13.5px;margin:0 0 10px}
+  #final .stage > #panel .acts .btn{padding:8px 10px;font-size:11px}
+  #final .stage > #panel .px{display:block;position:absolute;top:4px;right:4px;border:0;background:transparent;color:var(--fg2);font-size:15px;line-height:1;padding:6px 8px;cursor:pointer}
+  #final .stage > #panel .k:first-of-type{padding-right:22px}
+}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.statline{font-family:var(--mono);font-size:10.5px;color:var(--fg2);line-height:1.7}
+.credits{font-family:var(--mono);font-size:10px;color:var(--fg3);line-height:1.7;max-width:360px;text-align:left}
+
+
+/* ---------- 받은 취향 ---------- */
+.giftcard{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;border:1px solid var(--line2);padding:16px}
+.giftcard canvas{width:200px;height:200px;display:block;background:#070707}
+.gitem{font-size:clamp(26px,6vw,36px);font-weight:700;line-height:1.25;margin:2px 0 6px;word-break:keep-all}
+.gwhy{font-size:16px;color:var(--fg2);margin:0}
+.glog{border-top:1px solid var(--line2)}
+.glog div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.glog div span:first-child{font-family:var(--mono);font-size:10.5px;color:var(--fg3);letter-spacing:.08em}
+.glog .none{color:var(--fg3);font-family:var(--mono);font-size:11px}
+.beatdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffc46e;margin-right:8px;vertical-align:0}
+@keyframes gbeat{0%,100%{opacity:.35;transform:scale(.8)}10%{opacity:1;transform:scale(1.25)}25%{opacity:.5;transform:scale(.9)}35%{opacity:.9;transform:scale(1.1)}}
+@media (max-width:560px){.giftcard{grid-template-columns:1fr}.giftcard canvas{width:100%;height:220px}}
+
+/* ---------- 작품 페이지: PC는 왼쪽 글 + 오른쪽 체험, 휴대폰은 세로 ---------- */
+/* PC도 한 줄 흐름: 글과 작품이 가운데, 체험은 그 아래 같은 폭으로 */
+.room.work{display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:90px}
+.work .side{max-width:720px;margin:0 auto;padding:64px 40px 28px}
+.work .side h2{font-size:clamp(24px,2.4vw,34px);margin-bottom:4px}
+.work .side .no{font-size:clamp(48px,6vw,84px)}
+.work .artist{margin-bottom:18px}
+.work .media{margin:0 0 8px}
+.media figure{margin:0}
+.media .frame{position:relative;width:100%;aspect-ratio:16/9;background:#141414}
+.media .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.media img{width:100%;display:block;cursor:zoom-in}
+.media .pair{display:grid;grid-template-columns:1fr;gap:6px}
+.media .ph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10.5px;color:var(--fg3);background:repeating-linear-gradient(135deg,#111 0 8px,#161616 8px 16px)}
+.media figcaption{font-family:var(--mono);font-size:10px;color:var(--fg3);margin-top:5px}
+.spec1{font-family:var(--mono);font-size:10.5px;color:var(--fg2);line-height:1.6;margin:0 0 6px}
+.work .k{margin-top:26px}
+.work .about p{font-size:14.5px;color:var(--fg2);line-height:1.75}
+.work .why p{font-size:15.5px;line-height:1.75}
+.q{font-size:18px;font-weight:600;line-height:1.5;border-left:2px solid var(--fg);padding-left:12px;margin:24px 0 0}
+.work .how{margin:0}
+.work .stage{position:relative;inset:auto;max-width:640px;margin:0 auto;height:min(64vh,560px);min-height:320px;border:1px solid var(--line2)}
+.stagetag{position:absolute;right:12px;top:12px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--fg2);background:var(--card);padding:2px 8px;pointer-events:none}
+.ctrlbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 56px 14px 16px;background:linear-gradient(rgba(10,10,10,0),rgba(10,10,10,.88) 45%);font-family:var(--mono);font-size:11px;color:var(--fg2)}
+.about b i,.why b i{font-style:italic;color:var(--fg)}
+.faint{font-size:13px!important;color:var(--fg3)!important;line-height:1.7}
+.ropelen{display:flex;align-items:center;gap:8px;color:var(--fg)}
+.ropelen input{width:140px;accent-color:#ededea}
+.gwho{font-family:var(--mono);font-size:11.5px;color:var(--fg2);margin:10px 0 0}
+/* 나의 동심원 · 교실 안내 */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(5,5,5,.96);display:none;overflow-y:auto;padding:60px 18px 40px}
+.ov.on{display:block}
+.ov .x{position:fixed;top:14px;right:16px;z-index:61}
+.ovbox{max-width:560px;margin:0 auto}
+#circleCv{width:100%;height:auto;display:block;background:#fff}
+.guide{padding-left:20px;margin:0 0 16px}
+.guide li{margin-bottom:12px;font-size:14.5px;line-height:1.7;color:var(--fg2)}
+.guide b{color:var(--fg)}
+.guide code{font-family:var(--mono);font-size:12px;background:#1a1a1a;padding:1px 5px;word-break:break-all}
+a.btn{text-decoration:none;display:inline-block}
+@media (max-width:899px){
+  .stagetag{right:12px}
+  .room.work{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:64px}
+  .work .side{height:auto;overflow:visible;padding:44px 18px 22px;border:0}
+  .work .stage{height:62vh;min-height:320px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+  .ctrlbar{padding:12px 16px 14px}
+}
+/* ---------- 넘기기: PC는 양쪽 가장자리, 휴대폰은 아래 ---------- */
+#pager{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:auto 1fr;background:rgba(10,10,10,.94);border-top:1px solid var(--line2);font-family:var(--mono);font-size:12px;padding-bottom:env(safe-area-inset-bottom);transition:opacity .3s}
+#pager button{border:0;background:transparent;cursor:pointer;padding:15px 16px;font-family:var(--mono);font-size:12px;color:var(--fg);text-align:left;transition:.15s}
+#pager button:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+#pager button:disabled{opacity:.2;cursor:default}
+#prevBtn{border-right:1px solid var(--line2)!important}
+#nextBtn{display:flex;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden}
+#nextBtn .nm{overflow:hidden;text-overflow:ellipsis;color:var(--fg2)}
+#nextBtn:hover .nm{color:inherit}
+#nextBtn.locked{opacity:.4}
+#nextBtn.locked:hover{background:transparent!important;color:inherit!important}
+#nextBtn.nudge{animation:nudge .35s}
+@keyframes nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#pager.hide{opacity:0;pointer-events:none}
+@media (min-width:900px){
+  #pager{display:contents}
+  #prevBtn,#nextBtn{position:fixed!important;top:0;bottom:0;width:40px;z-index:25;writing-mode:vertical-rl;display:flex!important;align-items:center;justify-content:center;gap:14px;background:rgba(10,10,10,.6)!important;border:0!important;padding:0!important}
+  #prevBtn{left:0;border-right:1px solid var(--line)!important;transform:rotate(180deg)}
+  #nextBtn{right:0;border-left:1px solid var(--line)!important}
+  #prevBtn:hover:not(:disabled),#nextBtn:hover:not(:disabled){background:var(--fg)!important;color:var(--bg)}
+  /* 데스크톱: 입구에서도 다른 페이지처럼 옆 띠로 넘김 (입장 버튼 대신) */
+  #pager.hide #prevBtn{opacity:0;pointer-events:none}
+  #pager.hide{opacity:1;pointer-events:auto}
+  #hero .c.br .btn{display:none}
+}
+
+.toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,12px);background:var(--fg);color:var(--bg);font-family:var(--mono);font-size:12px;padding:8px 14px;opacity:0;transition:.3s;z-index:70;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 휴대폰: 위(제목) → 무대 → 조작 → 의도 → 정보 ---------- */
+@media (max-width:899px){
+  .room.hud{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;padding:38px 0 80px}
+  .room.hud .stage{position:relative;inset:auto;height:60vh;min-height:320px;order:2;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);flex:none}
+  .room.hud .c{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-width:none;text-align:left;padding:0 18px}
+  .room.hud .card{background:none;padding:0 18px;backdrop-filter:none}
+  .room.hud .c.tl{order:1;margin:14px 0 14px}
+  .room.hud .c.br{order:3;margin:12px 0 4px}
+  .room.hud .c.bl{order:4;margin:14px 0}
+  .room.hud .c.tr{order:5;margin:6px 0 10px}
+  .room.hud .ctrl{justify-content:space-between}
+  .room.hud .thumb{margin:0 0 12px;width:100%}
+  .ticks,.cross{display:none}
+  .no{font-size:64px}
+  #hero h1{font-size:clamp(56px,19vw,120px);white-space:normal;width:100%}
+  #hero .c{position:absolute}
+  #hero .c.tl{left:18px;top:44px} #hero .c.tr{right:18px;top:44px} #hero .c.bl{left:18px;right:18px;bottom:30px} #hero .c.br{right:18px;bottom:96px}
+  #hero .c.bl{bottom:24px}
+  #hero .credit{display:none}
+}
+
+/* 전시실 입구 */
+.room.hall{display:flex;overflow:auto;background:var(--bg)}
+.hall .wrap{margin:auto;max-width:560px;padding:96px 28px}
+.hall h2{font-size:clamp(30px,7vw,52px);font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:10px 0 28px}
+.hall p{line-height:1.85;color:var(--fg2)}
+.hall .list{margin-top:28px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--fg3,#777);line-height:1.8}
+.roomtag{font-size:11px;letter-spacing:.06em;color:var(--fg3,#777);margin:0 0 10px}
+.guide.learn{list-style:none;padding-left:0}.guide.learn li{margin-bottom:10px}
+/* 쉬운 말 · 듣기 */
+.modes{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.tog{font:500 11px var(--mono);letter-spacing:.04em;color:var(--fg2);background:transparent;border:1px solid var(--line2);padding:5px 9px;cursor:pointer}
+#voiceSel{max-width:120px;display:none}
+body.tts #voiceSel:not([hidden]){display:inline-block}
+#voiceSel option{background:var(--bg);color:var(--fg)}
+.tog[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.easytext{display:none}
+body.easy .easytext{display:block}
+body.easy .hard,body.easy .work .about,body.easy .work .why,body.easy #final .tl p.about,body.easy #intro .center>p:not(.k){display:none}
+.easytext p{font-size:16.5px;line-height:1.9;margin:0 0 12px;color:var(--fg)}
+.easytext .find{font-size:14.5px;color:var(--fg2);border-left:2px solid var(--line2);padding-left:10px}
+.easytext .find b{color:var(--fg);margin-right:6px}
+#final .easytext p{font-size:13.5px;line-height:1.75;margin:6px 0 0}
+body.tts .spk{cursor:pointer;transition:background .2s}
+body.tts .spk:hover{background:rgba(255,255,255,.04)}
+.spk.speaking{background:rgba(255,255,255,.08)!important;box-shadow:-4px 0 0 var(--fg)}
+/* 교사용 큰 화면 */
+body.teach #prevBtn,body.teach #nextBtn,body.teach #final .c.tl,body.teach #final .c.br{display:none!important}
+body.teach #final .c.bl{max-width:min(720px,70vw)}
+body.teach #panel .item{font-size:clamp(30px,4.2vw,60px);line-height:1.2}
+body.teach #panel .whyt{font-size:clamp(16px,1.6vw,22px)}
+body.teach #final .c.tr .statline{font-size:13px;white-space:pre-line}
+/* 모든 페이지 위 도구 막대 */
+#tools{position:fixed;top:10px;right:12px;z-index:45;display:flex;gap:5px;align-items:center}
+#tools .tog{background:rgba(10,10,10,.82)}
+#tools .tog[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+@media (min-width:900px){#tools{right:58px}}
+body.teach #tools{display:none}
+#hero .c.tr{top:52px}
+/* 바로 가기 점 (데스크톱) */
+#top{pointer-events:auto;display:flex;align-items:center}
+#rail{display:none}
+@media (min-width:900px) and (hover:hover){
+  /* 바로 가기: 얇은 막대 한 줄. 전시실마다 조금 띄움 */
+  #rail{display:flex;gap:3px;margin-left:14px;align-items:center}
+  #rail button{width:16px;height:14px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+  #rail button::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line2);transition:.15s}
+  #rail button.rd::before{background:var(--fg3)}
+  #rail button.rc::before{background:var(--fg);top:5px;height:4px}
+  #rail button.rl{cursor:not-allowed}
+  #rail button.rl::before{background:var(--line)}
+  #rail button.rh{margin-left:7px}
+  #rail button:hover:not(.rl)::before{background:var(--fg)}
+  #rail button::after{content:attr(data-tip);position:absolute;top:18px;left:50%;transform:translateX(-50%);white-space:nowrap;font:10px var(--mono);color:var(--fg);background:var(--card);padding:3px 7px;opacity:0;pointer-events:none;transition:.15s}
+  #rail button:hover::after{opacity:1}
+}
+
+/* 목차 */
+#toc{z-index:62;background:#0a0a0a}
+@media (max-width:899px){#top{left:12px;transform:none}}
+.tocwrap{max-width:560px;margin:0 auto}
+.tocgrp{margin-top:18px}
+.tocgrp .gh{font:500 11px var(--mono);letter-spacing:.08em;color:var(--fg3);margin-bottom:6px}
+.tocit{display:flex;width:100%;gap:12px;align-items:baseline;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);color:var(--fg);padding:11px 4px;cursor:pointer;font:15px 'IBM Plex Sans KR',sans-serif}
+.tocit .n{font:500 11px var(--mono);color:var(--fg3);min-width:22px}
+.tocit .st{margin-left:auto;font:11px var(--mono);color:var(--fg3)}
+.tocit.cur{background:rgba(255,255,255,.06)}
+.tocit:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.tocit:disabled{opacity:.35;cursor:not-allowed}
+/* 물결: 누른 자리에서 다음 페이지가 퍼져 나옴 */
+.wave{position:fixed;z-index:44;border:1px solid var(--fg);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:wave .9s ease-out forwards}
+@keyframes wave{from{width:16px;height:16px;opacity:.8}to{width:150vmax;height:150vmax;opacity:0}}
+/* 오디오 가이드 버튼 */
+.ag{display:inline-flex;align-items:center;gap:7px;margin:10px 0 4px;font:500 11.5px var(--mono);letter-spacing:.04em;color:var(--fg);background:transparent;border:1px solid var(--line2);padding:7px 11px;cursor:pointer;transition:.15s}
+.ag:hover{border-color:var(--fg)}
+.ag .ic{font-size:9px}
+.ag.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ag.on .ic{animation:agb 1s infinite}
+@keyframes agb{50%{opacity:.3}}
+#final .tl .ag{margin:8px 0 2px}
+/* 옮은 점들 (데스크톱): 왼쪽 설명 / 오른쪽 통계·추천·버튼을 한 줄씩 쌓아 겹치지 않게 */
+.rcol{display:contents}
+.mixchip{display:inline-flex;align-items:center;margin-left:12px}
+.mixchip::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--c);display:block;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 0 4px rgba(10,10,10,.6)}
+.swatches{flex-wrap:wrap}
+/* 나를 따라다니는 내 점 */
+#myDot{position:fixed;left:12px;bottom:66px;z-index:24;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;background:rgba(10,10,10,.88);border:1px solid var(--line2);border-radius:10px;padding:4px 6px 5px;transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1);pointer-events:auto}
+#myDot canvas{width:46px;height:46px;display:block}
+#myDot span{font:10px var(--mono);color:var(--fg3);letter-spacing:.08em}
+#myDot.bump canvas{animation:mybump .7s ease-out}
+@keyframes mybump{30%{transform:scale(1.35)}100%{transform:scale(1)}}
+#myDot.gone{opacity:0;transform:translate(40vw,-40vh) scale(.3);pointer-events:none}
+@media (max-width:899px){#myDot{left:auto;right:12px;bottom:auto;top:48px;padding:3px 5px 4px}#myDot canvas{width:38px;height:38px}#myDot span{font-size:9px}}
+@media (min-width:900px){#myDot{left:54px;bottom:22px}#myDot canvas{width:60px;height:60px}}
+body.teach #myDot{display:none}
+#myDot[hidden]{display:none}
+
+.notebody{white-space:pre-line;font-family:var(--sans);font-size:16px;line-height:1.9;color:var(--fg);text-align:left;margin-top:14px}
+.notebtn{background:none;border:0;padding:0;cursor:pointer;color:var(--fg3)}
+.notebtn:hover{color:var(--fg)}
+.notebody p{font-family:var(--sans);font-size:12.5px;line-height:1.75;color:var(--fg2);margin:0 0 8px;text-align:left}
+.grpform{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.grpform input{flex:1 1 180px;min-width:0;background:transparent;border:1px solid var(--line2);color:var(--fg);font:14px 'IBM Plex Sans KR',sans-serif;padding:8px 10px}
+.grpform .btn{font-size:11px;padding:7px 10px}
+#gEx{display:block;word-break:break-all;font-size:11px;color:var(--fg2)}
+#leafWrap canvas{display:block;width:100%;height:auto;background:#fff;margin-bottom:12px}
+@media (max-width:899px){#final .ctrl{flex-wrap:wrap;gap:8px}#final #randBtn{order:-1;flex-basis:100%}#final .ctrl .btn.ghost{flex:1;text-align:center}}
+@media (min-width:900px){
+  #final .c.tl{top:52px;max-height:calc(100% - 76px);overflow-y:auto;max-width:380px;scrollbar-width:thin}
+  #final .rcol{display:flex;flex-direction:column;align-items:flex-end;gap:12px;position:absolute;z-index:2;right:var(--edge);top:52px;bottom:24px;width:360px;pointer-events:none}
+  #final .rcol > .c{position:static;max-width:none;width:100%;pointer-events:auto}
+  #final .rcol > .c.tr{width:auto}
+  #final .rcol > .c.bl{margin-top:auto;max-height:44%;overflow-y:auto;text-align:left}
+  body.teach #final .rcol{left:var(--edge);width:auto}
+  body.teach #final .rcol > .c.bl{max-width:min(720px,70vw);max-height:none;align-self:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.room{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="top"><b>취향은 옮는다</b> &nbsp;<span id="count"></span><span id="rail" aria-label="페이지 바로 가기"></span></div>
+<div id="tools"><button class="tog" id="tocTog" aria-label="전체 페이지 보기">목차</button><button class="tog" id="easyTog" aria-pressed="false">쉬운 말</button><button class="tog" id="ttsTog" aria-pressed="false">듣기</button><select class="tog" id="voiceSel" aria-label="목소리 고르기" hidden></select></div>
+<div id="toc" class="ov" aria-label="목차"><button class="btn ghost x" onclick="closeToc()">닫기 ✕</button><div class="tocwrap"><p class="k">목차</p><h2 style="margin-bottom:6px">어디로 갈까요?</h2><p class="note" style="margin-bottom:18px">남긴 방까지는 어디로든 바로 갈 수 있습니다. 아직 남기지 않은 방 다음은 잠겨 있습니다.</p><div id="tocList"></div></div></div>
+
+<!-- ========== 입구 ========== -->
+<div id="bgLayer"><div class="bg" id="heroBg"></div></div>
+<header id="hero" class="room" data-name="입구">
+  <div class="veil"></div>
+  <div class="ticks"><i></i><i></i><i></i><i></i></div>
+  <h1>취향은<br>옮는다</h1>
+  <div class="c tl"><p class="k">온라인 전시</p><p class="artist">기획 이시윤</p></div>
+  <div class="c tr"><p class="k" id="groupTag">작품 5 + 1</p><button class="btn ghost" style="font-size:11px;padding:6px 10px" onclick="openGuide()">교실에서 함께 보기</button></div>
+  <div class="c bl"><p class="epi">님은 내가 사랑할 뿐 아니라 나를 사랑하나니라.</p><p class="src">한용운, 「군말」, 『님의 침묵』, 1926</p></div>
+  <div class="c br"><p class="src" style="margin:0 0 10px">크롬이나 사파리 브라우저로 보기를 권합니다.</p><button class="btn" onclick="step(1)">입장 →</button><div class="credit" id="heroCredit"></div></div>
+</header>
+
+<!-- ========== 서문 + 설문 ========== -->
+<section class="room" id="intro" data-name="서문">
+  <div class="scroll"><div class="center">
+    <p class="k" style="text-align:center">서문</p>
+    <h2>나를 이루는 것들은,<br>정말 나만의 것일까요?</h2>
+    <div style="text-align:center;margin:-6px 0 18px"><button class="ag" data-ag="intro" aria-label="오디오 가이드 00 듣기"><span class="ic">▶</span> 오디오 가이드 00</button></div>
+    <div class="easytext"><p>좋아하는 것이 있는 친구 곁에 있으면, 나도 모르게 그게 좋아질 때가 있어요. 취향은 이렇게 사람에서 사람으로 옮아요.</p><p>그럼 내가 좋아하는 것들은 정말 나만의 것일까요? 혹시 누군가에게서 옮아 온 건 아닐까요? 이 전시에서 같이 생각해 봐요.</p><p>먼저 내가 좋아하는 것 하나를 적어 주세요. 적은 내용은 이름 없이 다른 관람객과 나눠요.</p></div>
+    <p>무언가를 좋아하는 사람의 모습은 참 멋있습니다. 그런 사람 곁에 있으면 나도 어느새 그것에 마음이 가고, 취향은 그렇게 옮습니다.</p>
+    <p>윌리엄 제임스는 내가 ‘내 것’이라 부를 수 있는 모든 것의 합이 곧 나라고 했습니다. 그렇다면 좋아하는 것이 생기는 일은 나의 범위가 넓어지는 일이자, 다른 사람과의 경계가 허물어지는 일일 것입니다. 그리고 부제로 쓴 한용운의 「군말」 구절, “님은 내가 사랑할 뿐 아니라 나를 사랑하나니라”처럼, 이 영향은 한쪽으로만 흐르지도 않습니다.</p>
+    <p>지금은 그 경계가 더 흐릿합니다. 알고리즘이 추천해 준 노래가 어느새 내 취향이 되고, 누군가 올린 사진 한 장에서 시작된 유행이 며칠 만에 모두에게 옮습니다. 우리는 늘 서로에게 연결되어 있어서, 내가 고른 줄 알았던 것이 어디서 왔는지 따져 보기 어려울 때가 많습니다.</p>
+    <p>이 전시는 우리가 서로의 덕분에 살아간다는 생각에서 시작했습니다. 서로의 덕분에 산다는 것은, 서로에게 끊임없이 영향을 주고받으며 산다는 뜻이기도 합니다. 그 영향이 가장 가볍고 쉽게 드러나는 곳이 취향이라서, 전시의 이름을 ‘취향은 옮는다’로 정했습니다.</p>
+    <p class="faint">입구의 배경 영상은 메트로놈 동조화 실험입니다. 같은 판 위의 메트로놈들은 서로를 끌어당기다 박자가 맞춰지기도 합니다. 진동이 전혀 전해지지 않는 판은 없으니, 서로를 조금씩 당기고 있는 셈입니다. 누가 누구를 따라간 것인지는 알 수 없습니다.</p>
+    <p class="faint">추상적인 주제로 다시 엮는 만큼, 익숙한 작품을 이 주제의 시선으로 다시 보는 편이 더 와닿으리라 생각해, 완전히 새로운 것보다는 한 번쯤 접해 보았을 법한 작품들로 골랐습니다.</p>
+    <p class="faint">다수의 작품이 평면이 아니라 공간과 관객의 참여로 완성되는 작품들입니다. 화면 속 전시장을 혼자 둘러보는 방식으로는 그 참여까지 옮길 수 없어서, 관람객이 남긴 것이 실제로 서로에게 영향을 줄 수 있는 웹사이트로 만들었습니다. 사이트는 바이브 코딩으로 제작했습니다.</p>
+    <p class="faint">설문과 각 작품의 체험은 익명으로 다른 관람객과 공유됩니다.</p>
+    <form class="survey" id="survey" autocomplete="off">
+      <h4>좋아하는 것 하나</h4>
+      <div class="field"><label for="f-item">무엇을 좋아하나요?</label><input id="f-item" maxlength="30" required placeholder="아무거나 하나"><div class="sugg" data-for="f-item"></div></div>
+      <div class="field"><label for="f-why">왜요?</label><textarea id="f-why" maxlength="80" required placeholder="짧게"></textarea><div class="sugg" data-for="f-why"></div></div>
+      <div class="field"><label for="f-who">요즘 당신에게 영향을 주는 사람은 어떤 사람인가요? <span style="color:var(--fg3)">(선택)</span></label><input id="f-who" maxlength="40" placeholder="예: 나에게 노래를 알려주는 친구"></div>
+      <button class="btn" type="submit">남기고 입장 →</button>
+    </form>
+    <div class="done" id="done" hidden><div class="sm">당신이 남긴 것</div><div class="mine" id="done-item"></div><div class="sm">마지막 페이지에서 당신의 점이 됩니다.</div></div>
+  </div></div>
+</section>
+
+<!-- ========== 1 ========== -->
+<section class="room hall" id="hall1" data-name="제1전시실 · 나만의 것도 아닌">
+  <div class="wrap">
+    <p class="k">제1전시실</p>
+    <h2>나만의 것도 아닌</h2>
+  </div>
+</section>
+
+<section class="room work" id="pulse" data-name="Pulse Room">
+  <div class="side">
+    <p class="roomtag">제1전시실 · 나만의 것도 아닌</p><div class="no">01</div><h2>Pulse Room</h2><p class="artist">라파엘 로사노-헤머, 2006</p><button class="ag" data-ag="pulse" aria-label="오디오 가이드 01 듣기"><span class="ic">▶</span> 오디오 가이드 01</button>
+    <div class="media" data-media="pulse"></div>
+    <p class="spec1">백열전구, 전압 조절기, 심박 센서, 컴퓨터, 금속 구조물 · 가변 크기 · 몬트리올 현대미술관 등 소장</p>
+    <p class="k easytext">쉽게 읽기</p>
+    <div class="easytext"><p>어두운 방 천장에 전구 수백 개가 매달려 있어요. 손잡이를 잡으면 내 심장이 뛰는 박자대로 전구 하나가 깜빡여요.</p><p>다음 사람이 손잡이를 잡으면 내 불빛은 한 칸 옆으로 밀려나요. 방 안의 불빛은 모두 다른 사람들의 심장 박자예요. 같은 모양의 점이 반복되지만, 박자는 저마다 달라요.</p><p>내 몸 안에만 있던 심장 박동이 밖으로 나가, 다른 사람들의 박동과 함께 하나의 작품이 돼요.</p><p class="find"><b>찾아보기</b> 작품 사진에서 전구들이 어떻게 놓여 있는지 보세요. 같은 모양이 어떻게 반복되나요?</p></div>
+    <p class="k hard">작품</p>
+    <div class="about">
+      <p>어두운 방 천장에 백열전구 수백 개가 격자로 매달려 있습니다. 같은 크기의 빛의 <b><i>점</i></b>이 일정한 간격으로 <b><i>반복</i></b>되는 구조입니다. 입구 쪽 센서를 두 손으로 잡으면 그 사람의 심장박동이 측정되고, 바로 앞의 전구 하나가 그 박동에 맞춰 밝아졌다 어두워지기를 되풀이합니다.</p>
+      <p>다음 사람이 센서를 잡으면 새 박동이 첫 전구에 들어가고, 앞선 박동들은 한 칸씩 밀려납니다. 가장 오래된 박동은 결국 방에서 사라집니다. 규칙적인 격자 위에서, 최근에 다녀간 사람들의 박동이 저마다 다른 <b><i>리듬</i></b>으로 깜빡입니다.</p>
+      <p>2006년 멕시코 푸에블라의 옛 방직 공장에서 처음 선보였고, 2007년 베니스 비엔날레 멕시코관에 출품됐습니다. 평소에는 보이지 않는 심장박동을 공공의 빛으로 바꾸어 모르는 사람들 사이의 개인을 보여 줍니다. 밀려나다 사라지는 구조 때문에 죽음을 떠올리게 하는 작품(메멘토 모리)으로도 읽힙니다.</p>
+    </div>
+    <p class="k hard">이 전시에서</p>
+    <div class="why">
+      <p>전구 하나의 깜빡임은 한 사람의 심박이 만드는 리듬의 <b><i>반복</i></b>입니다. 심장박동은 내 몸에서 가장 나의 것인 정보이지만, 이 방에서는 내 몸을 떠나 전구로 옮겨 가고, 내가 방을 나간 뒤에도 모르는 사람의 박동 옆에서 계속 깜빡입니다.</p>
+      <p>내 리듬은 다른 사람들의 서로 다른 리듬, 곧 <b><i>변화</i></b> 속에 놓여서야 하나의 작품이 됩니다. 가장 사적인 것도 내 바깥에서 다른 사람의 것과 함께 무언가를 이룬다는 것을, 이 작품에서 보았습니다.</p>
+    </div>
+    <p class="q">이 빛은 누구의 심장박동일까요?</p>
+    <p class="k">체험</p>
+    <p class="how">손목에 손가락을 대고, 느껴지는 맥박에 맞춰 버튼을 다섯 번 누르세요. 화면의 불빛 하나하나는 이 전시를 다녀간 관람객의 박동이고, 왼쪽 위가 가장 최근입니다.</p>
+  </div>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="pulseCv" class="pany" data-fill></canvas>
+    <div class="ctrlbar"><span id="pulseInfo"></span><button class="btn" id="pulseBtn">맥박에 맞춰 누르기</button></div></div>
+</section>
+
+<!-- ========== 2 ========== -->
+<section class="room work" id="oblit" data-name="The Obliteration Room">
+  <div class="side">
+    <p class="roomtag">제1전시실 · 나만의 것도 아닌</p><div class="no">02</div><h2>The Obliteration Room</h2><p class="artist">쿠사마 야요이, 2002–</p><button class="ag" data-ag="oblit" aria-label="오디오 가이드 02 듣기"><span class="ic">▶</span> 오디오 가이드 02</button>
+    <div class="media" data-media="oblit"></div>
+    <p class="spec1">가구, 흰 페인트, 원형 스티커 · 가변 크기 · 퀸즐랜드 미술관·현대미술관(QAGOMA) 소장</p>
+    <p class="k easytext">쉽게 읽기</p>
+    <div class="easytext"><p>처음에는 가구까지 온통 하얀 방이에요. 관람객은 동그란 색 스티커를 받아 방 어디에나 붙일 수 있어요.</p><p>사람들이 붙인 점이 쌓이면 하얀 방은 알록달록한 점으로 뒤덮여요. 어떤 점을 누가 붙였는지는 이제 아무도 몰라요.</p><p>내가 붙인 점도 붙이는 순간 다른 사람들의 점과 섞여, 모두가 함께 만든 방의 일부가 돼요.</p><p class="find"><b>찾아보기</b> 처음의 하얀 방과 점으로 덮인 방을 비교해 보세요. 무엇이 달라졌나요?</p></div>
+    <p class="k hard">작품</p>
+    <div class="about">
+      <p>가구와 소품까지 전부 하얗게 칠한 가정집 거실입니다. 처음의 방은 형태만 남은 흰 <b><i>면</i></b>들로 이루어져 있습니다. 관람객은 입구에서 색색의 원형 스티커를 받아 방 안 어디에든 붙입니다.</p>
+      <p>원색의 둥근 <b><i>점</i></b>이 하나씩 더해지면서 흰 면과 색 점의 <b><i>대비</i></b>가 생기고, 점이 <b><i>반복</i></b>되어 쌓일수록 가구의 윤곽과 면의 경계가 흐려집니다. 전시가 이어지면 방은 원래 모습을 알아보기 어렵게 됩니다. 2002년 호주 퀸즐랜드 미술관의 아시아태평양 트리엔날레 어린이 프로그램으로 처음 만들어졌고, 이후 여러 나라에서 다시 열렸습니다.</p>
+      <p>쿠사마는 어릴 때부터 세상과 자기 몸까지 점으로 덮여 보이는 환각을 겪었습니다. 1960년대에는 사람들의 몸에 직접 점을 찍는 퍼포먼스를 하며, 점으로 나와 주변의 경계를 지우는 것을 ‘자기 소멸(self-obliteration)’이라고 불렀습니다.</p>
+    </div>
+    <p class="k hard">이 전시에서</p>
+    <div class="why">
+      <p>쿠사마의 점은 캔버스와 방뿐 아니라 자기 몸과 다른 사람의 몸 위에도 찍혔습니다. 나를 덮어 경계를 지우던 그 점을, 이 방에서는 수많은 관람객이 함께 찍습니다.</p>
+      <p>점이 반복되며 면을 덮으면 <b><i>형태와 바탕의 경계</i></b>가 사라집니다. 이 방에서는 내가 붙인 점과 남이 붙인 점을 구분할 수 없습니다. 그런데도 방은 분명히 바뀌었고, 그 변화는 누구 한 사람의 것이 아닙니다. 내가 붙인 점은 내 손을 떠나는 순간 나만의 점이 아니게 됩니다. 이 방에서는 내 것이 밖으로 나가 다른 것들과 섞이는 모습을 보았습니다.</p>
+    </div>
+    <p class="q">이 방은 누가 만들었을까요?</p>
+    <p class="k">체험</p>
+    <p class="how">아래에서 색을 고르고, 방 안 아무 곳이나 눌러 스티커를 붙이세요. 화면의 점들은 모두 이 전시를 다녀간 관람객이 붙인 것입니다.</p>
+  </div>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="oblitCv" class="pany" data-fill></canvas>
+    <div class="ctrlbar"><span id="oblitCount"></span><div class="swatches" id="swatches"></div></div></div>
+</section>
+
+<!-- ========== 3 ========== -->
+<section class="room hall" id="hall2" data-name="제2전시실 · 너만의 것도 아닌">
+  <div class="wrap">
+    <p class="k">제2전시실</p>
+    <h2>너만의 것도 아닌</h2>
+  </div>
+</section>
+
+<section class="room work" id="whanki" data-name="어디서 무엇이 되어 다시 만나랴">
+  <div class="side">
+    <p class="roomtag">제2전시실 · 너만의 것도 아닌</p><div class="no">03</div><h2>어디서 무엇이 되어 다시 만나랴</h2><p class="artist">김환기, 1970</p><button class="ag" data-ag="whanki" aria-label="오디오 가이드 03 듣기"><span class="ic">▶</span> 오디오 가이드 03</button>
+    <div class="media" data-media="whanki"></div>
+    <p class="spec1">캔버스에 유채 · 236 × 172 cm · 개인 소장 · 제1회 한국미술대상전 대상</p>
+    <p class="k easytext">쉽게 읽기</p>
+    <div class="easytext"><p>김환기 화가는 뉴욕에서 고향과 친구들을 그리워하며, 파란 점을 하나하나 찍어 큰 화면을 채웠어요.</p><p>점마다 진하기와 번진 모양이 조금씩 달라요. 그래도 멀리서 보면 하나의 푸른 그림이 돼요.</p><p>제목은 친구였던 김광섭 시인의 시에서 따왔어요. 그림 속 점들에는 화가가 보고 싶어 한 사람들이 들어 있어요.</p><p class="find"><b>찾아보기</b> 그림 속 점들을 가까이 들여다보세요. 점마다 색의 진하기가 어떻게 다른가요?</p></div>
+    <p class="k hard">작품</p>
+    <div class="about">
+      <p>김환기는 1963년 상파울루 비엔날레 참가를 계기로 뉴욕에 자리를 잡았습니다. 뉴욕 시절 그는 화면 전체를 작은 점으로 채우는 ‘전면 점화’를 시작했고, 이 작품은 그 초기 대표작입니다.</p>
+      <p>점 하나를 찍고 그 둘레를 네모 칸으로 여러 번 둘러싸는 방식으로 그렸습니다. 화면에는 중심이 따로 없고, 같은 크기의 <b><i>점</i></b>과 네모 둘레가 화면 전체에 고르게 <b><i>반복</i></b>됩니다. 묽은 물감이 천에 스며 번지면서, 하나의 푸른색 안에서도 점마다 <b><i>명도와 채도</i></b>가 조금씩 달라 반복 속에 끝없는 <b><i>변화</i></b>가 생깁니다. 이 작은 변화들은 큰 틀에서 하나의 푸른 화면으로 <b><i>통일</i></b>됩니다.</p>
+      <p>그는 일기에 “실로 오만가지를 생각하며 점을 찍어간다”고 적었고, 고국의 자연과 떠나온 가족, 친구들을 떠올리며 점을 찍었다고도 남겼습니다. 제목은 친구인 시인 김광섭의 시 「저녁에」의 마지막 구절에서 가져왔습니다. 1970년 서울에서 열린 제1회 한국미술대상전에서 대상을 받았습니다.</p>
+    </div>
+    <p class="k hard">이 전시에서</p>
+    <div class="why">
+      <p>비슷해 보이는 점들은 하나도 같지 않고, 번진 가장자리에서 서로 닿으며 하나의 화면을 이룹니다. 김환기의 점은 그리운 누군가로 화면을 채우는 점입니다. 한 사람의 화면이 그가 그리워한 사람과 풍경들로 마지막 구석까지 채워져 있습니다. 그리운 것은 모두 님이라는 「군말」의 첫 구절, “님만 님이 아니라 기룬 것은 다 님이다”가 그림이 된 모습으로 보았습니다.</p>
+      <p>이 그림은 그 자체로도 여러 사람에게서 옮아 온 것입니다. 제목은 친구의 시에서 왔고, 점화라는 방식도 뉴욕에서 서구 작가들의 작업과 부딪히며 나온 것으로 이야기됩니다. 내 것이라고 부르는 것 안에 이미 다른 사람들이 들어와 있다는 것을, 이 그림은 화면과 이름 모두로 보여 줍니다.</p>
+    </div>
+    <p class="q">이 점들은 누구일까요?</p>
+    <p class="k">체험</p>
+    <p class="how">화면을 누르고 있는 동안 점의 둘레가 번져 나갑니다. 손을 떼면 그 점이 다른 관람객의 점들 사이에 남습니다.</p>
+  </div>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="whankiCv" class="pany" data-fill></canvas>
+    <div class="ctrlbar"><span id="inkInfo">누르고 있기</span><span></span></div></div>
+</section>
+
+<!-- ========== 4 ========== -->
+<section class="room work" id="fgt" data-name="Untitled (Portrait of Ross in L.A.)">
+  <div class="side">
+    <p class="roomtag">제2전시실 · 너만의 것도 아닌</p><div class="no">04</div><h2>“Untitled” (Portrait of Ross in L.A.)</h2><p class="artist">펠릭스 곤잘레스-토레스, 1991</p><button class="ag" data-ag="fgt" aria-label="오디오 가이드 04 듣기"><span class="ic">▶</span> 오디오 가이드 04</button>
+    <div class="media" data-media="fgt"></div>
+    <p class="spec1">색색의 포장지로 싼 사탕, 무한 공급 · 이상적 무게 175파운드(약 79kg) · 시카고 미술관 소장</p>
+    <p class="k easytext">쉽게 읽기</p>
+    <div class="easytext"><p>방 한쪽 구석에 알록달록한 사탕이 수북이 쌓여 있어요. 관람객은 사탕을 하나씩 가져갈 수 있어요.</p><p>작가는 세상을 떠난 연인 로스를 그리워하며 이 작품을 만들었어요. 사탕 더미의 무게는 건강했던 때의 로스의 몸무게와 같아요.</p><p>사람들이 가져갈수록 더미는 줄어들고, 미술관은 다시 채워 넣어요. 사탕을 가져간 사람은 작가의 그리움도 조금 나눠 가지게 돼요.</p><p class="find"><b>찾아보기</b> 사탕 더미가 놓인 모서리와 텅 빈 벽을 비교해 보세요. 어떤 느낌이 다른가요?</p></div>
+    <p class="k hard">작품</p>
+    <div class="about">
+      <p>전시장의 한 모서리에 색색의 포장 사탕이 쌓여 있습니다. 같은 모양의 작은 사탕이 수없이 <b><i>반복</i></b>되어 하나의 더미를 이룹니다. 사탕의 이상적인 무게는 175파운드로, 작가의 연인 로스 레이콕이 병들기 전 몸무게입니다. 로스는 1991년 에이즈 합병증으로 세상을 떠났고, 작가 자신도 1996년 같은 병으로 세상을 떠났습니다.</p>
+      <p>관람객은 사탕을 하나씩 가져갈 수 있습니다. 사탕이 줄어들면 더미의 <b><i>양감</i></b>도 줄어들어, 병으로 야위어 간 몸을 떠올리게 합니다. 미술관은 줄어든 사탕을 다시 채울 수 있어서, 양감은 줄었다가 다시 차오르기를 되풀이합니다. 넓게 비어 있는 벽과 바닥에 비해 사탕이 쌓인 한 곳에만 색과 부피가 모여, <b><i>공간의 대비</i></b>가 생깁니다.</p>
+      <p>1980–90년대 미국의 에이즈 위기 속에서 만들어진, 사랑과 상실, 애도에 관한 작품입니다. 작가는 연인의 모습을 그리지 않고, 몸무게와 사탕으로 ‘초상’을 만들었습니다.</p>
+    </div>
+    <p class="k hard">이 전시에서</p>
+    <div class="why">
+      <p>로스를 모르는 관람객이 그의 몸무게에서 사탕 하나를 가져가 입에 넣습니다. 다른 사람의 일부가 나에게 들어오는 순간입니다. 한 사람의 애도가 그 사람 안에 갇히지 않고, 그를 모르는 나에게까지 조금씩 옮아 옵니다.</p>
+      <p>물론 관람객의 마음이 작가의 슬픔과 같아지는 것은 아닙니다. 그래도 사탕을 가져간 순간부터 그 슬픔을 작가만의 것이라고 딱 잘라 말하기는 어려워집니다. 사탕이 줄고 다시 채워져도 무게라는 기준이 남아, 작품은 여전히 ‘로스의 초상’입니다. 누군가를 이루는 것이 정해진 사탕이 아니라 그 사탕을 주고받는 관계라는 것도 보여 줍니다.</p>
+    </div>
+    <p class="q">이 사탕은, 이 슬픔은 지금 누구에게 있을까요?</p>
+    <p class="k">체험</p>
+    <p class="how">‘하나 가져가기’를 누르세요. 사탕의 색은 다른 관람객이 2번 방에서 고른 스티커 색이고, 가져간 수는 모든 관람객의 기록을 합친 것입니다.</p>
+  </div>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="fgtCv" class="pany" data-fill></canvas>
+    <div class="ctrlbar"><span id="candyInfo"></span><button class="btn" id="candyBtn">하나 가져가기</button></div></div>
+</section>
+
+<!-- ========== 5 ========== -->
+<section class="room hall" id="hall3" data-name="제3전시실 · 하나도 둘도 아닌">
+  <div class="wrap">
+    <p class="k">제3전시실</p>
+    <h2>하나도 둘도 아닌</h2>
+  </div>
+</section>
+
+<section class="room work" id="rope" data-name="Art/Life: One Year Performance">
+  <div class="side">
+    <p class="roomtag">제3전시실 · 하나도 둘도 아닌</p><div class="no">05</div><h2>Art/Life: One Year Performance 1983–1984</h2><p class="artist">테칭 시에 · 린다 몬타노</p><button class="ag" data-ag="rope" aria-label="오디오 가이드 05 듣기"><span class="ic">▶</span> 오디오 가이드 05</button>
+    <div class="media" data-media="rope"></div>
+    <p class="spec1">1983년 7월 4일 오후 6시 – 1984년 7월 4일 오후 6시 · 길이 8피트(약 2.4m) 밧줄 · 매일의 사진과 대화 녹음으로 기록 · 흔히 〈Rope Piece〉로 불림</p>
+    <p class="k easytext">쉽게 읽기</p>
+    <div class="easytext"><p>두 작가는 1년 동안 2.4m 줄로 허리를 서로 묶고 지냈어요. 밥을 먹을 때도, 잠을 잘 때도 늘 함께였어요.</p><p>그런데 약속이 하나 있었어요. 1년 동안 서로 몸이 닿지 않기로 한 거예요.</p><p>성별도, 자란 나라도 다른 두 사람이 한 줄 위에서 균형을 맞추며 지냈어요. 가까이 있으면서도 서로를 지우지 않는 거리는 얼마일까요?</p><p class="find"><b>찾아보기</b> 사진 속 두 사람과 그 사이의 줄을 보세요. 두 사람은 얼마나 떨어져 있나요?</p></div>
+    <p class="k hard">작품</p>
+    <div class="about">
+      <p>대만 출신의 테칭 시에는 1978년부터 1년 단위의 퍼포먼스를 이어 온 작가입니다. 예술을 삶과 따로 하지 않기 위해, 삶 전체를 규칙 아래 두고 1년을 살아냈습니다.</p>
+      <p>이 작품에서 그는 미국의 퍼포먼스 작가 린다 몬타노와 허리를 밧줄로 묶고 1년을 지냈습니다. 규칙은 1년 동안 함께 있고 절대 혼자 있지 않을 것, 실내에서는 같은 방에 있을 것, 그리고 서로의 몸에 닿지 않을 것이었습니다. 두 사람은 몇 발짝 떨어진 따로의 침대에서 잤고, 매일 사진을 찍었습니다.</p>
+      <p>두 사람 사이에는 2.4m의 <b><i>선</i></b> 하나만 있습니다. 이 선은 둘이 멀어지면 팽팽해지고 가까워지면 늘어지며, 두 사람 사이의 거리를 눈에 보이게 합니다. 선의 양 끝에 묶인 두 사람은 서로를 당기며 <b><i>균형</i></b>을 이룹니다.</p>
+      <p>언제나 붙어 있어야 하는 1년은 쉽지 않았습니다. 몬타노는 나중에 두 사람이 말을 거의 하지 않게 됐다고 돌아보았습니다. 함께 있음의 강제, 사생활과 자유의 한계를 시험한 작품입니다.</p>
+    </div>
+    <p class="k hard">이 전시에서</p>
+    <div class="why">
+      <p>두 사람은 1년 내내 묶여 있었지만 하나가 되지 않았고, 서로 닿지 않기로 했습니다. 성별도, 자란 나라와 문화도 다른 두 사람이 한 선의 양 끝에 놓였습니다. 서로 다른 둘의 <b><i>대비</i></b>와, 한 선 위에서 함께 움직이는 <b><i>조화</i></b>가 한 장면에 같이 있습니다.</p>
+      <p>우리가 서로 영향을 주고받고 서로를 이루는 존재라면, 그런 서로에게 어떤 존재로 남아야 할까요. 이 작품의 줄은 상대를 내 쪽으로 끌어당겨 하나로 만들지도, 끊어 버리지도 않습니다. 서로를 이루면서도 서로를 지워 버리지 않는 거리를 생각하게 합니다.</p>
+    </div>
+    <p class="q">이 1년은 누구의 삶인가요?</p>
+    <p class="k">체험</p>
+    <p class="how">아래에서 줄 길이를 정하고, 화면 위에서 움직여 보세요. ‘너’는 그 길이만큼 따라오지만 일정 거리 안으로는 들어오지 않습니다.</p>
+  </div>
+  <div class="stage"><span class="stagetag">체험</span><canvas id="ropeCv" data-fill></canvas>
+    <div class="ctrlbar"><span id="ropeInfo"></span><label class="ropelen">줄 길이 <input type="range" id="ropeLen" min="0.5" max="4" step="0.1" value="2.4"> <b id="ropeLenV">2.4 m</b></label></div></div>
+</section>
+
+<!-- ========== 받은 취향 (전체 결과 전에 반드시 한 명) ========== -->
+<section class="room" id="gift" data-name="받은 취향">
+  <div class="scroll"><div class="center" style="max-width:620px">
+    <p class="k" style="text-align:center">전체 결과를 보기 전에</p>
+    <h2 style="margin-bottom:10px">누군가의 취향이<br>당신에게 옮아 왔습니다</h2>
+    <p class="note" style="text-align:center;margin-bottom:26px">이 전시를 다녀간 관람객 중 한 명을 무작위로 골랐습니다. 이 사람의 취향이 당신에게도 옮을까요?<br>아래는 이 사람이 좋아하는 것과, 이 전시에 남긴 박동, 스티커, 점, 사탕, 줄 길이입니다.</p>
+    <div id="giftBody">
+      <div class="giftcard">
+        <canvas id="giftCv" data-fill></canvas>
+        <div class="giftinfo">
+          <p class="k">이 사람이 좋아하는 것</p>
+          <div class="gitem" id="gItem">…</div>
+          <p class="gwhy" id="gWhy"></p>
+          <p class="gwho" id="gWho"></p>
+        </div>
+      </div>
+      <p class="k" style="margin-top:26px">이 사람(당신이 아닌 다른 관람객)이 전시에 남긴 것</p>
+      <div class="glog" id="gLog"></div>
+      <div class="acts" id="gActs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px"></div>
+    </div>
+    <div style="margin-top:34px;text-align:center"><button class="btn" id="giftGo">전체 결과 보기 →</button></div>
+  </div></div>
+</section>
+
+<!-- ========== 마지막 ========== -->
+<section class="room hud" id="final" data-name="옮은 점들">
+  <div class="stage"><canvas id="artCv" data-fill></canvas><div class="tip" id="artTip"></div></div>
+  <div class="ticks"><i></i><i></i><i></i><i></i></div>
+  <div class="c tl card"><div class="no">06</div><h2>옮은 점들</h2><button class="ag" data-ag="final" aria-label="오디오 가이드 06 듣기"><span class="ic">▶</span> 오디오 가이드 06</button>
+    <div class="easytext"><p>이 화면의 점 하나하나는 이 전시를 다녀간 사람이에요. 점의 깜빡임은 그 사람의 맥박, 색은 그 사람이 붙인 스티커 색들을 섞어 만든 색이에요.</p><p>비슷한 것을 좋아하는 사람끼리 가까이 모여요. ‘나도 좋아해요’를 누르면 두 점이 줄로 이어지고, ‘관심이 생겼어요’를 누르면 그 사람의 색이 내 점으로 옮아 와요.</p><p class="find"><b>찾아보기</b> ‘나’ 표시가 있는 내 점을 찾아보세요. 내 점에는 누구의 색이 섞여 있나요?</p></div>
+    <p class="about" style="margin:6px 0 0">이 화면의 <b><i>점</i></b> 하나는 이 전시를 다녀간 한 사람입니다. 깜빡임의 <b><i>리듬</i></b>은 그 사람의 맥박, 점의 <b><i>색</i></b>은 붙인 스티커 색들을 물감처럼 섞어 만든 색, 네모 둘레의 <b><i>번짐</i></b>은 김환기 방에서 찍은 점, 섞인 색은 가져간 사탕, 점 둘레의 점선은 5번 방에서 정한 줄 길이에서 왔습니다.</p>
+    <p class="about" style="margin:8px 0 0">같은 것을 좋아하는 점들은 <b><i>선</i></b>으로 이어지고, 서로 다른 리듬이 서서히 맞춰집니다. 관심이 옮은 점에는 다른 사람의 색이 <b><i>혼합</i></b>됩니다. 서로 다른 점들이 <b><i>반복</i></b>과 <b><i>변화</i></b> 속에서 하나의 화면을 이룹니다.</p>
+    <p class="about" style="margin:8px 0 0">점의 자리는 설문 응답으로 정해집니다. 응답의 뜻을 숫자로 바꿔 비교하고, 뜻이 가까운 사람끼리 모이도록 놓았습니다. 점 사이의 <b><i>거리</i></b>가 곧 응답 사이의 거리입니다. 그 공간을 내 점 곁에서 둘러보고, 흔들고, 끌어당길 수 있습니다.</p>
+    <p class="q" style="margin:12px 0 0">당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?</p>
+    <p class="faint" style="margin:10px 0 0">내 점에 섞인 색들이 모두 누군가에게서 왔다면, 그중 무엇도 당연하지는 않습니다.</p></div>
+  <div class="rcol">
+  <div class="c tr card"><p class="statline" id="statL"></p><p class="statline" id="statR" style="color:var(--fg3)"></p></div>
+  <div class="c bl card panel" id="panel"><p class="hint">점을 누르면 그 사람이 좋아하는 것이 보입니다.</p></div>
+  <div class="c br card"><p class="how">빈 곳을 끌면 내 점 곁에서 사방을 둘러볼 수 있고, 두 손가락이나 휠로 가까이·멀리 볼 수 있습니다. 다른 점을 끌면 내 쪽으로 끌려옵니다.<br>나도 좋아해요: 두 점이 두 사람이 정한 길이의 줄로 이어지고, 박자가 서서히 맞춰집니다.<br>관심이 생겼어요: 그 점의 색이 당신의 점으로 옮아 옵니다.</p>
+    <div class="ctrl"><button class="btn ghost" id="circleBtn">나의 동심원 만들기</button><button class="btn ghost" onclick="openLeaflet()">리플릿 보기</button><button class="btn" id="randBtn">누군가의 취향 받아 보기</button></div>
+    <p style="margin:12px 0 0;text-align:right"><button class="note notebtn" id="bgTog"></button></p>
+    <details style="margin-top:12px"><summary class="note" style="cursor:pointer;text-align:right">크레딧</summary><div class="credits" style="margin-top:8px">
+      라파엘 로사노-헤머, 〈Pulse Room〉, 2006 · 쿠사마 야요이, 〈The Obliteration Room〉, 2002– · 김환기, 〈어디서 무엇이 되어 다시 만나랴〉, 1970 · 펠릭스 곤잘레스-토레스, 〈“Untitled” (Portrait of Ross in L.A.)〉, 1991 · 테칭 시에·린다 몬타노, 〈Art/Life: One Year Performance 1983–1984〉<br>
+      배경 영상: 메트로놈 동조화 실험, 사이타마대학 이케구치 연구실 · 인용: 한용운, 「군말」(1926) · 윌리엄 제임스, 『심리학의 원리』(1890)<br>
+      작품 이미지·영상의 저작권은 각 작가와 소장처에 있으며 비영리 교육 목적으로 사용했습니다. 체험은 원작의 재현이 아닙니다.<br>
+      기획 이시윤 (20241266) · 제작 바이브 코딩</div></details>
+    <p id="noteBox" hidden style="margin:6px 0 0;text-align:right"><button class="note notebtn" onclick="openNote()">▸ 만든 사람의 말</button></p>
+  </div>
+  </div>
+</section>
+
+<!-- ========== 나의 동심원 · 교실 활용 ========== -->
+<div id="ov" class="ov">
+  <button class="btn ghost x" onclick="closeOv()">닫기 ✕</button>
+  <div class="ovbox">
+    <div id="ovCircle">
+      <p class="k">나의 동심원</p>
+      <h2 style="margin-bottom:6px">나의 경계는 어디까지 번졌을까요</h2>
+      <p class="note" style="margin-bottom:14px">가운데의 ‘나’에서 바깥으로, 내가 좋아하는 것과 나에게 옮아 온 것, 나에게서 옮아 간 것, 그리고 친구의 친구에게까지 한 번 더 번진 것을 그렸습니다. 이미지로 저장해 인쇄하면 빈 칸에 친구의 이름을 직접 이어 쓸 수 있습니다. 원이 바깥으로 넓어질수록, 나를 이루는 것이 내 안에서 끝나지 않고 다른 사람들에게 이어져 있다는 것이 보입니다.</p>
+      <canvas id="circleCv" width="1080" height="1350"></canvas>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn" id="circleDl" download="나의-동심원.png">이미지로 저장</a><button class="btn ghost" onclick="openGuide()">교실에서 이렇게 써 보세요</button></div>
+    </div>
+    <div id="ovNote" hidden>
+      <p class="k">만든 사람의 말</p>
+      <div class="notebody" id="noteBody"></div>
+    </div>
+    <div id="ovLeaf" hidden>
+      <p class="k">리플릿</p>
+      <h2 style="margin-bottom:6px">취향은 옮는다 · 리플릿</h2>
+      <p class="note" style="margin-bottom:14px">A4 가로 두 면, 3단 접지용입니다. 두 장을 양면(짧은 쪽으로 넘김)으로 인쇄한 뒤, 표지가 앞에 오도록 세 번 접으세요.</p>
+      <div id="leafWrap"><canvas id="leafOut" width="2339" height="1654"></canvas><canvas id="leafIn" width="2339" height="1654"></canvas></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><a class="btn" id="leafDl1" download="취향은-옮는다-리플릿-바깥면.png">바깥 면 이미지로 저장</a><a class="btn" id="leafDl2" download="취향은-옮는다-리플릿-안쪽면.png">안쪽 면 이미지로 저장</a><button class="btn ghost" id="leafPrint">인쇄 / PDF</button></div>
+    </div>
+    <div id="ovGuide" hidden>
+      <p class="k">교실에서 함께 보기</p>
+      <h2 style="margin-bottom:14px">수업에서 이렇게 써 보세요</h2>
+      <ol class="guide">
+        <li><b>반 주소 만들기.</b> 반 이름을 정해 적으면 그 반만의 주소가 만들어집니다. 학교를 등록할 필요는 없고, 다른 반과 겹치지 않도록 ‘한빛초3-2’처럼 정하면 됩니다. 이 주소로 들어온 학생들의 설문과 체험 기록은 그 반끼리만 모이고, 마지막 페이지가 우리 반의 판이 됩니다.
+          <div class="grpform"><input id="grpName" maxlength="20" placeholder="반 이름 (예: 한빛초3-2)" autocomplete="off"><button class="btn ghost" id="grpCopy" type="button">학생용 주소 복사</button><button class="btn ghost" id="grpTeach" type="button">큰 화면 열기</button></div>
+          <code id="gEx"></code></li>
+        <li><b>관람.</b> 각자 휴대폰으로 설문부터 마지막 페이지까지 봅니다. 무작위로 받은 친구의 취향은 누구의 것인지 모르는 채로 만납니다.</li>
+        <li><b>나의 동심원.</b> 마지막 페이지의 ‘나의 동심원 만들기’로 이미지를 저장해 인쇄합니다. 안쪽부터 나, 좋아하는 까닭과 영향을 준 사람, 주고받은 취향, 친구의 친구에게까지 번진 취향이 그려집니다. 가장 바깥 빈 칸에는 나와 같은 것을 좋아하거나 관심이 가는 친구의 이름을 적습니다.</li>
+        <li><b>흰 전지 판.</b> 교실 벽에 흰 전지를 걸고, 각자 좋아하는 것을 적은 색 스티커를 붙입니다. 같은 것을 좋아하거나 관심이 가는 것끼리 털실로 잇습니다.</li>
+        <li><b>큰 화면으로 보기.</b> 위의 ‘큰 화면 열기’를 눌러 교실 화면에 띄우면, 우리 반 판이 전체 화면으로 열리고 몇 초마다 누군가의 취향이 이름 없이 크게 떠오릅니다. 가장 많이 이어진 취향과 가장 많이 옮은 관심도 함께 보입니다.</li>
+        <li><b>함께 이야기하기.</b> 친구와 이어진 선은 무엇 때문에 생겼나요? 아무와도 이어지지 않은 점은 나와 상관없는 점일까요? 내가 좋아하는 것 중 누구에게서 옮아 온 것이 있나요?</li>
+      </ol>
+      <p class="k" style="margin-top:22px">이 전시의 교육적 의의</p>
+      <p class="note" style="color:var(--fg2);line-height:1.8">이 전시는 나에서 가까운 친구로, 친구의 친구로, 얼굴 모르는 관람객으로 관계가 동심원처럼 넓어지는 과정을 직접 겪게 합니다. 내가 좋아하는 것이 어디서 왔고 어디까지 번지는지 보면서, 나를 다른 사람과 떨어진 존재로만 보지 않고 서로 영향을 주고받는 관계 속에서 이해하게 됩니다. 이 이해는 나와 다른 취향을 존중하는 태도로 이어집니다.</p>
+      <p class="k" style="margin-top:22px">이 활동으로 배우는 것</p>
+      <ul class="guide learn">
+        <li><b>나를 이루는 것이 어디서 왔는지 돌아봅니다.</b> 좋아하는 것과 그 까닭, 영향을 준 사람을 적으며 ‘내 것’ 안에도 다른 사람의 흔적이 있다는 것을 알아차립니다.</li>
+        <li><b>나의 범위가 넓어지는 것을 눈으로 봅니다.</b> 동심원은 가운데의 나에서 좋아하는 것과 영향을 준 사람, 취향을 주고받은 친구, 그 친구와 이어진 친구의 친구로 넓어집니다. ‘나’가 몸 안에서 끝나지 않고 관계로 이어진다는 것을 그림으로 확인합니다.</li>
+        <li><b>다른 사람과의 거리를 생각합니다.</b> 이어지지 않은 점이 있고, 5번 방의 줄은 닿지 않는 거리를 둡니다. 서로 영향을 주고받으면서도 모두가 같아질 필요는 없다는 것, 서로를 지우지 않는 관계를 이야기합니다.</li>
+        <li><b>조형언어로 감상합니다.</b> 작품과 우리 반 판에서 점·선·면, 반복과 변화, 대비와 조화를 찾아 말해 봅니다.</li>
+        <li><b>함께 만드는 미술을 경험합니다.</b> 각자 남긴 박동과 점이 모여 하나의 화면이 되는 과정을 보며, 관객의 참여로 완성되는 작품을 이해합니다.</li>
+      </ul>
+      <p class="note">초등학생과 함께 볼 때: 아래 ‘리플릿 보기’로 A4 3단 리플릿(쉬운 작품 설명, 찾아보기, 동심원·조형언어 활동, 사이트 QR)을 뽑을 수 있습니다. 첫 화면의 ‘쉬운 말’을 켜면 작품 설명이 쉬운 말로 바뀌고, ‘듣기’를 켜면 문단을 눌러 그 부분부터 소리로 들을 수 있습니다. 4번 작품은 ‘보고 싶은 사람을 기억하려고 쌓은 사탕’ 정도로 먼저 소개하고, 원래 맥락은 교사가 상황에 맞게 덧붙여 주세요.</p>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="openLeaflet()">리플릿 보기</button><button class="btn ghost" id="guideBack" onclick="openCircle()" hidden>← 나의 동심원으로</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="lb"><button class="btn ghost x" id="lbX">닫기 ✕</button><div class="box" id="lbBox"></div></div>
+<div id="pager">
+  <button id="prevBtn" aria-label="이전">← <span class="nm" id="prevName"></span></button>
+  <button id="nextBtn" aria-label="다음"><span class="nm" id="nextName"></span><span id="nextLbl">다음 →</span></button>
+</div>
+<span id="where" hidden></span>
+<div class="toast" id="toast"></div>
+<div id="myDot" hidden title="방을 지날 때마다 변하는 내 점"><canvas id="myDotCv" width="72" height="72"></canvas></div>
+
+<script>
+/* ---------- 유틸 ---------- */
+const $ = s => document.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function hash(str){ let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return (h >>> 0) / 4294967295; }
+function rng(seed){ let s = seed | 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2200); }
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+function fit(cv){
+  const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), fill = "fill" in cv.dataset;
+  const h = fill ? Math.max(160, r.height) : (Number(cv.getAttribute("height")) || 300), W = Math.max(10, r.width);
+  if (cv._w !== W || cv._h !== h) { cv._w = W; cv._h = h; cv.width = W * dpr; cv.height = h * dpr; if (!fill) cv.style.height = h + "px"; }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W, H: h };
+}
+// 스티커 색 (번호는 저장값이라 바꾸지 않음): 0 빨강 · 1 노랑 · 2 파랑 · 3 초록 · 4 분홍 · 5 주황 · 6 남색 · 7 보라
+const KCOL = ["#e8412c", "#f5c02b", "#2a6bd1", "#29a35a", "#f07aa8", "#ff8a1f", "#2c3596", "#7d3ac1"];
+const KORDER = [0, 5, 1, 3, 2, 6, 7, 4]; // 고를 수 있는 색: 빨 주 노 초 파 남 보 + 분홍(처음부터 있던 색)
+const KNAME = ["빨강", "노랑", "파랑", "초록", "분홍", "주황", "남색", "보라"];
+const hex2rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const mix = (a, b, t) => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t);
+const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+
+/* ---------- 관람객 ID: 모든 기록에 붙어 마지막 페이지에서 한 사람으로 모인다 ---------- */
+/* 반별 판: 주소 뒤에 ?반=이름 을 붙이면 그 반의 기록끼리만 모인다 */
+const TEACH = (() => { try { const q = new URLSearchParams(location.search); return ["1", "true"].includes(q.get("교사") || q.get("t") || ""); } catch(e) { return false; } })();
+let SHARED_FIELD = {}; // 모든 관람객이 흔들고 끌어당겨 둔 자리 (시트의 field 탭)
+const GROUP = (() => { try { const q = new URLSearchParams(location.search); return (q.get("반") || q.get("g") || "").trim().slice(0, 20).replace(/[<>"']/g, ""); } catch(e) { return ""; } })();
+let VID = LS.get("tp_vid", null); if (!VID) { VID = uid(); LS.set("tp_vid", VID); }
+
+/* ---------- 데이터: 구글 시트(Apps Script) 또는 미리보기용 로컬 저장 ---------- */
+const store = {
+  rows: [], ready: false, listeners: [],
+  onChange(f){ this.listeners.push(f); },
+  emit(){ this.listeners.forEach(f => { try { f(); } catch(e){ console.error(e); } }); },
+  async load(){
+    const mine = r => (r.g || "") === GROUP;
+    if (!SCRIPT_URL) { this.rows = sampleRows().concat(LS.get("tp_local_rows", []).filter(mine)); this.restoreMe(); this.ready = true; this.emit(); return; }
+    try {
+      const j = await (await fetch(SCRIPT_URL + "?t=" + Date.now() + (GROUP ? "&g=" + encodeURIComponent(GROUP) : ""))).json();
+      renderNote(j.note); if (j.field && typeof j.field === "object") { SHARED_FIELD = j.field; if (window._fieldArrived) window._fieldArrived(); }
+      const pending = LS.get("tp_pending", []), ids = new Set((j.rows || []).map(x => x.id));
+      this.rows = sampleRows().concat((j.rows || []).concat(pending.filter(p => !ids.has(p.id))).filter(mine));
+      LS.set("tp_pending", pending.filter(p => !ids.has(p.id) && Date.now() - p.t < 6e5));
+    } catch(e) { console.warn("불러오기 실패", e); if (!this.rows.length) this.rows = sampleRows().concat(LS.get("tp_pending", []).filter(mine)); }
+    this.restoreMe(); this.ready = true; this.emit();
+  },
+  /* 이 브라우저에 남긴 설문은 있는데 시트에서 지워졌거나 아직 안 올라간 경우: 내 응답을 다시 넣고 다시 보낸다 */
+  restoreMe(){
+    const m = LS.get("tp_me", null); if (!m || !m.item || !m.why) return;
+    if (this.rows.some(r => r.kind === "response" && r.vid === VID)) return;
+    const row = Object.assign({ id: m.id || uid(), kind: "response", vid: VID, t: m.t || Date.now(), item: m.item, why: m.why, who: m.who || "" }, GROUP ? { g: GROUP } : {});
+    this.rows.push(row);
+    if (SCRIPT_URL) fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) }).catch(() => {});
+    else { const all = LS.get("tp_local_rows", []); if (!all.some(r => r.id === row.id)) { all.push(row); LS.set("tp_local_rows", all.slice(-4000)); } }
+  },
+  add(kind, data){
+    const row = Object.assign({}, data, { id: uid(), kind, vid: VID, t: Date.now() }, GROUP ? { g: GROUP } : {});
+    this.rows.push(row);
+    if (!SCRIPT_URL) { const all = LS.get("tp_local_rows", []); all.push(row); LS.set("tp_local_rows", all.slice(-4000)); }
+    else {
+      const p = LS.get("tp_pending", []); p.push(row); LS.set("tp_pending", p.slice(-200));
+      fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) }).catch(() => {});
+    }
+    const room = Object.keys(REQ).find(k => REQ[k] === kind); if (room) markDone(room);
+    this.emit(); return row;
+  },
+  of(kind){ return this.rows.filter(r => r.kind === kind); }
+};
+setInterval(() => { if (SCRIPT_URL && !document.hidden) store.load(); }, 20000);
+const me = { get(){ return LS.get("tp_me", null); }, set(v){ LS.set("tp_me", v); } };
+function sampleRows(){
+  const out = [];
+  (typeof SAMPLES !== "undefined" ? SAMPLES : []).forEach((x, i) => {
+    const vid = "sample" + i, R = rng(77 + i), t = i + 1;
+    out.push({ id: vid + "r", kind: "response", vid, t, item: x.item, why: x.why, who: x.who || "" });
+    if (x.bpm) out.push({ id: vid + "p", kind: "pulse", vid, t, bpm: x.bpm });
+    if (x.color != null) out.push({ id: vid + "d", kind: "dot", vid, t, pts: [0, 1, 2, 3].map(() => [+R().toFixed(3), +R().toFixed(3), x.color, 0]) });
+    if (x.spread != null) out.push({ id: vid + "k", kind: "ink", vid, t, x: +R().toFixed(3), y: +R().toFixed(3), s: x.spread });
+    if (x.rope != null) out.push({ id: vid + "l", kind: "rope", vid, t, len: x.rope });
+  });
+  return out;
+}
+
+/* ---------- 미디어 ---------- */
+function ytId(u){ const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; }
+function mediaParts(key){ const m = MEDIA[key] || {}, id = ytId(m.video), imgs = Array.isArray(m.img) ? m.img.filter(Boolean) : (m.img ? [m.img] : []); return { m, id, imgs }; }
+function openOrig(key){
+  const { m, id, imgs } = mediaParts(key), box = $("#lbBox"); box.textContent = "";
+  if (id) { const f = document.createElement("div"); f.className = "frame"; const ifr = document.createElement("iframe"); ifr.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0"; ifr.allow = "autoplay; encrypted-media; fullscreen"; ifr.allowFullscreen = true; f.appendChild(ifr); box.appendChild(f); }
+  if (imgs.length) { const w = document.createElement("div"); if (imgs.length > 1) w.className = "pair"; if (id) w.style.marginTop = "4px"; imgs.forEach(src => { const im = document.createElement("img"); im.src = src; im.alt = ""; w.appendChild(im); }); box.appendChild(w); }
+  if (!id && !imgs.length) { const ph = document.createElement("div"); ph.className = "placeholder"; ph.textContent = "원작 이미지·영상 자리 (MEDIA." + key + ")"; box.appendChild(ph); }
+  if (m.credit) { const c = document.createElement("p"); c.className = "cap"; c.textContent = m.credit; box.appendChild(c); }
+  $("#lb").classList.add("on");
+}
+function closeOrig(){ $("#lb").classList.remove("on"); $("#lbBox").textContent = ""; }
+function renderMedia(){
+  $$("[data-media]").forEach(box => {
+    const key = box.dataset.media, { m, id, imgs } = mediaParts(key); box.textContent = "";
+    const fig = document.createElement("figure");
+    if (id) { const f = document.createElement("div"); f.className = "frame"; const ifr = document.createElement("iframe"); ifr.src = "https://www.youtube-nocookie.com/embed/" + id + "?playsinline=1&rel=0"; ifr.loading = "lazy"; ifr.allow = "encrypted-media; fullscreen"; ifr.allowFullscreen = true; ifr.title = key; f.appendChild(ifr); fig.appendChild(f); }
+    if (imgs.length) { const w = document.createElement("div"); if (imgs.length > 1) w.className = "pair"; if (id) w.style.marginTop = "4px"; imgs.forEach(src => { const im = document.createElement("img"); im.src = src; im.alt = ""; im.loading = "lazy"; im.onclick = () => openOrig(key); w.appendChild(im); }); fig.appendChild(w); }
+    if (!id && !imgs.length) { const ph = document.createElement("div"); ph.className = "ph"; ph.textContent = "작품 이미지 자리 (MEDIA." + key + ")"; fig.appendChild(ph); }
+    if (m.credit) { const c = document.createElement("figcaption"); c.textContent = m.credit; fig.appendChild(c); }
+    box.appendChild(fig);
+  });
+  $("#lbX").onclick = closeOrig; $("#lb").addEventListener("click", e => { if (e.target.id === "lb") closeOrig(); });
+  window.addEventListener("keydown", e => { if (e.key === "Escape") { closeOrig(); closeOv(); } });
+  // 입구 배경: 메트로놈 영상 (없으면 메트로놈 애니메이션)
+  const mm = MEDIA.metronome || {}, id = ytId(mm.video), bg = $("#heroBg");
+  if (id) {
+    const ifr = document.createElement("iframe");
+    ifr.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3`;
+    ifr.allow = "autoplay; encrypted-media"; ifr.tabIndex = -1; ifr.title = "메트로놈 동조화";
+    bg.appendChild(ifr);
+  } else { const cv = document.createElement("canvas"); cv.id = "heroCv"; bg.appendChild(cv); initHeroMetro(cv); }
+  $("#heroCredit").textContent = mm.credit || "배경: 메트로놈 동조화";
+  initBgArt();
+}
+
+/* ---------- 다시 온 관람객: 입구 배경의 메트로놈 위로 〈옮은 점들〉이 실제로 움직이며 떠올랐다 사라진다 ---------- */
+let bgArt = null;
+function initBgArt(){
+  const tog = $("#bgTog");
+  const apply = () => { const seen = LS.get("tp_seenFinal", false), on = LS.get("tp_bgart", true);
+    tog.textContent = on ? "다시 올 때 입구 배경에 이 작품 띄우기 · 켜짐" : "다시 올 때 입구 배경에 이 작품 띄우기 · 꺼짐";
+    if (seen && on && !bgArt) { bgArt = document.createElement("canvas"); bgArt.className = "revisit"; bgArt.dataset.fill = ""; $("#bgLayer").appendChild(bgArt);
+      animate(bgArt, (dt, t) => { if (!bgArt || !window._bgFrame) return; const { ctx, W, H } = fit(bgArt); window._bgFrame(ctx, W, H, dt, t); }); }
+    if (bgArt) bgArt.hidden = !(seen && on); document.body.classList.toggle("bgart", !!(seen && on));
+    const mm = MEDIA.metronome || {}; $("#heroCredit").textContent = (mm.credit || "배경: 메트로놈 동조화") + (seen && on ? " · 그 위로, 이 전시를 다녀간 사람들의 〈옮은 점들〉" : ""); };
+  tog.onclick = () => { LS.set("tp_bgart", !LS.get("tp_bgart", true)); apply(); };
+  window._bgArtApply = apply; apply();
+}
+
+/* ---------- 설문 ---------- */
+const SUGG = {
+  "f-item": [["요즘 자주 먹는 것", "편의점 군고구마"], ["반복해서 듣는 노래", "오래된 시티팝"], ["자주 가는 곳", "학교 앞 공원"], ["좋아하는 날씨", "비 오는 날"], ["습관처럼 하는 일", "자기 전 산책"], ["아끼는 물건", "필름 카메라"]],
+  "f-why": ["마음이 편해져서", "생각나는 사람이 있어서", "그 순간이 좋아서", "누가 알려줘서", "그냥 자꾸 생각나서", "어릴 때부터"]
+};
+function initSurvey(){
+  $$(".sugg").forEach(box => {
+    const id = box.dataset.for;
+    SUGG[id].forEach(s => {
+      const b = document.createElement("button"); b.type = "button";
+      if (Array.isArray(s)) { b.textContent = s[0]; b.onclick = () => { $("#" + id).placeholder = "예: " + s[1]; $("#" + id).focus(); }; }
+      else { b.textContent = s; b.onclick = () => { $("#" + id).value = s; $("#" + id).focus(); }; }
+      box.appendChild(b);
+    });
+  });
+  $("#survey").addEventListener("submit", e => {
+    e.preventDefault();
+    const item = $("#f-item").value.trim(), why = $("#f-why").value.trim();
+    if (!item || !why) return;
+    const who = $("#f-who").value.trim();
+    const row = store.add("response", { item, why, who });
+    me.set({ id: row.id, item, why, who }); showDone(); toast("남겼습니다");
+    setTimeout(() => step(1), 900);
+  });
+  showDone();
+}
+function showDone(){ const m = me.get(); if (!m) return; $("#survey").hidden = true; $("#done").hidden = false; $("#done-item").textContent = m.item; }
+
+/* ---------- 참여 잠금: 각 방에서 하나라도 남겨야 다음 방이 열린다 ---------- */
+const REQ = { intro: "response", pulse: "pulse", oblit: "dot", whanki: "ink", fgt: "candy", rope: "rope" };
+const HINT = { intro: "설문을 남기면 다음으로 넘어갈 수 있어요", pulse: "맥박에 맞춰 다섯 번 눌러야 넘어갈 수 있어요", oblit: "스티커를 하나라도 붙여야 넘어갈 수 있어요", whanki: "점을 하나라도 찍어야 넘어갈 수 있어요", fgt: "사탕을 하나 가져가야 넘어갈 수 있어요", rope: "줄 길이를 정해야 넘어갈 수 있어요" };
+const done = new Set(LS.get("tp_done", []));
+function markDone(room){ if (done.has(room)) return; done.add(room); LS.get("tp_done", []).forEach(x => done.add(x)); LS.set("tp_done", [...done]); /* 다른 탭에서 연 방도 합쳐서 저장 */ if (typeof updateNext === "function" && current) { updateNext(); renderRail(); } }
+const isDone = id => TEACH || !REQ[id] || done.has(id);
+function firstLocked(){ const i = ORDER.findIndex(id => !isDone(id)); return i < 0 ? ORDER.length - 1 : i; }
+store.onChange(() => { if (me.get()) markDone("intro"); store.rows.forEach(r => { if (r.vid === VID) { const room = Object.keys(REQ).find(k => REQ[k] === r.kind); if (room) markDone(room); } }); });
+
+/* ---------- 페이지 넘기기 ---------- */
+const sections = $$(".room"), ORDER = sections.map(s => s.id); let current = null;
+function go(id, push){
+  if (!ORDER.includes(id)) id = ORDER[0];
+  ttsStop(); if (current === "final" && id !== "final" && window._leaveFinal) window._leaveFinal();
+  const lim = firstLocked(); if (ORDER.indexOf(id) > lim) id = ORDER[lim]; // 아직 열리지 않은 방으로는 못 감
+  if (current === id) return;
+  const sec = document.getElementById(id), first = current === null;
+  sections.forEach(s => s.classList.toggle("on", s === sec)); sec.scrollTop = 0; current = id;
+  if (!first) reveal(sec);
+  const i = ORDER.indexOf(id), dark = id === "final";
+  $("#where").textContent = sec.dataset.name;
+  $("#count").textContent = String(i).padStart(2, "0") + " / " + String(ORDER.length - 1).padStart(2, "0");
+  $("#top").style.opacity = i === 0 ? 0 : 1;
+  $("#bgLayer").classList.toggle("off", !(id === "hero" || id === "intro")); if ((id === "hero" || id === "intro") && window._bgArtApply) window._bgArtApply();
+  $("#prog").style.width = (i / (ORDER.length - 1) * 100) + "%";
+  const nx = document.getElementById(ORDER[i + 1]), pv = document.getElementById(ORDER[i - 1]); $("#nextName").textContent = nx ? nx.dataset.name : ""; $("#prevName").textContent = pv ? pv.dataset.name : "";
+  $$(".scroll, .side", sec).forEach(el => el.scrollTop = 0); closeOrig(); closeOv();
+  if (id === "final" && window._enterFinal) window._enterFinal();
+  $("#prevBtn").disabled = i === 0; $("#nextBtn").disabled = false; updateNext();
+  $("#pager").classList.toggle("dark", dark); $("#pager").classList.toggle("hide", i === 0);
+  try { if (push) history.pushState(null, "", "#" + id); else history.replaceState(null, "", "#" + id); } catch(e) {}
+  renderRail();
+}
+/* 물결 전환: 마지막으로 누른 자리(없으면 화면 가운데)에서 새 페이지가 원으로 퍼진다 */
+let lastPt = null;
+addEventListener("pointerdown", e => { lastPt = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+function reveal(sec){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !sec.animate) return;
+  const recent = lastPt && performance.now() - lastPt.t < 1500, x = recent ? lastPt.x : innerWidth / 2, y = recent ? lastPt.y : innerHeight / 2;
+  const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  sec.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 760, easing: "cubic-bezier(.3,.7,.2,1)" });
+  const w = document.createElement("div"); w.className = "wave"; w.style.left = x + "px"; w.style.top = y + "px"; document.body.appendChild(w); setTimeout(() => w.remove(), 950);
+}
+/* 바로 가기: 데스크톱 상단 점 + 목차 */
+const GROUPS = [["", ["hero", "intro"]], ["hall1", ["pulse", "oblit"]], ["hall2", ["whanki", "fgt"]], ["hall3", ["rope", "gift", "final"]]];
+const NUM = { pulse: "01", oblit: "02", whanki: "03", fgt: "04", rope: "05", final: "06" };
+function canGo(id){ return ORDER.indexOf(id) <= firstLocked(); }
+function renderRail(){
+  const r = $("#rail"); if (!r) return; r.textContent = "";
+  ORDER.forEach(id => { const b = document.createElement("button"), sec = document.getElementById(id); b.dataset.tip = (NUM[id] ? NUM[id] + " " : "") + sec.dataset.name;
+    b.className = (id === current ? "rc " : "") + (REQ[id] && done.has(id) ? "rd " : "") + (canGo(id) ? "" : "rl ") + (id.startsWith("hall") ? "rh" : "");
+    b.onclick = () => { if (!canGo(id)) { toast("앞의 방에서 먼저 남겨야 열려요"); return; } go(id, true); }; r.appendChild(b); });
+}
+function openToc(){
+  const L = $("#tocList"); L.textContent = "";
+  GROUPS.forEach(([hall, ids]) => {
+    const g = document.createElement("div"); g.className = "tocgrp";
+    const all = hall ? [hall, ...ids] : ids;
+    all.forEach(id => { const sec = document.getElementById(id), b = document.createElement("button"); b.className = "tocit" + (id === current ? " cur" : "");
+      const n = document.createElement("span"); n.className = "n"; n.textContent = NUM[id] || (id.startsWith("hall") ? "" : "·");
+      const t = document.createElement("span"); t.textContent = sec.dataset.name; if (id.startsWith("hall")) { t.style.fontWeight = 600; }
+      const st = document.createElement("span"); st.className = "st"; st.textContent = !canGo(id) ? "잠김" : (REQ[id] && done.has(id) ? "남김 ✓" : (id === current ? "지금" : ""));
+      b.append(n, t, st); b.disabled = !canGo(id); b.onclick = () => { closeToc(); go(id, true); }; g.appendChild(b); });
+    L.appendChild(g);
+  });
+  $("#toc").classList.add("on");
+}
+function closeToc(){ $("#toc").classList.remove("on"); }
+function updateNext(){
+  const nb = $("#nextBtn"), lock = !isDone(current), nx = document.getElementById(ORDER[ORDER.indexOf(current) + 1]);
+  nb.classList.toggle("locked", lock); $("#nextName").textContent = lock ? "남기면 열려요" : (nx ? nx.dataset.name : "입구");
+  $("#nextLbl").textContent = nx ? "다음 →" : "처음으로 ↺"; nb.setAttribute("aria-label", nx ? "다음" : "처음으로");
+}
+function step(d){
+  if (d > 0 && !isDone(current)) { toast(HINT[current]); const nb = $("#nextBtn"); nb.classList.remove("nudge"); void nb.offsetWidth; nb.classList.add("nudge"); return; }
+  const i = ORDER.indexOf(current);
+  if (d > 0 && i === ORDER.length - 1) { go(ORDER[0], true); return; } // 마지막 페이지에서 '처음으로'
+  const j = clamp(i + d, 0, ORDER.length - 1); if (j !== i) go(ORDER[j], true);
+}
+function initPager(){
+  $("#prevBtn").onclick = () => step(-1); $("#nextBtn").onclick = () => step(1);
+  window.addEventListener("keydown", e => {
+    if (/INPUT|TEXTAREA/.test(e.target.tagName || "")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+  window.addEventListener("popstate", () => { let h = ""; try { h = location.hash.slice(1); } catch(e) {} go(h); });
+  let h = ""; try { h = location.hash.slice(1); } catch(e) {}
+  if (TEACH) h = "final";
+  go(h === "prologue" ? "intro" : (h || ORDER[0]));
+}
+
+/* 열린 페이지의 애니메이션만 돌린다 */
+const animators = []; let lastT = performance.now();
+function animate(el, fn){ animators.push({ room: el.closest(".room"), fn }); }
+(function tick(now){
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+  animators.forEach(a => { if (a.room ? a.room.classList.contains("on") : !$("#bgLayer").classList.contains("off")) { try { a.fn(dt, now / 1000); } catch(e){ console.error(e); } } });
+  requestAnimationFrame(tick);
+})(performance.now());
+
+/* ---------- 입구 배경 대체: 메트로놈 애니메이션 ---------- */
+function initHeroMetro(cv){
+  const N = 9, ph = [], w = []; const R = rng(3);
+  for (let i = 0; i < N; i++) { ph.push(R() * 6.28); w.push(2 * Math.PI * (0.85 + R() * 0.3)); }
+  let K = 0, bx = 0, bv = 0;
+  animate(cv, (dt, t) => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    if (cv.width !== Math.round(r.width * dpr)) { cv.width = r.width * dpr; cv.height = r.height * dpr; }
+    const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const W = r.width, H = r.height; ctx.clearRect(0, 0, W, H);
+    K = Math.min(2.6, K + dt * .08);
+    let sx = 0, sy = 0; ph.forEach(p => { sx += Math.cos(p); sy += Math.sin(p); });
+    const Rr = Math.hypot(sx, sy) / N, psi = Math.atan2(sy, sx);
+    for (let i = 0; i < N; i++) ph[i] += (w[i] + K * Rr * Math.sin(psi - ph[i])) * dt;
+    bv += (-ph.reduce((a, p) => a + Math.sin(p), 0) / N * 40 - bx * 6) * dt; bv *= .9; bx += bv * dt * 10;
+    const base = H * .78, gap = W * .9 / N, off = clamp(bx, -14, 14);
+    ctx.fillStyle = "#ededea"; ctx.fillRect(W * .05 + off, base, W * .9, 8);
+    for (let i = 0; i < N; i++) {
+      const cx = W * .05 + gap * (i + .5) + off, hgt = Math.min(H * .35, 220);
+      ctx.beginPath(); ctx.moveTo(cx - 24, base); ctx.lineTo(cx - 13, base - hgt); ctx.lineTo(cx + 13, base - hgt); ctx.lineTo(cx + 24, base); ctx.closePath(); ctx.strokeStyle = "#ededea"; ctx.lineWidth = 1.2; ctx.stroke();
+      const a = Math.sin(ph[i]) * .5, L = hgt * .92;
+      ctx.beginPath(); ctx.moveTo(cx, base - 10); ctx.lineTo(cx + Math.sin(a) * L, base - 10 - Math.cos(a) * L); ctx.lineWidth = 2.4; ctx.stroke();
+    }
+  });
+}
+
+/* ---------- 관람객별 기록 모으기 ---------- */
+function visitors(){
+  const V = new Map(); const get = vid => { if (!V.has(vid)) V.set(vid, { vid, resp: null, colors: KCOL.map(() => 0), bpm: null, spread: null, candies: [], rope: null }); return V.get(vid); };
+  store.rows.forEach(r => {
+    const vid = r.vid || r.rid || r.id;
+    if (r.kind === "response" && r.item && r.why) { const v = get(vid); if (!v.resp || r.t > v.resp.t) v.resp = r; }
+    else if (r.kind === "pulse") get(vid).bpm = r.bpm;
+    else if (r.kind === "dot") { const v = get(vid); (r.pts || []).forEach(p => { if (p[2] >= 0 && p[2] < KCOL.length) v.colors[p[2]]++; }); }
+    else if (r.kind === "ink") get(vid).spread = r.s;
+    else if (r.kind === "candy" && r.c != null) get(vid).candies.push(r.c);
+    else if (r.kind === "rope") get(vid).rope = r.len;
+  });
+  return V;
+}
+function colorOf(v){ const m = Math.max(...v.colors); return m > 0 ? v.colors.indexOf(m) : Math.floor(hash(v.vid) * KCOL.length); }
+/* 내 점의 색: 붙인 스티커 색을 붙인 개수만큼 섞는다. 물감처럼 섞이도록(빨+노=주황, 노+파=초록) 곱셈 평균을 쓴다 */
+function mixPaint(counts){
+  let tot = 0; const acc = [0, 0, 0];
+  counts.forEach((n, i) => { if (!n) return; tot += n; hex2rgb(KCOL[i]).forEach((c, k) => { acc[k] += n * Math.log(Math.max(.05, c / 255)); }); });
+  if (!tot) return null;
+  const out = acc.map(a => 255 * Math.exp(a / tot)), mx = Math.max(...out), lift = mx < 150 ? 150 / Math.max(1, mx) : 1; // 너무 어두워지지 않게 밝기만 살짝 올림
+  return out.map(c => Math.min(255, c * lift));
+}
+function baseColor(v){ return (v && mixPaint(v.colors)) || hex2rgb(KCOL[v ? colorOf(v) : 2]); }
+
+/* ---------- 1. Pulse Room ---------- */
+function initPulse(){
+  const cv = $("#pulseCv"), btn = $("#pulseBtn"); let taps = [];
+  btn.onclick = () => {
+    const now = performance.now(); if (taps.length && now - taps[taps.length - 1] > 2500) taps = [];
+    taps.push(now); if (taps.length < 5) { $("#pulseInfo").textContent = (5 - taps.length) + "번 더"; return; }
+    const iv = []; for (let i = 1; i < taps.length; i++) iv.push(taps[i] - taps[i - 1]); iv.sort((a, b) => a - b);
+    const bpm = Math.round(clamp(60000 / iv[2], 40, 180)); taps = [];
+    store.add("pulse", { bpm });
+    $("#pulseInfo").textContent = bpm + " BPM · 맨 앞 전구에 들어갔습니다";
+  };
+  const beat = p => Math.min(1, Math.exp(-Math.pow((p - .08) / .045, 2)) + .6 * Math.exp(-Math.pow((p - .26) / .05, 2)));
+  animate(cv, (dt, t) => {
+    const { ctx, W, H } = fit(cv);
+    // 어두운 방: 천장은 더 어둡고 바닥 쪽은 아주 조금 따뜻하게
+    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#09080a"); bg.addColorStop(.78, "#100e0b"); bg.addColorStop(1, "#17130d");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const ps = store.of("pulse").slice(-100).reverse(), cols = 10, gx = W / (cols + 1), gy = (H * .86) / 11, br = clamp(Math.min(gx, gy) * .17, 4, 9);
+    const colGlow = new Array(cols).fill(0); let total = 0;
+    const bulbs = [];
+    for (let i = 0; i < 100; i++) {
+      const c = i % cols, x = gx * (c + 1), y = gy * (Math.floor(i / cols) + 1) - gy * .2, p = ps[i];
+      const k = p ? beat(((t * p.bpm / 60) + hash(p.id)) % 1) : 0;
+      bulbs.push([x, y, k, p, i]); colGlow[c] += k; total += k;
+      // 천장에서 내려오는 전선
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, y - br * 1.4); ctx.strokeStyle = "rgba(255,255,255,.045)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.10)"; ctx.fillRect(x - br * .35, y - br * 1.55, br * .7, br * .45); // 소켓
+    }
+    // 바닥에 비치는 빛: 그 줄 전구들이 밝을수록
+    const fy = H * .93;
+    ctx.globalCompositeOperation = "lighter";
+    for (let c = 0; c < cols; c++) { const a = Math.min(.22, colGlow[c] * .035); if (a < .005) continue; const x = gx * (c + 1), g = ctx.createRadialGradient(x, fy, 0, x, fy, gx * .9); g.addColorStop(0, `rgba(255,180,95,${a})`); g.addColorStop(1, "rgba(255,180,95,0)"); ctx.fillStyle = g; ctx.fillRect(x - gx, fy - gx * .45, gx * 2, gx * .9); }
+    // 빛무리
+    bulbs.forEach(([x, y, k]) => { if (k < .03) return; const R = br * (3.2 + 2.2 * k), g = ctx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(255,190,105,${.5 * k})`); g.addColorStop(.35, `rgba(255,160,80,${.16 * k})`); g.addColorStop(1, "rgba(255,150,70,0)"); ctx.fillStyle = g; ctx.fillRect(x - R, y - R, R * 2, R * 2); });
+    ctx.globalCompositeOperation = "source-over";
+    // 전구: 유리구 + 필라멘트
+    bulbs.forEach(([x, y, k, p, i]) => {
+      ctx.beginPath(); ctx.arc(x, y, br, 0, 6.29); ctx.fillStyle = p ? `rgba(255,${200 + 40 * k | 0},${150 + 80 * k | 0},${.06 + .5 * k})` : "rgba(255,255,255,.025)"; ctx.fill();
+      ctx.strokeStyle = `rgba(255,255,255,${p ? .14 + .3 * k : .08})`; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - br * .45, y + br * .1); ctx.quadraticCurveTo(x, y - br * .6, x + br * .45, y + br * .1);
+      ctx.strokeStyle = p ? `rgba(255,${170 + 80 * k | 0},${90 + 140 * k | 0},${.35 + .65 * k})` : "rgba(255,255,255,.12)"; ctx.lineWidth = 1.2; ctx.stroke();
+      if (p && p.vid === VID && i === ps.findIndex(q => q.vid === VID)) { ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.beginPath(); ctx.arc(x, y, br + 6, 0, 6.29); ctx.stroke(); }
+    });
+  });
+}
+
+/* ---------- 2. Obliteration Room ---------- */
+function initOblit(){
+  const cv = $("#oblitCv"); let pending = [], timer = 0, sel = LS.get("tp_color", KORDER[Math.floor(Math.random() * KORDER.length)]); if (!KORDER.includes(sel)) sel = KORDER[0];
+  const sw = $("#swatches");
+  KORDER.forEach(i => { const b = document.createElement("button"); b.style.background = KCOL[i]; b.dataset.i = i; b.title = KNAME[i]; b.setAttribute("aria-label", KNAME[i]); b.onclick = () => { sel = i; LS.set("tp_color", i); paint(); }; sw.appendChild(b); });
+  const mixChip = document.createElement("span"); mixChip.className = "mixchip"; mixChip.title = "내 점의 색"; sw.after(mixChip);
+  const paint = () => $$("button", sw).forEach(b => b.classList.toggle("on", +b.dataset.i === sel)); paint();
+  const flush = () => { if (!pending.length) return; store.add("dot", { pts: pending.slice(0, 80) }); pending = []; };
+  let down = null;
+  cv.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
+  cv.addEventListener("pointercancel", () => { down = null; });
+  cv.addEventListener("pointerup", e => {
+    if (!down || down.id !== e.pointerId || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) { down = null; return; } down = null;
+    const r = cv.getBoundingClientRect();
+    markDone("oblit"); const np = [+((e.clientX - r.left) / r.width).toFixed(4), +((e.clientY - r.top) / r.height).toFixed(4), sel, Math.random() < .2 ? 1 : 0]; pending.push(np); pops.push({ p: np, t: performance.now() });
+    clearTimeout(timer); timer = setTimeout(flush, 1200); draw();
+  });
+  window.addEventListener("pagehide", flush);
+  let roomCache = null, roomKey = "", pops = [];
+  function drawRoom(W, H){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), key = W + "x" + H + "@" + dpr;
+    if (roomKey === key && roomCache) return roomCache;
+    const oc = document.createElement("canvas"); oc.width = W * dpr; oc.height = H * dpr; const c = oc.getContext("2d"); c.scale(dpr, dpr);
+    const fy = H * .72, line = "#d6d1c7", shade = "rgba(120,110,95,.10)";
+    // 벽: 위가 조금 밝고, 아래로 갈수록 아주 조금 어둡게
+    let g = c.createLinearGradient(0, 0, 0, fy); g.addColorStop(0, "#fbfaf7"); g.addColorStop(1, "#f1eee8"); c.fillStyle = g; c.fillRect(0, 0, W, fy);
+    // 바닥: 마루 결
+    g = c.createLinearGradient(0, fy, 0, H); g.addColorStop(0, "#ebe7df"); g.addColorStop(1, "#f5f3ee"); c.fillStyle = g; c.fillRect(0, fy, W, H - fy);
+    c.strokeStyle = "rgba(150,140,120,.10)"; c.lineWidth = 1; for (let k = 1; k < 6; k++) { const y = fy + (H - fy) * (k / 6) ** 1.3; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    c.fillStyle = "#e4e0d7"; c.fillRect(0, fy - 7, W, 7); c.fillStyle = "rgba(0,0,0,.05)"; c.fillRect(0, fy, W, 3); // 걸레받이
+    const soft = (x, y, w, h, a) => { const gg = c.createRadialGradient(x, y, 0, x, y, w); gg.addColorStop(0, `rgba(90,80,65,${a})`); gg.addColorStop(1, "rgba(90,80,65,0)"); c.save(); c.translate(x, y); c.scale(1, h / w); c.translate(-x, -y); c.fillStyle = gg; c.fillRect(x - w, y - w, w * 2, w * 2); c.restore(); };
+    const box = (x, y, w, h, fill, r) => { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r || 0); else c.rect(x, y, w, h); c.fillStyle = fill || "#fff"; c.fill(); c.strokeStyle = line; c.lineWidth = 1; c.stroke(); };
+    // 창문 (오른쪽 벽): 창틀 + 바깥 빛
+    const wx = W * .6, wy = H * .1, ww = W * .25, wh = H * .34;
+    g = c.createLinearGradient(wx, wy, wx, wy + wh); g.addColorStop(0, "#eef2f4"); g.addColorStop(1, "#f7f8f8"); box(wx, wy, ww, wh, g);
+    c.strokeStyle = "#cfcac0"; c.lineWidth = 3; c.strokeRect(wx, wy, ww, wh); c.lineWidth = 2; c.beginPath(); c.moveTo(wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh); c.moveTo(wx, wy + wh * .45); c.lineTo(wx + ww, wy + wh * .45); c.stroke();
+    box(wx - 6, wy + wh, ww + 12, 6, "#f6f4ef"); // 창턱
+    c.fillStyle = "rgba(255,255,255,.55)"; c.beginPath(); c.moveTo(wx + ww * .2, wy + wh); c.lineTo(wx + ww * .9, wy + wh); c.lineTo(wx + ww * 1.1, fy); c.lineTo(wx + ww * .05, fy); c.closePath(); c.fill(); // 창빛
+    // 액자 두 개
+    box(W * .2, H * .12, W * .13, H * .16, "#fdfcfa"); box(W * .215, H * .135, W * .1, H * .13, "#f4f1eb");
+    box(W * .36, H * .17, W * .07, H * .09, "#fdfcfa");
+    // 러그
+    c.fillStyle = "#efebe4"; c.beginPath(); c.ellipse(W * .45, fy + (H - fy) * .55, W * .3, (H - fy) * .28, 0, 0, 6.29); c.fill(); c.strokeStyle = "rgba(150,140,120,.15)"; c.stroke();
+    // 소파 (왼쪽)
+    const sx = W * .05, sw = W * .38, sh = H * .2; soft(sx + sw / 2, fy + 4, sw * .55, 10, .18);
+    box(sx + sw * .06, fy - sh * 1.55, sw * .88, sh * .75, "#fcfbf8", 10);           // 등받이
+    box(sx, fy - sh * .95, sw * .1, sh * .85, "#fbfaf6", 8); box(sx + sw * .9, fy - sh * .95, sw * .1, sh * .85, "#fbfaf6", 8); // 팔걸이
+    box(sx + sw * .1, fy - sh * .85, sw * .8, sh * .45, "#fefdfb", 6);               // 방석
+    c.strokeStyle = line; c.beginPath(); c.moveTo(sx + sw * .5, fy - sh * .85); c.lineTo(sx + sw * .5, fy - sh * .4); c.stroke();
+    box(sx + sw * .1, fy - sh * .4, sw * .8, sh * .3, "#f6f4ef", 4);
+    box(sx + sw * .14, fy - sh * 1.3, sw * .14, sh * .4, "#fff", 8); box(sx + sw * .72, fy - sh * 1.3, sw * .14, sh * .4, "#fff", 8); // 쿠션
+    [sx + sw * .08, sx + sw * .9].forEach(x => box(x, fy - sh * .1, 6, sh * .1, "#eeebe4"));
+    // 커피 테이블
+    const tx = W * .46, tw = W * .2, ty = fy + (H - fy) * .35; soft(tx + tw / 2, ty + (H - fy) * .3, tw * .55, 8, .16);
+    box(tx, ty, tw, 8, "#fdfcfa", 2); [tx + 8, tx + tw - 14].forEach(x => box(x, ty + 8, 6, (H - fy) * .28, "#f2efe9"));
+    box(tx + tw * .2, ty - 14, tw * .18, 14, "#fff", 2); c.beginPath(); c.ellipse(tx + tw * .7, ty - 6, tw * .1, 6, 0, 0, 6.29); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = line; c.stroke(); // 책·접시
+    // 스탠드 조명 (오른쪽)
+    const lx = W * .92; soft(lx, fy + 3, 26, 6, .2);
+    c.strokeStyle = "#cfcac0"; c.lineWidth = 2; c.beginPath(); c.moveTo(lx, fy); c.lineTo(lx, H * .3); c.stroke(); c.lineWidth = 1;
+    c.beginPath(); c.moveTo(lx - W * .04, H * .3); c.lineTo(lx + W * .04, H * .3); c.lineTo(lx + W * .025, H * .19); c.lineTo(lx - W * .025, H * .19); c.closePath(); c.fillStyle = "#fffdf8"; c.fill(); c.strokeStyle = line; c.stroke();
+    c.beginPath(); c.ellipse(lx, fy, 16, 4, 0, 0, 6.29); c.fillStyle = "#f1eee8"; c.fill(); c.stroke();
+    // 화분 (창 아래)
+    const px = W * .52; soft(px, fy + 2, 22, 5, .18); box(px - 14, fy - 30, 28, 30, "#fbfaf6", 3);
+    c.strokeStyle = "#d2cdc3"; c.lineWidth = 1.5; [[-18, -70], [-4, -84], [12, -74], [20, -56], [-22, -50]].forEach(([dx, dy]) => { c.beginPath(); c.moveTo(px, fy - 30); c.quadraticCurveTo(px + dx * .3, fy - 30 + dy * .6, px + dx, fy - 30 + dy * .55); c.stroke(); c.beginPath(); c.ellipse(px + dx, fy - 30 + dy * .55, 7, 3.5, Math.atan2(dy, dx), 0, 6.29); c.fillStyle = "#fbfaf7"; c.fill(); c.stroke(); });
+    roomCache = oc; roomKey = key; return oc;
+  }
+  function dotAt(ctx, x, y, r, col){
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fillStyle = col; ctx.fill();
+  }
+  function draw(){
+    const { ctx, W, H } = fit(cv);
+    ctx.drawImage(drawRoom(W, H), 0, 0, W, H);
+    const all = []; store.of("dot").forEach(r => (r.pts || []).forEach(p => all.push(p))); pending.forEach(p => all.push(p));
+    const rad = Math.max(3, W / 108), now = performance.now(); // 예전보다 조금 작게 (위치는 그대로)
+    all.slice(-5000).forEach(p => { const [x, y, c, big] = p, pp = pops.find(q => q.p === p), sc = pp ? 1 + .45 * Math.max(0, 1 - (now - pp.t) / 260) : 1; dotAt(ctx, x * W, y * H, (big ? rad * 1.8 : rad) * sc, KCOL[c] || KCOL[0]); });
+    $("#oblitCount").textContent = "지금까지 " + all.length + "개";
+    // 내 점의 색: 내가 붙인 스티커들이 섞인 색
+    const cnt = KCOL.map(() => 0); store.of("dot").forEach(r => { if (r.vid === VID) (r.pts || []).forEach(p => { if (cnt[p[2]] != null) cnt[p[2]]++; }); }); pending.forEach(p => { if (cnt[p[2]] != null) cnt[p[2]]++; });
+    const mc = mixPaint(cnt); mixChip.hidden = !mc; if (mc) { mixChip.style.setProperty("--c", rgba(mc, 1)); }
+  }
+  store.onChange(draw); window.addEventListener("resize", draw);
+  animate(cv, () => { const r = cv.getBoundingClientRect(); pops = pops.filter(q => performance.now() - q.t < 300); if (pops.length || cv._w !== r.width || cv._h !== Math.max(160, r.height)) draw(); });
+}
+
+/* ---------- 3. 김환기: 누르고 있는 동안 번지는 점 ---------- */
+function initWhanki(){
+  const cv = $("#whankiCv"); let hold = null;
+  const BL = ["#173a7a", "#1f4c96", "#2a5fb0", "#3a72c2", "#0f2c63", "#4f86cf"];
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  cv.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") e.preventDefault(); const [x, y] = pos(e); hold = { x, y, s: 0 }; });
+  const end = () => { if (!hold) return; const s = +clamp(hold.s, .1, 1).toFixed(2); store.add("ink", { x: +hold.x.toFixed(4), y: +hold.y.toFixed(4), s }); $("#inkInfo").textContent = "점이 남았습니다. 다시 눌러 더 찍을 수 있어요."; hold = null; };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", () => { hold = null; }); cv.addEventListener("pointerleave", end);
+  cv.addEventListener("contextmenu", e => e.preventDefault());
+  function inkDot(ctx, x, y, s, seed, W, now){
+    const R = rng(Math.floor(seed * 1e6)), cell = clamp(W / 18, 16, 28), rings = 1 + Math.round(s * 5);
+    for (let k = rings; k >= 1; k--) {
+      const sz = cell * (.45 + k * .38 * (.6 + .4 * s)), c = hex2rgb(BL[Math.floor(R() * BL.length)]);
+      ctx.fillStyle = rgba(c, .1 + .05 * (rings - k) / rings); ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+    }
+    const core = cell * .42, c = hex2rgb(BL[Math.floor(R() * BL.length)]);
+    ctx.fillStyle = rgba(mix(c, [10, 25, 60], .4), .95); ctx.fillRect(x - core / 2, y - core / 2, core, core);
+  }
+  animate(cv, (dt, t) => {
+    const { ctx, W, H } = fit(cv);
+    ctx.fillStyle = "#e9e4d6"; ctx.fillRect(0, 0, W, H);
+    store.of("ink").slice(-1500).forEach(r => inkDot(ctx, r.x * W, r.y * H, r.s, hash(r.id), W));
+    if (hold) { hold.s = Math.min(1, hold.s + dt / 2.5); inkDot(ctx, hold.x * W, hold.y * H, hold.s, .5, W); }
+    if (!store.of("ink").length && !hold) { ctx.fillStyle = "#8b867c"; ctx.font = "13px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.fillText("아무 곳이나 누르고 있어 보세요", W / 2, H / 2); }
+  });
+}
+
+
+/* ---------- 4. 사탕 ---------- */
+function initCandy(){
+  const cv = $("#fgtCv"), PILE = 260, R = rng(1991), pos = [];
+  let flying = null;
+  for (let i = 0; i < PILE; i++) { const a = R() * Math.PI, rr = Math.sqrt(R()); pos.push({ a, rr, c: Math.floor(R() * 6), rot: R() * 3.14, h: (1 - rr) * (.6 + .4 * R()) }); }
+  pos.sort((p, q) => p.rr - q.rr);
+  const others = () => { const out = []; store.of("dot").forEach(r => { if (r.vid !== VID) (r.pts || []).forEach(p => out.push(p[2])); }); return out; };
+  $("#candyBtn").onclick = () => {
+    const pool = others(), c = pool.length ? pool[Math.floor(Math.random() * pool.length)] : Math.floor(Math.random() * 6);
+    const total = store.of("candy").length; flying = { i: PILE - 1 - (total % PILE), t: 0, c };
+    store.add("candy", { c }); toast("사탕 하나를 가져갔습니다");
+  };
+  function candy(ctx, x, y, col, rot, s = 1){
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = col;
+    ctx.beginPath(); ctx.ellipse(0, 0, 7, 5, 0, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(-12, -4); ctx.lineTo(-12, 4); ctx.closePath(); ctx.moveTo(7, 0); ctx.lineTo(12, -4); ctx.lineTo(12, 4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.45)"; ctx.beginPath(); ctx.ellipse(-2, -2, 3, 1.5, 0, 0, 6.29); ctx.fill(); ctx.restore();
+  }
+  animate(cv, dt => {
+    const { ctx, W, H } = fit(cv); ctx.fillStyle = "#101010"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#2e2e2e"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(W * .5, 0); ctx.lineTo(W * .5, H * .55); ctx.lineTo(0, H); ctx.moveTo(W * .5, H * .55); ctx.lineTo(W, H); ctx.stroke();
+    const total = store.of("candy").length, left = PILE - (total % PILE), cx = W * .5, cy = H * .55, Rr = Math.min(W * .22, 115);
+    const at = p => [cx + Math.cos(p.a) * p.rr * Rr * 1.5, cy + 8 + Math.sin(p.a) * p.rr * Rr * .62 - p.h * Rr * .8];
+    const order = []; for (let i = 0; i < left; i++) if (!flying || i !== flying.i) order.push(i);
+    order.sort((i, j) => at(pos[i])[1] - at(pos[j])[1]).forEach(i => { const [x, y] = at(pos[i]); candy(ctx, x, y, KCOL[pos[i].c], pos[i].rot); });
+    if (flying) { flying.t += dt * 1.3; const p = pos[flying.i] || pos[0], [x0, y0] = at(p), k = flying.t; candy(ctx, x0 + (24 - x0) * k, y0 + (H + 30 - y0) * k - Math.sin(k * 3.14) * 100, KCOL[flying.c], k * 8, 1 + k); if (k >= 1) flying = null; }
+    const mine = store.of("candy").filter(r => r.vid === VID);
+    const info = $("#candyInfo"); info.textContent = "지금까지 " + total + "개";
+    if (mine.length) { info.append(" · 내가 가져간 사탕 "); mine.slice(-8).forEach(r => { const s = document.createElement("span"); s.className = "dotchip"; s.style.background = KCOL[r.c] || "#999"; info.appendChild(s); }); }
+  });
+}
+
+
+/* ---------- 5. 줄 ---------- */
+function initRope(){
+  const cv = $("#ropeCv"); let A = null, B = null, target = null, tt = 0, tm = 0, trA = [], trB = [], acc = 0;
+  const mineLen = () => { const r = store.of("rope").filter(x => x.vid === VID); return r.length ? r[r.length - 1].len : 2.4; };
+  let len = mineLen(); const sl = $("#ropeLen");
+  const show = () => { sl.value = len; $("#ropeLenV").textContent = (+len).toFixed(1) + " m"; }; show();
+  sl.addEventListener("input", () => { markDone("rope"); len = +sl.value; show(); clearTimeout(tm); tm = setTimeout(() => store.add("rope", { len }), 900); });
+  const set = e => { const r = cv.getBoundingClientRect(); target = { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener("pointermove", set); cv.addEventListener("pointerdown", set);
+  animate(cv, (dt, t) => {
+    const { ctx, W, H } = fit(cv), L = Math.min(W, 600) * .45 * (len / 2.44), MIN = 34;
+    if (!A) { A = { x: W * .35, y: H * .55 }; B = { x: W * .65, y: H * .5, vx: 0, vy: 0 }; }
+    tt += dt; const g = target || { x: W * .5 + Math.cos(tt * .4) * W * .28, y: H * .5 + Math.sin(tt * .7) * H * .25 };
+    A.x += (clamp(g.x, 20, W - 20) - A.x) * Math.min(1, dt * 8); A.y += (clamp(g.y, 20, H - 20) - A.y) * Math.min(1, dt * 8);
+    B.vx += Math.cos(t * .9 + 1) * 30 * dt; B.vy += Math.sin(t * .6) * 30 * dt; B.vx *= .96; B.vy *= .96; B.x += B.vx * dt * 3; B.y += B.vy * dt * 3;
+    let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1;
+    if (d > L) { B.x = A.x + dx / d * L; B.y = A.y + dy / d * L; }
+    if (d < MIN) { B.x = A.x + dx / d * MIN; B.y = A.y + dy / d * MIN; B.vx += dx / d * 20; B.vy += dy / d * 20; }
+    B.x = clamp(B.x, 16, W - 16); B.y = clamp(B.y, 16, H - 16); d = Math.hypot(B.x - A.x, B.y - A.y);
+    ctx.fillStyle = "#101010"; ctx.fillRect(0, 0, W, H);
+    // 함께 지나온 길: 두 사람이 지나간 자리가 옅게 남았다가 사라진다
+    acc += dt; if (acc > .05) { acc = 0; trA.push([A.x, A.y]); trB.push([B.x, B.y]); if (trA.length > 260) { trA.shift(); trB.shift(); } }
+    [[trA, "237,237,234"], [trB, "150,148,142"]].forEach(([tr, c]) => { for (let k = 1; k < tr.length; k++) { ctx.beginPath(); ctx.moveTo(tr[k - 1][0], tr[k - 1][1]); ctx.lineTo(tr[k][0], tr[k][1]); ctx.strokeStyle = `rgba(${c},${.16 * k / tr.length})`; ctx.lineWidth = 1; ctx.stroke(); } });
+    // 두 사람 아래의 옅은 빛
+    ctx.globalCompositeOperation = "lighter";
+    [[A, "237,237,234", .10], [B, "200,195,185", .06]].forEach(([p, c, a]) => { const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 70); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.fillRect(p.x - 70, p.y - 70, 140, 140); });
+    ctx.globalCompositeOperation = "source-over";
+    ropeLine(ctx, A.x, A.y, B.x, B.y, L, "rgba(200,178,138,.25)", 5); ropeLine(ctx, A.x, A.y, B.x, B.y, L, "#c8b28a", 1.6);
+    [[A, "나", "#ededea"], [B, "너", "#6b6a66"]].forEach(([p, n, c]) => { ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, 6.29); ctx.fillStyle = c; ctx.fill(); ctx.fillStyle = "#ededea"; ctx.font = "13px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.fillText(n, p.x, p.y - 18); });
+    $("#ropeInfo").textContent = "둘 사이 " + (d / L * len).toFixed(1) + " m";
+  });
+}
+function ropeLine(ctx, x1, y1, x2, y2, L, col, w){
+  const d = Math.hypot(x2 - x1, y2 - y1), slack = Math.max(0, L - d);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 + slack * .5, x2, y2);
+  ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke();
+}
+
+/* =====================================================================
+   마지막 페이지: 옮은 점들
+   - 점 = 관람객 한 사람 (설문을 남긴 사람)
+   - 색: 2번 스티커 / 박자: 1번 맥박 / 번짐: 3번 점 / 섞인 색: 4번 사탕
+   - 위치: 설문 응답이 비슷한 사람끼리 가깝게 (Gemini 임베딩, 없으면 글자 겹침)
+   - 반응: same(나도 좋아해요) → 줄로 잇고 박자 동조 / new(관심이 생겼어요) → 색이 옮아 옴
+   ===================================================================== */
+function simText(a, b){ // 임베딩이 없을 때: 글자 두 개씩 겹치는 정도
+  const grams = s => { const t = String(s).replace(/\s+/g, ""), g = new Set(); for (let i = 0; i < t.length - 1; i++) g.add(t.slice(i, i + 2)); for (const ch of t) g.add(ch); return g; };
+  const A = grams(a), B = grams(b); let n = 0; A.forEach(x => { if (B.has(x)) n++; }); return n / Math.max(1, Math.sqrt(A.size * B.size));
+}
+function simEmb(a, b){ let d = 0, na = 0, nb = 0; for (let i = 0; i < a.length; i++) { d += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; } return d / (Math.sqrt(na * nb) || 1); }
+
+function initFinal(){
+  const cv = $("#artCv"), tip = $("#artTip"), panel = $("#panel");
+  let spot = null;
+  let nodes = [], byVid = new Map(), edgesSame = [], edgesNew = [], layoutKey = "", lastW = 0, hover = -1, selected = null, flows = [];
+  // ── 공간: 점들은 3차원에 흩어져 있고, 카메라는 내 점 곁에서 사방을 둘러본다
+  const V3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len: a => Math.hypot(a[0], a[1], a[2]) };
+  const cam = { yaw: hash(VID + "yaw") * 6.28, pitch: -.12, wy: 0, wp: 0, D: innerWidth < 900 ? .9 : .7 }, R0 = rng(4242);
+  const stars = Array.from({ length: 320 }, () => { const u = R0() * 2 - 1, th = R0() * 6.283, r = Math.sqrt(1 - u * u); return { d: [r * Math.cos(th), u, r * Math.sin(th)], a: .08 + R0() * .3, s: R0() < .1 ? 1.6 : 1 }; });
+  const fieldOf = vid => (SHARED_FIELD && SHARED_FIELD[vid]) || null; // 앞 관객들이 흔들고 끌어당겨 둔 자리
+  let touched = false, sent = {};
+  function rebuild(W, H){
+    const V = visitors(), list = [...V.values()].filter(v => v.resp).sort((a, b) => a.resp.t - b.resp.t).slice(-150);
+    const reacts = store.of("react");
+    // 레이아웃 키: 사람·임베딩이 바뀔 때만 위치를 다시 계산
+    const key = list.map(v => v.vid + (v.resp.emb ? "e" : "")).join(",");
+    const prev = new Map(nodes.map(n => [n.vid, n]));
+    nodes = list.map(v => {
+      const p = prev.get(v.vid);
+      const base = baseColor(v);
+      return { vid: v.vid, v, base, col: base.slice(), a: p ? p.a : null, p: p ? p.p : null, u: p ? p.u : [0, 0, 0], sx: p ? p.sx : 0, sy: p ? p.sy : 0, vis: false, ph: p ? p.ph : hash(v.vid) * 6.28, jg: .5 + hash(v.vid + "j"),
+        w: 2 * Math.PI * (v.bpm || 60 + Math.round(hash(v.vid + "b") * 30)) / 60, spread: v.spread == null ? .35 : v.spread, rope: v.rope == null ? 2.4 : +v.rope, mine: v.vid === VID };
+    });
+    byVid = new Map(nodes.map((n, i) => [n.vid, i]));
+    // 섞인 색: 사탕(남의 스티커 색) → 관심(남의 점 색)
+    nodes.forEach(n => { n.v.candies.slice(-6).forEach(c => { n.col = mix(n.col, hex2rgb(KCOL[c] || KCOL[0]), .18); }); });
+    edgesSame = []; edgesNew = []; const seen = new Set();
+    reacts.forEach(r => {
+      const a = byVid.get(r.vid), b = byVid.get(r.to); if (a == null || b == null || a === b) return;
+      const k = r.type + a + "-" + b; if (seen.has(k)) return; seen.add(k);
+      if (r.type === "same") edgesSame.push([a, b]); else if (r.type === "new") { edgesNew.push([b, a]); nodes[a].col = mix(nodes[a].col, nodes[b].base, .3); }
+    });
+    if (key !== layoutKey || nodes.some(n => !n.a)) { layout3(); layoutKey = key; }
+    stats();
+  }
+
+  function layout3(){
+    const n = nodes.length; if (!n) return;
+    const S = (i, j) => { const a = nodes[i].v.resp, b = nodes[j].v.resp; return (a.emb && b.emb && a.emb.length === b.emb.length) ? simEmb(a.emb, b.emb) : simText(a.item + " " + a.why, b.item + " " + b.why); };
+    // 각 점의 가장 비슷한 3명과만 끌어당긴다 (3차원)
+    const nbr = nodes.map((_, i) => { const arr = []; for (let j = 0; j < n; j++) if (j !== i) arr.push([j, S(i, j)]); arr.sort((a, b) => b[1] - a[1]); return arr.slice(0, 3); });
+    const P = nodes.map(nd => [hash(nd.vid + "x") - .5, hash(nd.vid + "y") - .5, hash(nd.vid + "z") - .5]);
+    for (let it = 0; it < 260; it++) {
+      const Fo = P.map(() => [0, 0, 0]), cool = 1 - it / 260;
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const d = V3.sub(P[i], P[j]), d2 = V3.dot(d, d) + 1e-4, f = .0016 / d2; for (let k = 0; k < 3; k++) { Fo[i][k] += d[k] * f; Fo[j][k] -= d[k] * f; } }
+      nbr.forEach((list, i) => list.forEach(([j, sim]) => { const d = V3.sub(P[j], P[i]), k2 = .08 * Math.max(.05, sim); for (let k = 0; k < 3; k++) { Fo[i][k] += d[k] * k2; Fo[j][k] -= d[k] * k2 * .5; } }));
+      for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) Fo[i][k] -= P[i][k] * .02; const m = V3.len(Fo[i]), lim = .05 * cool + .002; if (m > lim) Fo[i] = V3.mul(Fo[i], lim / m); P[i] = V3.add(P[i], Fo[i]); }
+    }
+    // 가운데 = 내 점 (없으면 무리의 한가운데), 크기는 평균 거리 1이 되게
+    const mi = nodes.findIndex(nd => nd.mine), c = mi >= 0 ? P[mi] : V3.mul(P.reduce((a, b) => V3.add(a, b), [0, 0, 0]), 1 / n);
+    const rms = Math.sqrt(P.reduce((a, q) => a + V3.dot(V3.sub(q, c), V3.sub(q, c)), 0) / Math.max(1, n - (mi >= 0 ? 1 : 0))) || 1;
+    nodes.forEach((nd, i) => { nd.a = V3.mul(V3.sub(P[i], c), .72 / rms); /* 점들 사이를 조금 좁혀 내 곁에 더 가깝게 */ if (!nd.p) { const o = fieldOf(nd.vid); nd.p = nd.mine ? nd.a.slice() : (o ? V3.add(nd.a, o) : nd.a.slice()); } });
+  }
+  function stats(){
+    $("#statL").textContent = "점 " + nodes.length + " · 같이 좋아함 " + edgesSame.length + " · 옮은 관심 " + edgesNew.length;
+    if (TEACH) {
+      const cnt = (arr, pick) => { const m = new Map(); arr.forEach(e => { const k = pick(e); m.set(k, (m.get(k) || 0) + 1); }); let best = null, bc = 0; m.forEach((c, k) => { if (c > bc) { bc = c; best = k; } }); return best == null ? null : [nodes[best].v.resp.item, bc]; };
+      const s1 = cnt(edgesSame.flat().map(i => [i]), e => e[0]), s2 = cnt(edgesNew, e => e[0]);
+      $("#statR").textContent = (s1 ? "가장 많이 이어진 취향: " + s1[0] + " (" + s1[1] + ")" : "아직 이어진 선이 없습니다") + "\n" + (s2 ? "가장 많이 옮은 관심: " + s2[0] + " (" + s2[1] + ")" : "아직 옮은 관심이 없습니다");
+      return;
+    }
+    $("#statR").textContent = (nodes.some(n => n.v.resp.emb) ? "위치: AI가 판단한 응답의 유사도" : "위치: 응답 글자의 유사도");
+  }
+
+  const beat = p => { const q = ((p / (2 * Math.PI)) % 1 + 1) % 1; return Math.min(1, Math.exp(-Math.pow((q - .08) / .06, 2)) + .55 * Math.exp(-Math.pow((q - .28) / .07, 2))); };
+  const nodeAt = (x, y, skipMine) => { let best = -1, bd = 26, bz = Infinity; nodes.forEach((n, i) => { if (!n.vis || (skipMine && n.mine)) return; const d = Math.hypot(n.sx - x, n.sy - y); if (d < Math.max(bd, n.rad || 0) && (d < bd - 4 || n.z < bz)) { bd = Math.max(8, d); best = i; bz = n.z; } }); return best; };
+  // ── 손: 빈 곳을 끌면 시점이 돌고, 점을 끌면 그 점이 끌려온다. 끌지 않고 누르면 그 사람의 취향
+  let drag = null; const ptrs = new Map(); let pinch0 = 0;
+  const zoomBy = k => { cam.D = clamp(cam.D * k, .35, 2.2); };
+  cv.addEventListener("wheel", e => { e.preventDefault(); zoomBy(Math.exp(e.deltaY * .0012)); }, { passive: false });
+  const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  // 시트에서 모두의 배치가 도착하면, 아직 손대지 않았을 때만 그 배치에서 시작
+  window._fieldArrived = () => { if (touched) return; nodes.forEach(n => { if (n.mine || !n.a) return; const o = fieldOf(n.vid); n.p = o ? V3.add(n.a, o) : n.a.slice(); n.u = [0, 0, 0]; }); };
+  cv.addEventListener("pointerdown", e => { touched = true; ptrs.set(e.pointerId, pt(e));
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); drag = null; return; } // 두 손가락: 확대·축소
+    const [x, y] = pt(e); const i = nodeAt(x, y, true); drag = { x0: x, y0: y, x, y, moved: 0, grab: i >= 0 ? i : -1, t: performance.now(), depth: i >= 0 ? Math.min(nodes[i].z || 1, .9) : 0 }; try { cv.setPointerCapture(e.pointerId); } catch(_){} });
+  cv.addEventListener("pointermove", e => {
+    const [x, y] = pt(e), r = cv.getBoundingClientRect();
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [x, y]);
+    if (ptrs.size === 2 && pinch0) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d > 10) { zoomBy(pinch0 / d); pinch0 = d; } tip.style.opacity = 0; return; }
+    if (drag) {
+      const dx = x - drag.x, dy = y - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = x; drag.y = y;
+      if (drag.grab < 0 && drag.moved > 4) { const k = .0042, lim = 1.1; cam.yaw -= dx * k; cam.pitch = clamp(cam.pitch + dy * k, -1.25, 1.25); cam.wy = clamp(-dx * k * 40, -lim, lim); cam.wp = clamp(dy * k * 40, -lim, lim); }
+      tip.style.opacity = 0; return;
+    }
+    if (e.pointerType !== "mouse") return;
+    hover = nodeAt(x, y);
+    if (hover < 0) { tip.style.opacity = 0; cv.style.cursor = "grab"; return; }
+    cv.style.cursor = nodes[hover].mine ? "pointer" : "grab"; const rs = nodes[hover].v.resp; tip.textContent = ""; const b = document.createElement("b"); b.textContent = rs.item; tip.append(b, rs.why);
+    tip.style.left = Math.min(x + 14, r.width - 250) + "px"; tip.style.top = (y + 14) + "px"; tip.style.opacity = 1;
+  });
+  const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; if (!drag) return; const d = drag; drag = null;
+    if (d.moved < 6) { const [x, y] = pt(e), i = nodeAt(x, y); selected = i >= 0 ? nodes[i].vid : null; renderPanel(); if (TEACH) holdUntil = performance.now() + 20000; } };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", e => { ptrs.delete(e.pointerId); pinch0 = 0; drag = null; });
+  cv.addEventListener("pointerleave", () => { hover = -1; tip.style.opacity = 0; });
+
+  window._leaveFinal = () => saveField();
+  window._enterFinal = () => { LS.set("tp_seenFinal", true); if (giftVid && !TEACH) pendingSpot = giftVid; };
+  let holdUntil = 0;
+  if (TEACH) {
+    setInterval(() => {
+      if (current !== "final" || !nodes.length || performance.now() < holdUntil) return;
+      const pool = nodes.filter(n => n.vid !== selected); const n = (pool.length ? pool : nodes)[Math.floor(Math.random() * (pool.length || nodes.length))];
+      selected = n.vid; spot = { vid: n.vid, t: 0 }; renderPanel();
+    }, 7000);
+  }
+  window._finalNodes = () => nodes.map(n => ({ x: n.sx, y: n.sy, mine: n.mine, vis: n.vis }));
+  let pendingSpot = null;
+  $("#randBtn").onclick = () => {
+    const pool = nodes.filter(n => !n.mine && n.vid !== selected);
+    const pool2 = pool.length ? pool : nodes.filter(n => !n.mine);
+    if (!pool2.length) { toast("아직 다른 관람객의 점이 없습니다"); return; }
+    const n = pool2[Math.floor(Math.random() * pool2.length)];
+    selected = n.vid; spot = { vid: n.vid, t: 0 }; renderPanel();
+    if (innerWidth < 900) document.querySelector("#final .stage").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  /* 휴대폰에서는 점 정보 칸을 작품 화면 안으로 옮겨 겹쳐 보이게, PC에서는 원래 자리 */
+  const panelHome = panel.parentNode, panelNext = panel.nextSibling, stageEl = $("#final .stage");
+  const placePanel = () => {
+    if (TEACH) return; const mob = innerWidth < 900;
+    if (mob && panel.parentNode !== stageEl) stageEl.appendChild(panel);
+    else if (!mob && panel.parentNode === stageEl) panelHome.insertBefore(panel, panelNext);
+  };
+  placePanel(); addEventListener("resize", placePanel);
+  function renderPanel(){
+    panel.textContent = "";
+    const i = selected ? byVid.get(selected) : null;
+    panel.classList.toggle("empty", i == null);
+    if (i != null) { const x = document.createElement("button"); x.className = "px"; x.setAttribute("aria-label", "닫기"); x.textContent = "✕"; x.onclick = () => { selected = null; renderPanel(); }; panel.appendChild(x); }
+    if (i == null) { const p = document.createElement("p"); p.className = "hint"; p.textContent = nodes.length ? "점을 누르거나 ‘누군가의 취향 받아 보기’를 눌러 보세요." : "아직 점이 없습니다. 서문에서 설문을 남기면 첫 점이 됩니다."; panel.appendChild(p); return; }
+    const n = nodes[i], k = document.createElement("div"); k.className = "k"; k.textContent = n.mine && !TEACH ? "당신의 점" : "누군가 좋아하는 것";
+    if (TEACH) { const it = document.createElement("div"); it.className = "item"; it.textContent = n.v.resp.item; const wy = document.createElement("p"); wy.className = "whyt"; wy.textContent = n.v.resp.why; panel.append(k, it, wy); return; }
+    const it = document.createElement("div"); it.className = "item"; it.textContent = n.v.resp.item;
+    const wy = document.createElement("p"); wy.className = "whyt"; wy.textContent = n.v.resp.why;
+    panel.append(k, it, wy);
+    if (n.mine) { const k2 = document.createElement("p"); k2.className = "k"; k2.style.marginTop = "10px"; k2.textContent = "당신이 전시에 남긴 것"; const lg = document.createElement("div"); lg.className = "glog"; fillRecords(lg, n.v); panel.append(k2, lg); return; }
+    const acts = document.createElement("div"); acts.className = "acts";
+    const done = t => store.of("react").some(r => r.vid === VID && r.to === n.vid && r.type === t);
+    [["same", "나도 좋아해요"], ["new", "관심이 생겼어요"]].forEach(([t, label]) => {
+      const b = document.createElement("button"); b.className = "btn" + (t === "new" ? " ghost" : ""); b.textContent = done(t) ? label + " ✓" : label; b.disabled = done(t);
+      b.onclick = () => {
+        if (!me.get()) { toast("서문에서 설문을 먼저 남겨 주세요"); go("intro", true); return; }
+        store.add("react", { to: n.vid, type: t });
+        if (t === "new") flows.push({ a: byVid.get(n.vid), b: byVid.get(VID), t: 0 });
+        toast(t === "same" ? "두 점이 줄로 이어졌습니다" : "그 점의 색이 당신에게 옮아 옵니다"); renderPanel();
+      };
+      acts.appendChild(b);
+    });
+    panel.appendChild(acts);
+  }
+
+  let lastRows = -1, lastH = 0, saveT = 0;
+  store.onChange(() => { lastRows = -1; });
+  // 내가 바꾼 자리만 시트로 보낸다 (점마다 숫자 3개를 덮어쓰기, 기록이 쌓이지 않음)
+  const saveField = beacon => { if (!touched || !SCRIPT_URL) return; const out = {}; let k = 0;
+    nodes.forEach(n => { if (n.mine || !n.p || !n.a || String(n.vid).startsWith("sample")) return; const o = V3.sub(n.p, n.a).map(v => Math.round(v * 100) / 100), prev = sent[n.vid];
+      if (!prev || Math.abs(prev[0] - o[0]) + Math.abs(prev[1] - o[1]) + Math.abs(prev[2] - o[2]) > .04) { out[n.vid] = o; k++; } });
+    if (!k) return; Object.assign(sent, out); Object.assign(SHARED_FIELD, out);
+    const body = JSON.stringify({ kind: "field", o: out, g: GROUP || "" });
+    try { if (beacon && navigator.sendBeacon) navigator.sendBeacon(SCRIPT_URL, new Blob([body], { type: "text/plain" })); else fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }).catch(() => {}); } catch(e) {} };
+  const bgCam = { yaw: cam.yaw + 1.3, pitch: -.1, wy: 0, wp: 0 };
+  function frame(ctx, W, H, dt, t, bg){
+    if (lastRows !== store.rows.length || (!bg && (W !== lastW || H !== lastH))) { rebuild(W, H); lastRows = store.rows.length; if (!bg) { lastW = W; lastH = H; } renderPanel(); }
+    const CAM = bg ? bgCam : cam, DR = bg ? null : drag;
+    if (pendingSpot && byVid.has(pendingSpot)) { selected = pendingSpot; spot = { vid: pendingSpot, t: 0 }; pendingSpot = null; renderPanel(); }
+    // 텅 빈 공간
+    ctx.fillStyle = "#050506"; ctx.fillRect(0, 0, W, H);
+    if (!nodes.length) { ctx.fillStyle = "rgba(236,232,222,.5)"; ctx.font = "14px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.fillText("아직 점이 없습니다", W / 2, H / 2); return; }
+    const mine = nodes.find(n => n.mine), solo = bg || !mine || TEACH; // 입구 배경에서는 무리 바깥에서 천천히 도는 전체 모습
+    // 시점: 손을 떼면 관성으로 조금 더 돌다 멈춘다. 손을 대지 않으면 아주 천천히 돈다
+    if (!DR || DR.grab >= 0) { CAM.yaw += CAM.wy * dt; CAM.pitch = clamp(CAM.pitch + CAM.wp * dt, -1.25, 1.25); CAM.wy *= Math.pow(.12, dt); CAM.wp *= Math.pow(.12, dt); CAM.yaw += dt * (solo ? .05 : .012); }
+    /* 일렁임: 손을 대지 않아도 시점이 숨 쉬듯 아주 조금 흔들린다 (저장되는 각도는 그대로) */
+    const swy = Math.sin(t * .13) * .05 + Math.sin(t * .29) * .02, swp = Math.sin(t * .17 + 1) * .035, YAW = CAM.yaw + swy, PIT = CAM.pitch + swp;
+    const cy = Math.cos(YAW), sy = Math.sin(YAW), cp = Math.cos(PIT), sp = Math.sin(PIT);
+    const f = [cp * sy, sp, cp * cy], rt = [cy, 0, -sy], upv = [-sp * sy, cp, -sp * cy];
+    const D = (bg ? 1.05 : solo ? 1.9 : CAM.D || .7) * (1 + Math.sin(t * .21) * .03), target = solo ? [0, 0, 0] : mine.a, eye = V3.sub(V3.add(target, [0, .06, 0]), V3.mul(f, D));
+    const side = !bg && W >= 1100 && !document.body.classList.contains("teach"), CX = side ? (470 + W - 440) / 2 : W / 2, CY = H * .52, FL = Math.min(W, H) * .62;
+    const proj = q => { const d = V3.sub(q, eye), z = V3.dot(d, f); if (z < .06) return null; return [CX + V3.dot(d, rt) / z * FL, CY - V3.dot(d, upv) / z * FL, z]; };
+    // 먼 별: 시점이 돌 때 공간이 돈다는 것을 알려 주는 아주 옅은 점들
+    stars.forEach(st => { const z = V3.dot(st.d, f); if (z < .05) return; const x = CX + V3.dot(st.d, rt) / z * FL, y = CY - V3.dot(st.d, upv) / z * FL; if (x < 0 || y < 0 || x > W || y > H) return; ctx.fillStyle = `rgba(236,232,222,${st.a * (.6 + .4 * Math.sin(t * (.6 + st.a * 3) + st.d[0] * 40))})`; ctx.fillRect(x, y, st.s, st.s); });
+    // ── 움직임: 시점을 돌리면 점들이 한 박자 늦게 출렁이고, 닻 근처에 머문다 (꼭 제자리로 돌아가지는 않는다)
+    const r0 = .14;
+    nodes.forEach(n => { if (n.mine) { n.p = n.a.slice(); n.u = [0, 0, 0]; return; }
+      const rr = V3.sub(n.p, target), acc = [0, 0, 0];
+      // 회전에 늦게 따라오는 출렁임 (가까운 것과 먼 것이 다르게)
+      const swirl = [CAM.wy * rr[2] - 0, -CAM.wp * (rr[2] * cy + rr[0] * sy) * .6, -CAM.wy * rr[0]]; for (let k = 0; k < 3; k++) acc[k] += swirl[k] * 1.7 * n.jg;
+      // 닻에서 너무 멀어졌을 때만 당긴다
+      const o = V3.sub(n.p, n.a), ol = V3.len(o); if (ol > r0) { const k = .9 * (ol - r0) / ol; for (let q = 0; q < 3; q++) acc[q] -= o[q] * k; }
+      // 표류: 물속처럼 천천히 일렁인다
+      const dr = .032; acc[0] += (Math.sin(t * .31 + n.jg * 9) + .5 * Math.sin(t * .73 + n.jg * 3)) * dr; acc[1] += (Math.cos(t * .27 + n.jg * 7) + .5 * Math.cos(t * .61 + n.jg * 4)) * dr; acc[2] += (Math.sin(t * .23 + n.jg * 5) + .5 * Math.sin(t * .67 + n.jg * 2)) * dr;
+      n.acc = acc; });
+    // 끌어당기기: 잡은 점은 손을 따라 내 쪽으로
+    if (DR && DR.grab >= 0) { const g = nodes[DR.grab]; if (g && !g.mine) { DR.depth = Math.max(.45, DR.depth - dt * .12); const r = cv.getBoundingClientRect(), dx = (DR.x - CX) / FL, dy = -(DR.y - CY) / FL;
+      const tgt = V3.add(eye, V3.mul(V3.add(f, V3.add(V3.mul(rt, dx), V3.mul(upv, dy))), DR.depth)); const d = V3.sub(tgt, g.p); for (let k = 0; k < 3; k++) g.acc[k] += d[k] * 5; } }
+    // 이어진 줄: 너무 늘어나면 서로를 끌고 온다
+    edgesSame.forEach(([a, b]) => { const A = nodes[a], B = nodes[b], d = V3.sub(B.p, A.p), dl = V3.len(d) || 1, rest = V3.len(V3.sub(B.a, A.a)) + .25; if (dl > rest) { const k = 1.1 * (dl - rest) / dl; for (let q = 0; q < 3; q++) { if (!A.mine) A.acc[q] += d[q] * k; if (!B.mine) B.acc[q] -= d[q] * k; } } });
+    nodes.forEach(n => { if (n.mine) return; for (let k = 0; k < 3; k++) { n.u[k] = (n.u[k] + n.acc[k] * dt) * Math.pow(.08, dt); n.p[k] += n.u[k] * dt; } });
+    if (!bg) { saveT += dt; if (saveT > 8) { saveT = 0; saveField(); } }
+    // ── 박자: 이어진 점끼리 서서히 맞춰진다 (메트로놈 동조화와 같은 모형)
+    const K = 2.2, dph = nodes.map(n => n.w);
+    edgesSame.forEach(([a, b]) => { const s2 = Math.sin(nodes[b].ph - nodes[a].ph); dph[a] += K * s2; dph[b] -= K * s2; });
+    nodes.forEach((n, i) => { n.ph += dph[i] * dt; });
+    // ── 화면에 옮기기
+    nodes.forEach(n => { const P = proj(n.p); n.vis = !!P && P[0] > -80 && P[1] > -80 && P[0] < W + 80 && P[1] < H + 80; if (P) { n.sx = P[0]; n.sy = P[1]; n.z = P[2]; n.k = FL / P[2]; } });
+    const cellOf = n => clamp(.06 * n.k, 5, n.mine ? 22 : 38), fogOf = n => clamp(1.3 - n.z * .22, .25, 1);
+    // 줄 (나도 좋아해요)
+    edgesSame.forEach(([a, b]) => { const A = nodes[a], B = nodes[b]; if (!A.vis || !B.vis) return; const L = Math.hypot(A.sx - B.sx, A.sy - B.sy) + (A.rope + B.rope) * (cellOf(A) + cellOf(B)) * .3 + Math.sin(t * .8 + a) * 4; ropeLine(ctx, A.sx, A.sy, B.sx, B.sy, L, `rgba(236,232,222,${.3 * Math.min(fogOf(A), fogOf(B))})`, 1.1); });
+    // 관심이 생겼어요: 색이 흘러온 길
+    edgesNew.forEach(([from, to], k) => { const A = nodes[from], B = nodes[to]; if (!A.vis || !B.vis) return; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.moveTo(A.sx, A.sy); ctx.lineTo(B.sx, B.sy); ctx.strokeStyle = rgba(A.base, .25 * Math.min(fogOf(A), fogOf(B))); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+      const q = ((t * .35 + k * .37) % 1); ctx.beginPath(); ctx.arc(A.sx + (B.sx - A.sx) * q, A.sy + (B.sy - A.sy) * q, 2, 0, 6.29); ctx.fillStyle = rgba(A.base, .9); ctx.fill(); });
+    flows = flows.filter(fl => { fl.t += dt * .7; if (fl.a == null || fl.b == null || fl.t > 1) return false; const A = nodes[fl.a], B = nodes[fl.b]; if (!A.vis || !B.vis) return true; for (let j = 0; j < 8; j++) { const q = clamp(fl.t - j * .02, 0, 1); ctx.beginPath(); ctx.arc(A.sx + (B.sx - A.sx) * q, A.sy + (B.sy - A.sy) * q, 3 - j * .3, 0, 6.29); ctx.fillStyle = rgba(A.base, .9 - j * .1); ctx.fill(); } return true; });
+    // 무작위 추천된 점: 퍼지는 고리
+    if (spot) { const k = byVid.get(spot.vid); spot.t += dt; if (k == null || spot.t > 3) spot = null; else { const n = nodes[k]; if (n.vis) for (let j = 0; j < 3; j++) { const q = ((spot.t * .9 + j / 3) % 1); ctx.beginPath(); ctx.arc(n.sx, n.sy, 10 + q * 70, 0, 6.29); ctx.strokeStyle = `rgba(237,237,234,${.6 * (1 - q)})`; ctx.lineWidth = 1; ctx.stroke(); } } }
+    // 점: 먼 것부터. 김환기식 번짐(네모 둘레) + 맥박 밝기, 멀수록 어둠 속으로
+    nodes.map((n, i) => i).filter(i => nodes[i].vis).sort((a, b) => nodes[b].z - nodes[a].z).forEach(i => { const n = nodes[i], cell = cellOf(n), fog = fogOf(n), b = beat(n.ph), rings = 1 + Math.round(n.spread * 4), sel = n.vid === selected; n.rad = cell * 1.3;
+      ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.arc(n.sx, n.sy, cell * (.7 + n.rope * .55), 0, 6.29); ctx.strokeStyle = rgba(n.col, (.18 + .1 * b) * fog); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+      const ink = mix(n.col, [40, 90, 185], .5);
+      for (let k = rings; k >= 1; k--) { const sz = cell * (.5 + k * .45 * (.6 + .4 * n.spread)) * (1 + .12 * b); ctx.fillStyle = rgba(ink, ((.06 + .1 * b) * (1 - k / (rings + 1)) + .03) * fog); ctx.fillRect(n.sx - sz / 2, n.sy - sz / 2, sz, sz); }
+      const g = ctx.createRadialGradient(n.sx, n.sy, 0, n.sx, n.sy, cell * (1.2 + n.spread)); g.addColorStop(0, rgba(n.col, (.35 + .5 * b) * fog)); g.addColorStop(1, rgba(n.col, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.sx, n.sy, cell * (1.2 + n.spread), 0, 6.29); ctx.fill();
+      const core = cell * .32 * (1 + .25 * b); ctx.fillStyle = rgba(mix(n.col, [255, 255, 255], .35 * b), .95 * fog); ctx.fillRect(n.sx - core / 2, n.sy - core / 2, core, core);
+      if (n.mine || sel || i === hover || (DR && DR.grab === i)) { ctx.strokeStyle = n.mine ? "rgba(255,255,255,.85)" : "rgba(255,255,255,.5)"; ctx.lineWidth = 1; const s2 = cell * 1.3; ctx.strokeRect(n.sx - s2 / 2, n.sy - s2 / 2, s2, s2); }
+      if (n.mine) { ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "11px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.fillText("나", n.sx, n.sy - cell * .9); } });
+    // 공허의 가장자리: 화면 끝으로 갈수록 어둡게
+    const vg = ctx.createRadialGradient(CX, CY, Math.min(W, H) * .25, CX, CY, Math.max(W, H) * .75); vg.addColorStop(0, "rgba(5,5,6,0)"); vg.addColorStop(1, "rgba(5,5,6,.75)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
+  animate(cv, (dt, t) => { const { ctx, W, H } = fit(cv); frame(ctx, W, H, dt, t, false); });
+  window._bgFrame = (ctx, W, H, dt, t) => frame(ctx, W, H, dt, t, true);
+  addEventListener("pagehide", () => saveField(true));
+}
+
+
+
+
+/* ---------- 한 사람이 전시에 남긴 것 (받은 취향 · 마지막 페이지에서 같이 씀) ---------- */
+function fillRecords(log, v){
+  const row = (label, x) => { const d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span"); a.textContent = label; if (typeof x === "string") b.textContent = x; else b.appendChild(x); d.append(a, b); log.appendChild(d); };
+  const none = t => { const s = document.createElement("span"); s.className = "none"; s.textContent = t; return s; };
+  const chips = (list, tail) => { const w = document.createElement("span"); list.forEach(c => { const s = document.createElement("span"); s.className = "dotchip"; s.style.background = KCOL[c] || "#999"; w.appendChild(s); }); w.append(" " + tail); return w; };
+  if (v.bpm) { const w = document.createElement("span"), d = document.createElement("span"); d.className = "beatdot"; d.style.animation = `gbeat ${(60 / v.bpm).toFixed(2)}s infinite`; w.append(d, v.bpm + " BPM"); row("01 맥박", w); } else row("01 맥박", none("남기지 않음"));
+  const total = v.colors.reduce((a, b) => a + b, 0), list = [];
+  v.colors.forEach((n, i) => { for (let k = 0; k < Math.min(n, 12); k++) list.push(i); });
+  row("02 스티커", total ? chips(list, total + "개") : none("붙이지 않음"));
+  row("03 번진 점", v.spread != null ? (v.spread < .34 ? "조금 번진 점" : v.spread < .67 ? "꽤 번진 점" : "넓게 번진 점") : none("남기지 않음"));
+  row("04 사탕", v.candies.length ? chips(v.candies.slice(-12), v.candies.length + "개 가져감") : none("가져가지 않음"));
+  row("05 줄 길이", v.rope != null ? (+v.rope).toFixed(1) + " m" : none("정하지 않음 (기본 2.4 m)"));
+  const got = store.of("react").filter(r => r.to === v.vid);
+  row("받은 반응", "나도 좋아해요 " + got.filter(r => r.type === "same").length + " · 관심이 생겼어요 " + got.filter(r => r.type === "new").length);
+}
+/* ---------- 받은 취향: 전체 결과 전에 무작위 한 명 ---------- */
+let giftVid = null;
+function initGift(){
+  const cv = $("#giftCv"); let lastKey = "";
+  function pick(){
+    const V = visitors(), pool = [...V.values()].filter(v => v.resp && v.vid !== VID);
+    let saved = null; try { saved = sessionStorage.getItem("tp_gift"); } catch(e) {}
+    if (saved && pool.some(v => v.vid === saved)) giftVid = saved;
+    else if (pool.length) { giftVid = pool[Math.floor(Math.random() * pool.length)].vid; try { sessionStorage.setItem("tp_gift", giftVid); } catch(e) {} }
+    else giftVid = null;
+    render();
+  }
+  function row(label, nodeOrText){ const d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span"); a.textContent = label; if (typeof nodeOrText === "string") { b.textContent = nodeOrText; } else b.appendChild(nodeOrText); d.append(a, b); return d; }
+  function none(t){ const s = document.createElement("span"); s.className = "none"; s.textContent = t; return s; }
+  function render(){
+    const log = $("#gLog"), acts = $("#gActs"); log.textContent = ""; acts.textContent = "";
+    const v = giftVid ? visitors().get(giftVid) : null;
+    if (!v) { $("#gWho").textContent = ""; $("#gItem").textContent = "아직 다른 관람객이 없어요"; $("#gWhy").textContent = "당신이 이 전시의 첫 점입니다. 링크를 누군가에게 옮겨 주세요."; return; }
+    $("#gItem").textContent = v.resp.item; $("#gWhy").textContent = v.resp.why;
+    $("#gWho").textContent = v.resp.who ? "이 사람은 요즘 ‘" + v.resp.who + "’에게서 영향을 받고 있대요." : "";
+    fillRecords(log, v);
+    // 반응 버튼
+    const done = t => store.of("react").some(r => r.vid === VID && r.to === v.vid && r.type === t);
+    [["same", "나도 좋아해요"], ["new", "관심이 생겼어요"]].forEach(([t, label]) => {
+      const b = document.createElement("button"); b.className = "btn" + (t === "new" ? " ghost" : ""); b.textContent = done(t) ? label + " ✓" : label; b.disabled = done(t);
+      b.onclick = () => { if (!me.get()) { toast("서문에서 설문을 먼저 남겨 주세요"); go("intro", true); return; } store.add("react", { to: v.vid, type: t }); toast(t === "same" ? "두 점이 줄로 이어집니다" : "그 색이 당신에게 옮아 옵니다"); render(); };
+      acts.appendChild(b);
+    });
+  }
+  $("#giftGo").onclick = () => step(1);
+  store.onChange(() => { const key = store.rows.length; if (key !== lastKey) { lastKey = key; if (store.ready) pick(); } });
+  // 그 사람의 점: 색(스티커) + 섞인 색(사탕) + 번짐(김환기) + 깜빡임(맥박)
+  animate(cv, (dt, t) => {
+    const { ctx, W, H } = fit(cv); ctx.fillStyle = "#070707"; ctx.fillRect(0, 0, W, H);
+    const v = giftVid ? visitors().get(giftVid) : null; if (!v) return;
+    let col = baseColor(v); v.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
+    const spread = v.spread == null ? .35 : v.spread, bpm = v.bpm || 70, q = (t * bpm / 60) % 1;
+    const b = Math.min(1, Math.exp(-Math.pow((q - .08) / .06, 2)) + .55 * Math.exp(-Math.pow((q - .28) / .07, 2)));
+    const cx = W / 2, cy = H / 2, cell = Math.min(W, H) / 7, rings = 1 + Math.round(spread * 4);
+    for (let k = rings; k >= 1; k--) { const sz = cell * (.5 + k * .45 * (.6 + .4 * spread)) * (1 + .12 * b); ctx.fillStyle = rgba(col, (.06 + .12 * b) * (1 - k / (rings + 1)) + .03); ctx.fillRect(cx - sz / 2, cy - sz / 2, sz, sz); }
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, cell * (1.4 + spread)); g.addColorStop(0, rgba(col, .4 + .5 * b)); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, cell * (1.4 + spread), 0, 6.29); ctx.fill();
+    const core = cell * .4 * (1 + .25 * b); ctx.fillStyle = rgba(mix(col, [255, 255, 255], .35 * b), .95); ctx.fillRect(cx - core / 2, cy - core / 2, core, core);
+  });
+}
+
+/* ---------- 나의 동심원 (이미지로 저장해 교실에서 이어 쓰기) · 교실 안내 ---------- */
+function closeOv(){ const o = $("#ov"); if (o) o.classList.remove("on"); }
+function openGuide(){
+  showOv("ovGuide");
+  $("#guideBack").hidden = !me.get();
+  const inp = $("#grpName"); if (!inp.value) inp.value = GROUP; grpUpdate();
+}
+function grpUrl(teach){
+  const name = $("#grpName").value.trim().replace(/[<>"']/g, "").slice(0, 20);
+  let base = ""; try { base = location.origin + location.pathname; } catch(e) {}
+  if (!/^https?:/.test(base)) base = "https://(사이트 주소)/";
+  return name ? base + "?반=" + encodeURIComponent(name) + (teach ? "&교사=1" : "") : "";
+}
+function grpUpdate(){ const u = grpUrl(false); $("#gEx").textContent = u ? decodeURIComponent(u) : "반 이름을 적으면 주소가 여기에 나타납니다."; }
+function initGrp(){
+  $("#grpName").addEventListener("input", grpUpdate);
+  $("#grpCopy").onclick = async () => { const u = grpUrl(false); if (!u) { toast("반 이름을 먼저 적어 주세요"); return; }
+    try { await navigator.clipboard.writeText(decodeURIComponent(u)); toast("주소를 복사했어요. 학생들에게 나눠 주세요"); } catch(e) { prompt("이 주소를 복사해 나눠 주세요", decodeURIComponent(u)); } };
+  $("#grpTeach").onclick = () => { const u = grpUrl(true); if (!u) { toast("반 이름을 먼저 적어 주세요"); return; } window.open(u, "_blank"); };
+}
+function showOv(id){ $("#ov").classList.add("on"); ["ovCircle", "ovGuide", "ovLeaf", "ovNote"].forEach(k => { const el = document.getElementById(k); if (el) el.hidden = k !== id; }); $("#ov").scrollTop = 0; }
+function openNote(){ showOv("ovNote"); }
+function openCircle(){ showOv("ovCircle"); drawCircle(); }
+function openLeaflet(){ showOv("ovLeaf"); drawLeaflet(); }
+function wrapText(ctx, text, maxW){
+  // 띄어쓰기 단위로 줄을 바꾸고, 한 낱말이 너무 길 때만 글자 단위로 자른다. 문장부호로 줄을 시작하지 않는다.
+  const out = []; let line = "";
+  const push = () => { if (line) out.push(line); line = ""; };
+  String(text).split(/(\s+)/).forEach(tok => {
+    if (!tok) return; if (/^\s+$/.test(tok)) { if (line) line += " "; return; }
+    if (ctx.measureText(line + tok).width <= maxW) { line += tok; return; }
+    if (line.trim() && ctx.measureText(tok).width <= maxW) { out.push(line.trimEnd()); line = tok; return; }
+    for (const ch of tok) { if (ctx.measureText(line + ch).width > maxW && line.trim() && !/[.,?!)」』〉’”:·]/.test(ch)) { out.push(line.trimEnd()); line = ch; } else line += ch; }
+  });
+  push(); return out;
+}
+function drawText(ctx, text, x, y, maxW, lh, maxLines){
+  const lines = wrapText(ctx, text, maxW).slice(0, maxLines || 4);
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lh)); return lines.length;
+}
+function drawCircle(){
+  const cv = $("#circleCv"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height, cx = W / 2, cy = 728;
+  const m = me.get(), V = visitors(), mine = V.get(VID), F = "'IBM Plex Sans KR', sans-serif";
+  const nameOf = vid => { const v = V.get(vid); return v && v.resp ? v.resp.item : null; };
+  const reacts = store.of("react"), byMe = reacts.filter(r => r.vid === VID), toMe = reacts.filter(r => r.to === VID);
+  const same = [...new Set(byMe.filter(r => r.type === "same").map(r => nameOf(r.to)).filter(Boolean))];
+  const fresh = [...new Set(byMe.filter(r => r.type === "new").map(r => nameOf(r.to)).filter(Boolean))];
+  const gift = giftVid ? nameOf(giftVid) : null;
+  // 한 번 더 번진 것: 나와 이어진 사람(1단계)과 이어진 사람(2단계)
+  const linked = vid => { const out = new Set(); reacts.forEach(r => { if (r.vid === vid) out.add(r.to); if (r.to === vid) out.add(r.vid); }); return out; };
+  const d1 = linked(VID); d1.delete(VID); const d2 = new Set();
+  d1.forEach(v => linked(v).forEach(w => { if (w !== VID && !d1.has(w)) d2.add(w); }));
+  const far = [...new Set([...d2].map(nameOf).filter(Boolean))];
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#111"; ctx.textAlign = "left"; ctx.font = `700 54px ${F}`; ctx.fillText("나의 동심원", 70, 120);
+  ctx.font = `400 26px ${F}`; ctx.fillStyle = "#666"; ctx.fillText("취향은 옮는다" + (GROUP ? " · " + GROUP : ""), 70, 166);
+  // 가운데 나 → 까닭·영향 → 주고받은 것 → 친구의 친구 → 친구 이름 칸
+  const R = [118, 222, 326, 420, 502];
+  R.forEach((r, i) => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); const last = i === R.length - 1; ctx.strokeStyle = last ? "#aaa" : i === 3 ? "#555" : "#111"; ctx.lineWidth = last ? 2 : 2.5; ctx.setLineDash(last ? [10, 10] : i === 3 ? [4, 6] : []); ctx.stroke(); });
+  ctx.setLineDash([]);
+  let col = baseColor(mine); if (mine) mine.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
+  ctx.fillStyle = rgba(col, .9); ctx.fillRect(cx - 12, cy - 88, 24, 24);
+  ctx.textAlign = "center"; ctx.fillStyle = "#111"; ctx.font = `700 34px ${F}`; ctx.fillText("나", cx, cy - 28);
+  ctx.font = `600 24px ${F}`; drawText(ctx, m ? m.item : "(좋아하는 것)", cx, cy + 10, 200, 30, 3);
+  const mid = i => (R[i - 1] + R[i]) / 2;
+  const band = (i, t) => { ctx.font = `500 18px ${F}`; ctx.fillStyle = "#888"; ctx.fillText(t, cx, cy - mid(i) + 6); };
+  band(1, "좋아하는 까닭 · 영향을 준 사람"); band(2, "주고받은 취향"); band(3, "친구의 친구에게까지 번진 것"); band(4, "같은 것을 좋아하는 친구");
+  const bw = 100; ctx.fillStyle = "#111"; ctx.font = `400 19px ${F}`;
+  drawText(ctx, "왜: " + (m ? m.why : "____"), cx - mid(1), cy - 26, bw, 25, 4);
+  drawText(ctx, "영향: " + (m && m.who ? m.who : "____"), cx + mid(1), cy - 26, bw, 25, 4);
+  const pair = (x, label, val) => { ctx.font = `500 16px ${F}`; ctx.fillStyle = "#888"; ctx.fillText(label, x, cy - 34); ctx.font = `400 19px ${F}`; ctx.fillStyle = "#111"; drawText(ctx, val, x, cy - 6, 90, 25, 3); };
+  pair(cx - mid(2), "나도 좋아한 것", same.length ? same.slice(0, 3).join(", ") : "____");
+  pair(cx + mid(2), "관심이 생긴 것", fresh.length ? fresh.slice(0, 3).join(", ") : "____");
+  ctx.font = `400 19px ${F}`; ctx.fillStyle = "#111";
+  drawText(ctx, "받은 취향: " + (gift || "______"), cx, cy + mid(2) - 10, 260, 25, 1);
+  drawText(ctx, "나에게 반응한 사람 " + new Set(toMe.map(r => r.vid)).size + "명", cx, cy + mid(2) + 20, 260, 25, 1);
+  // 3번째 고리: 친구의 친구가 좋아하는 것 (이름 없이)
+  ctx.font = `400 18px ${F}`; ctx.fillStyle = "#333";
+  const slots = 6, shown = far.slice(0, slots);
+  for (let k = 0; k < slots; k++) {
+    const a = -Math.PI / 2 + (k + 1) * (2 * Math.PI / (slots + 1)), x = cx + Math.cos(a) * mid(3), y = cy + Math.sin(a) * mid(3);
+    let t = shown[k]; if (t) { if (ctx.measureText(t).width > 84) { while (t.length > 1 && ctx.measureText(t + "…").width > 84) t = t.slice(0, -1); t += "…"; } ctx.fillText(t, x, y + 6); }
+    else { ctx.strokeStyle = "#ccc"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x - 34, y + 8); ctx.lineTo(x + 34, y + 8); ctx.stroke(); }
+  }
+  for (let i = 1; i < 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4, x = cx + Math.cos(a) * mid(4), y = cy + Math.sin(a) * mid(4); ctx.strokeStyle = "#bbb"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x - 40, y + 10); ctx.lineTo(x + 40, y + 10); ctx.stroke(); }
+  ctx.font = `500 21px ${F}`; ctx.fillStyle = "#555";
+  ctx.fillText("나와 이어진 사람 " + d1.size + "명 · 그들과 이어진 사람 " + d2.size + "명", cx, cy + R[4] + 44);
+  ctx.textAlign = "left"; ctx.fillStyle = "#999"; ctx.font = `400 20px ${F}`;
+  ctx.fillText("님은 내가 사랑할 뿐 아니라 나를 사랑하나니라. — 한용운, 「군말」", 70, H - 36);
+  try { $("#circleDl").href = cv.toDataURL("image/png"); } catch(e) {}
+  if (!m) toast("서문에서 설문을 남기면 가운데가 채워집니다");
+}
+
+/* ---------- 리플릿 (A4 가로 2면, 3단 접지) : 캔버스로 그려 이미지로 저장 ---------- */
+const LEAF_WORKS = [
+  ["제1전시실", "나만의 것도 아닌", [
+    ["01", "Pulse Room", "라파엘 로사노-헤머, 2006", "손잡이를 잡으면 내 심장이 뛰는 박자대로 전구 하나가 깜빡여요. 다음 사람이 오면 내 불빛은 한 칸 옆으로 밀려나, 다른 사람들의 박동과 함께 방을 채워요.", "전구들이 어떻게 놓여 있는지 보세요. 같은 모양이 어떻게 반복되나요?", "이 빛은 누구의 심장 박동일까요?"],
+    ["02", "The Obliteration Room", "쿠사마 야요이, 2002–", "가구까지 온통 하얀 방에 관람객이 동그란 색 스티커를 붙여요. 점이 쌓이면 누가 어떤 점을 붙였는지 아무도 모르게 돼요.", "처음의 하얀 방과 점으로 덮인 방을 비교해 보세요. 무엇이 달라졌나요?", "이 방은 누가 만들었을까요?"]],
+    "손목에 손가락을 대고 15초 동안 세어 보세요.|내 박동은 15초에 ____번, 옆 친구는 ____번"],
+  ["제2전시실", "너만의 것도 아닌", [
+    ["03", "어디서 무엇이 되어 다시 만나랴", "김환기, 1970", "화가는 뉴욕에서 고향과 친구들을 그리워하며 파란 점을 하나하나 찍었어요. 점마다 진하기와 번진 모양이 달라도, 멀리서 보면 하나의 푸른 그림이 돼요. 제목은 친구였던 김광섭 시인의 시에서 따왔어요.", "점들을 가까이 들여다보세요. 점마다 색의 진하기가 어떻게 다른가요?", "이 점들은 누구일까요?"],
+    ["04", "“Untitled” (Portrait of Ross in L.A.)", "펠릭스 곤잘레스-토레스, 1991", "세상을 떠난 연인 로스를 그리워하며 쌓은 사탕 더미예요. 무게는 건강했던 때의 로스의 몸무게와 같아요. 관람객이 하나씩 가져가면 줄어들고, 미술관은 다시 채워요.", "사탕 더미가 놓인 모서리와 텅 빈 벽을 비교해 보세요. 어떤 느낌이 다른가요?", "사탕을 가져간 뒤, 이 그리움은 누구에게 있을까요?"]],
+    "내가 좋아하게 된 것 중, 다른 사람에게서 옮아 온 것 하나|______________________________"],
+  ["제3전시실", "하나도 둘도 아닌", [
+    ["05", "Art/Life: One Year Performance", "테칭 시에·린다 몬타노, 1983–1984", "두 작가는 1년 동안 2.4m 줄로 허리를 서로 묶고 지냈어요. 밥을 먹을 때도 잠을 잘 때도 함께였지만, 서로 몸이 닿지 않기로 약속했어요.", "두 사람과 그 사이의 줄을 보세요. 두 사람은 얼마나 떨어져 있나요?", "이 1년은 누구의 삶일까요?"],
+    ["06", "옮은 점들", "이 전시를 다녀간 모든 관람객, 지금", "다녀간 사람마다 점 하나가 돼요. 맥박은 깜빡임이, 고른 스티커는 색이 되고, 비슷한 것을 좋아하는 사람끼리 가까이 모여요. 마지막 페이지 앞에서는 누군가의 취향 하나를 선물처럼 받아요.", "‘나’ 표시가 있는 내 점을 찾고, 누구의 색이 섞였는지 보세요.", "내 점에서 온전히 나만의 것은 어느 부분일까요?"]],
+    "친한 친구와 나 사이, 편안한 줄 길이는 ____ m|그 까닭은 ______________________"],
+];
+let qrImg = null, qrFor = "";
+function siteUrl(){ let u = ""; try { const x = new URL(location.href); x.hash = ""; x.searchParams.delete("교사"); x.searchParams.delete("x"); if (/^https?:/.test(x.protocol)) u = x.toString(); } catch(e) {} return u; }
+function loadQR(url, done){
+  if (!url) return done(null);
+  if (qrImg && qrFor === url) return done(qrImg);
+  const make = () => { try { const d = document.createElement("div"); new QRCode(d, { text: url, width: 360, height: 360, correctLevel: QRCode.CorrectLevel.M });
+      setTimeout(() => { const c = d.querySelector("canvas"); qrImg = c; qrFor = url; done(c); }, 60); } catch(e) { done(null); } };
+  if (window.QRCode) return make();
+  const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; sc.onload = make; sc.onerror = () => done(null); document.head.appendChild(sc);
+}
+function drawLeaflet(){
+  const url = siteUrl();
+  const paint = qr => { drawLeafOut(qr, url); drawLeafIn();
+    try { $("#leafDl1").href = $("#leafOut").toDataURL("image/png"); $("#leafDl2").href = $("#leafIn").toDataURL("image/png"); } catch(e) {} };
+  paint(null); loadQR(url, qr => { if (qr) paint(qr); });
+  $("#leafPrint").onclick = () => {
+    const a = $("#leafOut").toDataURL("image/png"), b = $("#leafIn").toDataURL("image/png"), w = window.open("", "_blank");
+    if (!w) { toast("팝업이 막혀 있어요. 이미지로 저장해 인쇄해 주세요"); return; }
+    w.document.write('<!DOCTYPE html><title>취향은 옮는다 리플릿</title><style>@page{size:A4 landscape;margin:0}body{margin:0}img{width:297mm;height:210mm;display:block;page-break-after:always}</style><img src="' + a + '"><img src="' + b + '"><script>onload=()=>setTimeout(()=>print(),300)<\/script>');
+    w.document.close();
+  };
+}
+const LF = "'IBM Plex Sans KR', sans-serif", LM = "'IBM Plex Mono', monospace";
+function lt(ctx, text, x, y, w, size, opt){
+  opt = opt || {}; ctx.font = (opt.weight || 400) + " " + size + "px " + (opt.mono ? LM : LF); ctx.fillStyle = opt.color || "#141414"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  const lh = opt.lh || size * 1.62; let yy = y;
+  String(text).split("\n").forEach(par => { wrapText(ctx, par, w).forEach(l => { ctx.fillText(l, x, yy); yy += lh; }); });
+  return yy;
+}
+function leafBase(ctx){ const W = 2339, H = 1654, P = W / 3; ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#d9d9d6"; ctx.lineWidth = 2; ctx.setLineDash([10, 10]); [P, P * 2].forEach(x => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }); ctx.setLineDash([]); return { W, H, P, M: 76 }; }
+function drawLeafOut(qr, url){
+  const ctx = $("#leafOut").getContext("2d"), { W, H, P, M } = leafBase(ctx), cw = P - M * 2;
+  // ① 관람 안내
+  let x = M, y = M + 20;
+  y = lt(ctx, "관람 안내", x, y, cw, 20, { mono: 1, color: "#8a8a8a" }) + 14;
+  y = lt(ctx, "이렇게 둘러봐요", x, y + 10, cw, 40, { weight: 700 }) + 16;
+  [["QR 코드를 찍어 들어가요.", "카카오톡 안에서 열리면 크롬이나 사파리로 다시 열어요."], ["좋아하는 것 하나를 적어요.", "서문의 설문이에요. 이름은 쓰지 않아요."], ["방마다 하나씩 남겨요.", "박동, 스티커, 점, 사탕, 줄 길이. 남겨야 다음 방이 열려요."], ["누군가의 취향을 받아요.", "마지막 페이지 앞에서, 누구의 것인지 모르는 취향 하나가 옮아 와요."], ["점과 점을 이어요.", "‘나도 좋아해요’, ‘관심이 생겼어요’를 누르면 내 점이 다른 점과 이어져요."], ["나의 동심원을 저장해요.", "마지막 페이지에서 내 취향이 어디까지 번졌는지 볼 수 있어요."]].forEach((st, i) => {
+    lt(ctx, (i + 1) + ".", x, y, 40, 26, { weight: 700 }); let yy = lt(ctx, st[0], x + 42, y, cw - 42, 26, { weight: 700, lh: 40 }); yy = lt(ctx, st[1], x + 42, yy, cw - 42, 25, { lh: 40, color: "#333" }); y = yy + 14; });
+  y = lt(ctx, "화면 오른쪽 위의 ‘쉬운 말’을 켜면 쉬운 설명이, ‘듣기’를 켜면 읽어 주는 소리가, ‘오디오 가이드’ 버튼을 누르면 작품 해설이 나와요. ‘목차’로 지나온 방에 다시 갈 수 있어요.", x, y + 6, cw, 20, { color: "#555", lh: 33 });
+  let ly = H - M - 3 * 70 + 40; ["오늘 새로 관심이 생긴 것:", "그건 누구에게서 옮아 왔나요?", "내 취향은 누구에게 옮아 갔을까요?"].forEach(t => { lt(ctx, t, x, ly + 40, cw, 22, { color: "#555" }); ctx.strokeStyle = "#bbb"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, ly + 54); ctx.lineTo(x + cw, ly + 54); ctx.stroke(); ly += 70; });
+  // ② 해 보기
+  x = P + M; y = M + 20;
+  y = lt(ctx, "해 보기", x, y, cw, 20, { mono: 1, color: "#8a8a8a" }) + 14;
+  y = lt(ctx, "오늘 찾은 조형언어", x, y + 10, cw, 40, { weight: 700 }) + 6;
+  y = lt(ctx, "작품과 화면에서 찾은 것에 표시해 보세요. 어느 작품에서 찾았는지 옆에 번호를 적어도 좋아요.", x, y, cw, 25, { lh: 41 }) + 14;
+  const words = ["점", "선", "면", "반복", "변화", "리듬", "대비", "조화", "균형", "양감", "번짐", "색의 혼합"];
+  words.forEach((w, i) => { const cx = x + (i % 3) * (cw / 3), cy = y + Math.floor(i / 3) * 62; ctx.strokeStyle = "#141414"; ctx.lineWidth = 2.5; ctx.strokeRect(cx, cy, 30, 30); lt(ctx, w, cx + 44, cy + 26, cw / 3 - 50, 26); });
+  y += 4 * 62 + 30;
+  y = lt(ctx, "이 전시는", x, y, cw, 20, { mono: 1, color: "#8a8a8a" }) + 8;
+  y = lt(ctx, "좋아하는 것이 나에게서 친구로, 친구의 친구로, 얼굴 모르는 사람에게까지 동심원처럼 번져 가는 모습을 보여 주는 전시예요. 내가 좋아하는 것이 어디서 왔고 어디까지 번지는지 보면서, 나와 다른 사람이 서로 영향을 주고받는다는 것을 느껴 보세요.", x, y, cw, 25, { lh: 42 }) + 24;
+  y = lt(ctx, "함께 이야기해요", x, y, cw, 20, { mono: 1, color: "#8a8a8a" }) + 8;
+  y = lt(ctx, "친구와 이어진 선은 무엇 때문에 생겼나요?\n아무와도 이어지지 않은 점은 나와 상관없는 점일까요?", x, y, cw, 25, { lh: 42 }) + 18;
+  KCOL.forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 12 + i * 34, y, 11, 0, 6.29); ctx.fill(); });
+  let cy2 = H - M - 230;
+  cy2 = lt(ctx, "라파엘 로사노-헤머 〈Pulse Room〉 2006 · 쿠사마 야요이 〈The Obliteration Room〉 2002– · 김환기 〈어디서 무엇이 되어 다시 만나랴〉 1970 · 펠릭스 곤잘레스-토레스 〈“Untitled” (Portrait of Ross in L.A.)〉 1991 · 테칭 시에·린다 몬타노 〈Art/Life: One Year Performance〉 1983–1984", x, cy2, cw, 19, { color: "#555", lh: 31 }) + 10;
+  lt(ctx, "작품의 저작권은 각 작가와 소장처에 있으며 비영리 교육 목적으로 소개합니다. 웹사이트의 체험은 원작의 재현이 아닙니다.\n기획 이시윤", x, cy2, cw, 19, { color: "#555", lh: 31 });
+  // ③ 표지
+  x = P * 2 + M; y = M + 20;
+  lt(ctx, "온라인 전시", x, y, cw, 20, { mono: 1, color: "#8a8a8a" });
+  y = lt(ctx, "취향은\n옮는다", x, y + 150, cw, 118, { weight: 700, lh: 128 }) + 10;
+  y = lt(ctx, "님은 내가 사랑할 뿐 아니라\n나를 사랑하나니라.", x, y, cw, 27, { lh: 44 });
+  y = lt(ctx, "한용운, 「군말」, 『님의 침묵』, 1926", x, y + 2, cw, 19, { color: "#8a8a8a" }) + 30;
+  y = lt(ctx, "좋아하는 것이 있는 친구 곁에 있으면, 나도 모르게 그게 좋아질 때가 있어요. 그럼 내가 좋아하는 것들은 정말 나만의 것일까요?", x, y, cw, 27, { lh: 46 }) + 24;
+  [["서문", "좋아하는 것 하나 적기"], ["제1전시실", "나만의 것도 아닌 · 01, 02"], ["제2전시실", "너만의 것도 아닌 · 03, 04"], ["제3전시실", "하나도 둘도 아닌 · 05, 06"]].forEach(([a, b]) => {
+    ctx.strokeStyle = "#d9d9d6"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + cw, y); ctx.stroke();
+    lt(ctx, a, x, y + 40, 150, 19, { mono: 1, color: "#8a8a8a" }); lt(ctx, b, x + 160, y + 40, cw - 160, 24, { weight: a === "서문" ? 400 : 700 }); y += 62; });
+  const qs = 230, qy = H - M - qs;
+  ctx.strokeStyle = "#d9d9d6"; ctx.strokeRect(x, qy, qs, qs);
+  if (qr) ctx.drawImage(qr, x + 12, qy + 12, qs - 24, qs - 24); else lt(ctx, "사이트 주소에서\n열면 QR 코드가\n생겨요", x + 30, qy + 90, qs - 40, 18, { color: "#8a8a8a", lh: 30 });
+  let ty = lt(ctx, "휴대폰으로 찍어 들어가요.", x + qs + 26, qy + 70, cw - qs - 26, 23, { weight: 700, lh: 36 });
+  ty = lt(ctx, "크롬이나 사파리로 보세요.", x + qs + 26, ty, cw - qs - 26, 21, { lh: 34, color: "#333" });
+  if (url) lt(ctx, decodeURIComponent(url), x + qs + 26, ty + 10, cw - qs - 26, 16, { mono: 1, color: "#555", lh: 26 });
+}
+function drawLeafIn(){
+  const ctx = $("#leafIn").getContext("2d"), { W, H, P, M } = leafBase(ctx), cw = P - M * 2;
+  LEAF_WORKS.forEach(([room, sub, works, write], k) => {
+    const x = P * k + M; let y = M + 20;
+    lt(ctx, room, x, y, cw, 20, { mono: 1, color: "#8a8a8a" });
+    y = lt(ctx, sub, x, y + 52, cw, 34, { weight: 700 }) - 18;
+    ctx.fillStyle = "#141414"; ctx.fillRect(x, y, cw, 3); y += 46;
+    works.forEach(([no, title, by, body, find, ask]) => {
+      lt(ctx, no, x, y, cw, 20, { mono: 1, color: "#8a8a8a" });
+      y = lt(ctx, title, x, y + 38, cw, 30, { weight: 700, lh: 40 });
+      y = lt(ctx, by, x, y - 4, cw, 19, { color: "#555" }) + 10;
+      y = lt(ctx, body, x, y, cw, 24, { lh: 40 }) + 6;
+      [[find, "찾아보기", "#d9d9d6"], [ask, "생각해 보기", "#141414"]].forEach(([t, lab, bar]) => {
+        const y0 = y; ctx.font = "700 22px " + LF; const lw = ctx.measureText(lab).width + 14;
+        lt(ctx, lab, x + 18, y + 22, lw, 22, { weight: 700 });
+        const lines = wrapText((ctx.font = "400 22px " + LF, ctx), t, cw - 18 - lw); let yy = y + 22;
+        lines.forEach((l, i) => { ctx.fillStyle = "#141414"; ctx.fillText(l, x + 18 + (i === 0 ? lw : 0), yy); yy += 35; });
+        ctx.fillStyle = bar; ctx.fillRect(x, y0, 5, yy - y0 - 10); y = yy + 8; });
+      y += 34;
+    });
+    const [w1, w2] = write.split("|"), bh = 150, by0 = H - M - bh;
+    ctx.strokeStyle = "#141414"; ctx.lineWidth = 2.5; ctx.strokeRect(x, by0, cw, bh);
+    lt(ctx, "적어 보기", x + 24, by0 + 42, cw, 19, { mono: 1, color: "#8a8a8a" });
+    lt(ctx, w1 + "\n" + w2, x + 24, by0 + 84, cw - 48, 22, { lh: 38 });
+  });
+}
+
+/* ---------- 만든 사람의 말: 구글 시트 '후기' 탭의 A열을 그대로 보여 줌 ---------- */
+let noteKey = "";
+function renderNote(list){
+  const box = $("#noteBox"), body = $("#noteBody"); if (!box) return;
+  // 시트에 적은 그대로: 여러 칸이면 줄을 바꿔 잇고, 칸 안의 줄바꿈·빈 줄도 그대로 보여 준다
+  const text = (Array.isArray(list) ? list.join("\n") : String(list || "")).replace(/\r/g, "").trim();
+  if (text === noteKey) return; noteKey = text;
+  body.textContent = text; box.hidden = !text;
+}
+
+/* ---------- 오디오 가이드 (원고는 화면에 보이지 않음) ---------- */
+const GUIDE = {"intro": ["〈취향은 옮는다〉에 오신 것을 환영합니다.", "입구에서 보신 영상은 메트로놈 실험입니다. 한 판 위에 놓인 메트로놈들은 처음에는 제각각 흔들리지만, 판을 타고 전해지는 아주 작은 진동 때문에 서로를 조금씩 끌어당깁니다. 누가 누구를 따라간 것인지는 알 수 없습니다.", "이 전시는 그 메트로놈들처럼, 우리가 서로에게 조금씩 옮아 있다는 이야기입니다. 내가 좋아하는 노래, 자주 가는 곳, 입버릇 하나까지, 그 처음을 따라가 보면 누군가가 있을 때가 많습니다.", "전시는 세 개의 전시실로 되어 있습니다. 첫 번째 전시실에서는 나에게서 나간 것을, 두 번째 전시실에서는 나에게 들어온 것을, 세 번째 전시실에서는 그 사이의 거리를 봅니다.", "방마다 작은 체험이 있고, 남긴 기록은 이름 없이 모여 마지막 작품이 됩니다. 그럼 먼저, 좋아하는 것 하나를 적어 주세요."], "pulse": ["01번, 라파엘 로사노-헤머의 〈Pulse Room〉입니다.", "이 방에는 백열전구 수백 개가 같은 간격으로 매달려 있습니다. 잠깐 방 전체를 한눈에 보세요. 모두 같은 모양인데, 깜빡이는 박자는 하나도 같지 않습니다.", "이 불빛들은 이 방을 다녀간 사람들의 심장박동입니다. 입구의 손잡이를 두 손으로 잡으면, 그 사람의 박동이 바로 앞 전구로 옮겨 가 깜빡이기 시작합니다. 다음 사람이 오면 그 불빛은 한 칸 옆으로 밀려나고, 가장 오래된 박동은 결국 방에서 꺼집니다.", "작가는 우리 몸속 가장 내밀한 전기를 건물 크기로 키우고 싶었다고 말했습니다. 평소에는 나만 느끼는 박동이, 여기서는 모르는 사람들의 박동 사이에서 함께 방을 밝힙니다.", "가까운 전구 하나를 골라 보세요. 이 빛은 누구의 심장박동일까요?"], "oblit": ["02번, 쿠사마 야요이의 〈The Obliteration Room〉입니다.", "이 방은 처음에는 온통 하얀색입니다. 의자도, 식탁도, 벽에 걸린 액자도 모두 하얗게 칠한 평범한 가정집 거실입니다. 관람객은 입구에서 동그란 색 스티커를 받아 방 어디에든 붙입니다.", "사진 속 방을 보세요. 몇 주가 지나면 하얀 방은 셀 수 없이 많은 점으로 뒤덮입니다. 가구의 윤곽도, 벽과 바닥의 경계도 점 아래로 흐려집니다.", "쿠사마는 어릴 때부터 눈앞에 점과 무늬가 번지는 환각을 겪었고, 점으로 자신과 세상을 덮는 일을 ‘자기 소멸’이라고 불렀습니다. 이 방에서는 그 점을 수많은 사람이 함께 찍습니다.", "내가 붙인 점은 붙이는 순간 다른 사람들의 점과 섞여, 다시 찾기 어려워집니다. 그렇다면 이 방은 누가 만들었을까요?"], "whanki": ["03번, 김환기의 〈어디서 무엇이 되어 다시 만나랴〉입니다. 1970년, 뉴욕에서 그린 그림입니다.", "사람 키보다 큰 화면이 작은 푸른 점으로 가득합니다. 먼저 멀리서 보세요. 하나의 푸른 바다나 밤하늘처럼 보입니다. 이제 가까이 다가가 보세요. 점마다 진하기도, 물감이 번진 모양도 조금씩 다릅니다. 화가는 점 하나를 찍고, 그 둘레를 네모로 여러 번 둘러쌌습니다.", "뉴욕에서 홀로 작업하던 김환기는, 점을 찍으며 서울의 친구들과 고향의 하늘과 산을 생각했다고 일기에 적었습니다. 제목은 친구였던 김광섭 시인의 시 「저녁에」의 마지막 구절에서 가져왔습니다. 이 그림은 그해 한국미술대상전에서 대상을 받았습니다.", "한 사람의 화면을, 그가 그리워한 사람들이 가득 채우고 있습니다. 이 점들은 누구일까요?"], "fgt": ["04번, 펠릭스 곤잘레스-토레스의 〈무제, 로스의 초상〉입니다.", "전시장 한쪽 모서리에 알록달록한 포장 사탕이 쌓여 있습니다. 텅 빈 벽과 바닥 사이에서, 사탕 더미만 작은 산처럼 솟아 있습니다.", "사탕 더미의 무게는 약 79킬로그램, 작가의 연인 로스가 건강했을 때의 몸무게입니다. 로스는 1991년, 병으로 세상을 떠났습니다.", "관람객은 사탕을 하나씩 가져갈 수 있습니다. 사람들이 가져갈수록 더미는 줄어들어, 병으로 야위어 가던 몸을 떠올리게 합니다. 하지만 미술관은 사탕을 다시 채워 넣습니다. 줄어들고 다시 차오르기를 끝없이 되풀이하는 것입니다.", "사탕 하나를 입에 넣는 순간, 한 사람의 그리움이 모르는 사람에게로 옮아 옵니다. 이 사탕은, 이 슬픔은 지금 누구에게 있을까요?"], "rope": ["05번, 테칭 시에와 린다 몬타노의 〈아트/라이프: 1년 퍼포먼스〉, 흔히 ‘로프 피스’라고 부르는 작품입니다.", "1983년 7월 4일부터 꼭 1년 동안, 두 작가는 약 2.4미터의 줄로 서로의 허리를 묶고 지냈습니다. 밥을 먹을 때도, 잠을 잘 때도, 밖에 나갈 때도 늘 함께였습니다. 규칙은 하나 더 있었습니다. 1년 동안 서로의 몸에 닿지 않는 것입니다.", "사진 속 두 사람 사이의 줄을 보세요. 한 사람이 움직이면 다른 사람도 따라 움직여야 합니다. 대만에서 온 남성 작가와 미국의 여성 작가, 자란 나라도 성별도 다른 두 사람이 한 줄 위에서 1년 내내 균형을 맞추었습니다.", "두 사람은 늘 묶여 있었지만 하나가 되지 않았고, 떨어져 있었지만 혼자도 아니었습니다. 이 1년은 누구의 삶일까요?"], "final": ["마지막, 06번 〈옮은 점들〉입니다. 이 작품은 이 전시를 다녀간 여러분이 함께 만들었습니다.", "화면의 점 하나는 한 사람입니다. 점의 깜빡임은 첫 번째 방에서 남긴 맥박, 색은 두 번째 방에서 붙인 스티커 색들을 물감처럼 섞어 만든 색, 네모로 번진 둘레는 세 번째 방에서 찍은 점, 섞인 색은 가져간 사탕, 점을 둘러싼 점선은 다섯 번째 방에서 정한 줄 길이에서 왔습니다.", "점의 자리는 처음에 적은 ‘좋아하는 것’으로 정해집니다. 비슷한 것을 좋아하는 사람끼리 가까이 모입니다. ‘나도 좋아해요’를 누르면 두 점이 줄로 이어지고, 입구의 메트로놈처럼 서로의 박자가 조금씩 맞춰집니다. ‘관심이 생겼어요’를 누르면 그 사람의 색이 내 점으로 옮아 옵니다.", "‘나’라고 쓰인 점을 찾아보세요. 그 점에는 누구의 박동과 누구의 색이 섞여 있나요? 당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?"]};
+let agCur = null, agAudio = null;
+function agReset(){ $$(".ag").forEach(b => { b.classList.remove("on"); b.querySelector(".ic").textContent = "▶"; }); agCur = null; if (agAudio) { agAudio.pause(); agAudio = null; } }
+function agPlay(id, btn){
+  const again = agCur === id; ttsStop(); if (again) return;
+  agCur = id; btn.classList.add("on"); btn.querySelector(".ic").textContent = "■";
+  if (AUDIO[id]) { agAudio = new Audio(AUDIO[id]); agAudio.onended = agReset; agAudio.play().catch(() => { toast("소리 파일을 재생하지 못했어요"); agReset(); }); return; }
+  if (!window.speechSynthesis) { toast("이 브라우저에서는 소리를 낼 수 없어요"); agReset(); return; }
+  const parts = GUIDE[id].slice();
+  const next = () => { if (agCur !== id) return; const t = parts.shift(); if (!t) { agReset(); return; }
+    const u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; u.rate = .95; if (koVoice) u.voice = koVoice; u.onend = () => setTimeout(next, 350); u.onerror = () => { if (agCur === id) agReset(); }; speechSynthesis.speak(u); };
+  next();
+}
+document.addEventListener("click", e => { const b = e.target.closest(".ag"); if (!b) return; e.stopPropagation(); agPlay(b.dataset.ag, b); }, true);
+
+/* ---------- 쉬운 말 · 듣기 ---------- */
+const SPK_SEL = ".side .easytext p, .side .about p, .side .why p, .side h2, .side .q, .side .how, #intro .center > h2, #intro .center > p:not(.k), #intro .easytext p, .hall h2, .hall .k, #gift h2, #gift .note, #final .tl h2, #final .tl p, #hero h1, #hero .epi";
+let ttsQueue = [], ttsOn = false, koVoice = null;
+/* 목소리: 저장한 선택 → 자연스러운 음성 순서(Edge Natural, 애플 유나, 구글) → 나머지 */
+const VOICE_RANK = [/natural|online/i, /yuna|유나/i, /google/i, /sunhi|injoon|hyunsu|seoyeon/i];
+function koVoices(){ try { return speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)); } catch(e) { return []; } }
+function rankVoice(v){ const i = VOICE_RANK.findIndex(r => r.test(v.name)); return i < 0 ? 99 : i; }
+function pickVoice(){
+  const list = koVoices().sort((a, b) => rankVoice(a) - rankVoice(b)), saved = LS.get("tp_voice", "");
+  koVoice = list.find(v => v.name === saved) || list[0] || null;
+  const sel = $("#voiceSel"); if (!sel) return;
+  sel.textContent = ""; list.forEach(v => { const o = document.createElement("option"); o.value = v.name; o.textContent = v.name.replace(/Microsoft |Google |\(.*?\)|- Korean.*|Korean|한국의/g, "").trim() || v.name; if (koVoice && v.name === koVoice.name) o.selected = true; sel.appendChild(o); });
+  sel.hidden = list.length < 2;
+}
+function ttsStop(){ ttsQueue = []; if (typeof agReset === "function" && (agCur || agAudio)) agReset(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e) {} $$(".speaking").forEach(el => el.classList.remove("speaking")); }
+function speakables(){ const room = document.getElementById(current); return room ? [...room.querySelectorAll(SPK_SEL)].filter(el => el.offsetParent !== null && el.textContent.trim()) : []; }
+function ttsNext(){
+  $$(".speaking").forEach(el => el.classList.remove("speaking"));
+  const el = ttsQueue.shift(); if (!el) return;
+  el.classList.add("speaking"); el.scrollIntoView({ behavior: "smooth", block: "center" });
+  const u = new SpeechSynthesisUtterance(el.textContent.replace(/\s+/g, " ").trim()); u.lang = "ko-KR"; u.rate = .95; if (koVoice) u.voice = koVoice;
+  u.onend = () => { if (el.classList.contains("speaking")) ttsNext(); }; u.onerror = () => el.classList.remove("speaking");
+  speechSynthesis.speak(u);
+}
+function initModes(){
+  const easyT = $("#easyTog"), ttsT = $("#ttsTog");
+  const setEasy = on => { document.body.classList.toggle("easy", on); easyT.setAttribute("aria-pressed", on); LS.set("tp_easy", on); };
+  const setTts = (on, quiet) => {
+    if (on && !window.speechSynthesis) { toast("이 브라우저에서는 듣기를 쓸 수 없어요"); on = false; }
+    ttsOn = on; document.body.classList.toggle("tts", on); ttsT.setAttribute("aria-pressed", on); LS.set("tp_tts", on);
+    if (!on) ttsStop(); else if (!quiet) toast("듣고 싶은 문단을 누르면 거기서부터 읽어요");
+  };
+  easyT.onclick = () => setEasy(!document.body.classList.contains("easy"));
+  ttsT.onclick = () => setTts(!ttsOn);
+  setEasy(!!LS.get("tp_easy", false)); setTts(!!LS.get("tp_tts", false), true);
+  if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  $("#voiceSel").onchange = e => { LS.set("tp_voice", e.target.value); pickVoice(); ttsStop(); const u = new SpeechSynthesisUtterance("이 목소리로 읽어 드릴게요."); u.lang = "ko-KR"; u.rate = .95; if (koVoice) u.voice = koVoice; speechSynthesis.speak(u); };
+  document.addEventListener("click", e => {
+    if (!ttsOn || e.target.closest("button,a,input,textarea,select,label,summary,canvas,.tog")) return;
+    const list = speakables(), el = e.target.closest(SPK_SEL); if (!el) return; const i = list.indexOf(el); if (i < 0) return;
+    if (el.classList.contains("speaking")) { ttsStop(); return; }
+    ttsStop(); ttsQueue = list.slice(i); ttsNext();
+  });
+  // 눌러 들을 수 있는 문단 표시 (페이지를 열 때마다)
+  const mark = () => $$(SPK_SEL).forEach(el => el.classList.add("spk")); mark();
+}
+
+
+/* ---------- 나를 따라다니는 내 점: 방을 지날 때마다 박동·색·번짐·사탕·줄 길이가 더해진다 ---------- */
+let myLast = "";
+function initMyDot(){
+  const box = $("#myDot"), cv = $("#myDotCv"), ctx = cv.getContext("2d");
+  box.onclick = () => toast("방을 지날 때마다 내 점이 변해요. 마지막 페이지에서 다른 점들 사이에 놓입니다");
+  const sig = v => v ? [v.bpm, v.colors.join(""), v.spread, v.candies.length, v.rope].join("|") : "";
+  store.onChange(() => { const v = visitors().get(VID), k = sig(v); if (myLast && k !== myLast) { box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump"); } myLast = k; });
+  const beatF = q => Math.min(1, Math.exp(-Math.pow((q - .08) / .06, 2)) + .55 * Math.exp(-Math.pow((q - .28) / .07, 2)));
+  (function loop(){
+    const hide = !me.get() || current === "hero" || (current === "intro" && !me.get()) || TEACH;
+    box.hidden = hide; box.classList.toggle("gone", current === "final");
+    if (!hide && current !== "final") {
+      const v = visitors().get(VID), W = 72, H = 72, cx = 36, cy = 36, t = performance.now() / 1000;
+      ctx.clearRect(0, 0, W, H);
+      const hasDot = v && v.colors.some(x => x > 0);
+      let col = v && hasDot ? baseColor(v) : hex2rgb("#bdbab2"); if (v) v.candies.slice(-6).forEach(c => { col = mix(col, hex2rgb(KCOL[c] || KCOL[0]), .18); });
+      const b = v && v.bpm ? beatF((t * v.bpm / 60) % 1) : 0, cell = 12;
+      if (v && v.rope != null) { ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.arc(cx, cy, 10 + v.rope * 5.5, 0, 6.29); ctx.strokeStyle = rgba(col, .45); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); }
+      if (v && v.spread != null) { const ink = mix(col, [40, 90, 185], .5), rings = 1 + Math.round(v.spread * 4); for (let k = rings; k >= 1; k--) { const sz = cell * (.5 + k * .45 * (.6 + .4 * v.spread)) * (1 + .12 * b); ctx.fillStyle = rgba(ink, (.08 + .12 * b) * (1 - k / (rings + 1)) + .05); ctx.fillRect(cx - sz / 2, cy - sz / 2, sz, sz); } }
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, cell * 1.6); g.addColorStop(0, rgba(col, .35 + .5 * b)); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const core = cell * .55 * (1 + .25 * b); ctx.fillStyle = rgba(mix(col, [255, 255, 255], .35 * b), .95); ctx.fillRect(cx - core / 2, cy - core / 2, core, core);
+    }
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* ---------- 시작 ---------- */
+renderMedia(); initSurvey(); initMyDot(); initModes(); initGrp(); $("#tocTog").onclick = openToc; addEventListener("keydown", e => { if (e.key === "Escape") closeToc(); }); if (TEACH) document.body.classList.add("teach"); initPager();
+if (GROUP) { $("#groupTag").textContent = GROUP + "의 판"; $("#top b").textContent = "취향은 옮는다 · " + GROUP; }
+$("#circleBtn").onclick = openCircle;
+initPulse(); initOblit(); initWhanki(); initCandy(); initRope(); initGift(); initFinal();
+/* 휴대폰: 체험 화면을 누를 때 아래 조작 버튼이 화면 밖이면, 버튼까지 보이게 살짝 내려 줌 */
+(function(){
+  const fitStage = st => {
+    if (innerWidth >= 900) return; const room = st.closest(".room"); if (!room) return;
+    const pg = $("#pager"), pgH = pg && !pg.classList.contains("hide") ? pg.getBoundingClientRect().height : 0;
+    const r = st.getBoundingClientRect(), vb = innerHeight - pgH - 6;
+    if (r.bottom > vb + 2) room.scrollBy({ top: r.bottom - vb, behavior: "smooth" });
+  };
+  $$(".room.work .stage").forEach(st => {
+    const cv = st.querySelector("canvas"); if (!cv) return;
+    if (cv.classList.contains("pany")) cv.addEventListener("click", () => fitStage(st));
+    else cv.addEventListener("pointerdown", () => fitStage(st));
+  });
+})();
+store.load();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>취향은 옮는다</title>
+<meta name="description" content="님만 님이 아니라 기룬 것은 다 님이다. — 온라인 전시 〈취향은 옮는다〉">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   ✏️ 여기만 고치면 되는 설정
+   ===================================================================== */
+
+// 1) 구글 Apps Script 웹앱 URL (/exec 로 끝나는 주소). 비워 두면 내 브라우저에만 저장되는 미리보기 모드
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDe66MNWu5YUkvwMLwVc01htnEFajFnCbektqbsfWTgg92N-WbnJCRSS4G6zK0j3p59w/exec";
+
+// 2) 작품 이미지·영상 ('원작 보기'를 누르면 크게 열립니다)
+//    video: 유튜브 주소 / img: "images/파일.jpg" 또는 ["a.jpg","b.jpg"] / credit: 출처 표기
+//    metronome 은 입구 화면 배경으로 흐리게 자동 재생됩니다.
+const MEDIA = {
+  metronome: { video: "https://youtu.be/JWToUATLGzs", credit: "배경 영상: 메트로놈 동조화 실험(32개), 사이타마대학 이케구치 연구실, 2012" },
+  pulse:     { video: "https://youtu.be/sbiqDufLCDY?si=hXvOxjub7rDaliDa", img: "https://design-milk.com/images/2022/09/Rafael_Lozano-Hemmer_Pace_01.jpg", credit: "" },   // 1. Pulse Room
+  oblit:     { video: "", img: ["https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171012_nharth_031.jpg.jpg?itok=ZUMJ7j1_","https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171016_nharth_001.jpg.jpg?itok=NJgwdsEE","https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171130_nharth_091.jpg.jpg?itok=zPS2eo1Y"], credit: "" },   // 2. Obliteration Room
+  whanki:    { video: "", img: ["https://whankimuseum.org/wp-content/uploads/2021/11/20211118_070005.jpg"], credit: "" },   // 3. 김환기
+  fgt:       { video: "", img: "https://static-assets.artlogic.net/w_600,h_450,c_lfill/exhibit-e/5b844b306aa72cea5f8b4567/ab6477bd18fa6effd4af4c38d97b4f3f.jpeg", credit: "" },   // 4. 곤잘레스-토레스
+  rope:      { video: "https://youtube.com/shorts/gK8umdgSTFU?si=yXZr8YY5dmYZHJTl", img: "https://momus.ca/wp-content/uploads/2026/03/Lead_RopePiece_Day326-6.jpeg?ver=1.0.219", credit: "" },   // 5. Art/Life
+};
+
+// 3) 예시 관람객: 아무도 설문하지 않았을 때도 받은 취향·마지막 페이지에 나오는 두 명 (시트에는 저장되지 않음, 지우려면 [] 로)
+//    color: 스티커 색 번호 0 빨강 · 1 노랑 · 2 파랑 · 3 초록 · 4 분홍 · 5 주황
+/* 오디오 가이드 녹음 파일(선택): 넣으면 기계 음성 대신 이 파일을 재생합니다. 예: pulse: "audio/01.mp3" */
+const AUDIO = { intro: "", pulse: "", oblit: "", whanki: "", fgt: "", rope: "", final: "" };
+const SAMPLES = [
+  { item: "편의점 아이스크림", why: "그냥 기분 좋아짐", who: "같이 사는 언니", bpm: 76, color: 4, spread: 0.6, rope: 1.5 },
+  { item: "밤 산책", why: "생각 정리돼서", who: "", bpm: 64, color: 2, spread: 0.3, rope: 3.0 },
+];
+</script>
+<style>
+:root{
+  --bg:#0a0a0a; --fg:#ededea; --fg2:#a7a6a1; --fg3:#6b6a66; --line:#262626; --line2:#3a3a3a; --card:rgba(10,10,10,.86);
+  --sans:"IBM Plex Sans KR", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+  --edge:56px; --gap:26px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+::selection{background:var(--fg);color:var(--bg)}
+p{margin:0 0 10px;word-break:keep-all}
+
+/* 전역 표시 */
+#top{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:30;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--fg2);pointer-events:none;white-space:nowrap;background:var(--card);padding:3px 10px}
+#top b{color:var(--fg);font-weight:500}
+#prog{position:fixed;left:0;top:0;height:1px;background:var(--fg);z-index:31;transition:width .6s ease}
+
+/* 방 */
+.room{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s linear .55s;background:var(--bg);overflow:hidden}
+.room.on{opacity:1;visibility:visible;transition:opacity .55s ease .08s,visibility 0s}
+
+/* ---------- HUD: 가운데 무대 + 네 귀퉁이 ---------- */
+.stage{position:absolute;inset:0;z-index:0}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+/* 누르기만 하는 체험은 위아래로 밀면 페이지가 스크롤되게 */
+.stage canvas.pany{touch-action:pan-y;-webkit-touch-callout:none}
+.c{position:absolute;z-index:2;max-width:360px}
+.c.tl{left:var(--edge);top:46px}
+.c.tr{right:var(--edge);top:46px;text-align:right}
+.c.bl{left:var(--edge);bottom:var(--gap)}
+.c.br{right:var(--edge);bottom:var(--gap);text-align:right}
+.card{background:rgba(10,10,10,.9);padding:14px 16px}
+/* 귀퉁이 눈금 */
+.ticks i{position:absolute;width:14px;height:14px;border-color:var(--fg2);border-style:solid;z-index:1;pointer-events:none}
+.ticks i:nth-child(1){left:calc(var(--edge) - 18px);top:30px;border-width:1px 0 0 1px}
+.ticks i:nth-child(2){right:calc(var(--edge) - 18px);top:30px;border-width:1px 1px 0 0}
+.ticks i:nth-child(3){left:calc(var(--edge) - 18px);bottom:10px;border-width:0 0 1px 1px}
+.ticks i:nth-child(4){right:calc(var(--edge) - 18px);bottom:10px;border-width:0 1px 1px 0}
+.cross{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);z-index:1;pointer-events:none;opacity:.35}
+.cross::before,.cross::after{content:"";position:absolute;background:var(--fg)}
+.cross::before{left:50%;top:0;bottom:0;width:1px}
+.cross::after{top:50%;left:0;right:0;height:1px}
+
+.no{font-family:var(--mono);font-size:clamp(56px,9vw,120px);line-height:.85;font-weight:500;color:transparent;-webkit-text-stroke:1px var(--fg);letter-spacing:-.05em;margin:0 0 8px}
+h2{font-size:clamp(22px,2.6vw,34px);line-height:1.15;margin:0 0 6px;font-weight:700;letter-spacing:-.02em;word-break:keep-all}
+.artist{font-family:var(--mono);font-size:11.5px;color:var(--fg2);margin:0}
+.spec{font-family:var(--mono);font-size:11px;color:var(--fg2);line-height:1.6;text-align:left}
+.spec div{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.spec span:first-child{color:var(--fg3)}
+.k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--fg3);margin:0 0 4px;text-transform:uppercase}
+.about{font-size:13.5px;color:var(--fg2);line-height:1.65}
+.intent{font-size:16.5px;font-weight:600;line-height:1.5;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line2)}
+.how{font-family:var(--mono);font-size:11px;color:var(--fg2);line-height:1.6;margin:0 0 10px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;font-family:var(--mono);font-size:11px;color:var(--fg2)}
+.thumb{display:block;width:200px;margin:0 0 10px auto;border:1px solid var(--line2);background:#141414;cursor:pointer;padding:0;position:relative;text-align:left}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(.3)}
+.thumb .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;font-family:var(--mono);font-size:10px;color:var(--fg3);background:repeating-linear-gradient(135deg,#111 0 8px,#161616 8px 16px)}
+.thumb span.l{display:block;font-family:var(--mono);font-size:10.5px;padding:5px 8px;color:var(--fg);border-top:1px solid var(--line2)}
+.thumb:hover span.l{background:var(--fg);color:var(--bg)}
+
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:.02em;border:1px solid var(--fg);background:var(--fg);color:var(--bg);padding:9px 14px;cursor:pointer;transition:.15s;border-radius:0}
+.btn:hover{background:transparent;color:var(--fg)}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.swatches{display:flex;gap:7px;align-items:center}
+.swatches button{width:22px;height:22px;border-radius:50%;border:0;cursor:pointer;padding:0;outline:1px solid transparent;outline-offset:3px}
+.swatches button.on{outline-color:var(--fg)}
+.dotchip{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:0;margin:0 2px}
+
+/* 원작 보기 */
+#lb{position:fixed;inset:0;z-index:60;background:rgba(5,5,5,.96);display:none;align-items:center;justify-content:center;padding:60px 24px}
+#lb.on{display:flex}
+#lb .box{width:min(1100px,100%);max-height:100%;overflow:auto}
+#lb .frame{position:relative;width:100%;aspect-ratio:16/9;background:#111}
+#lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#lb img{width:100%;display:block}
+#lb .pair{display:grid;grid-template-columns:1fr;gap:6px}
+#lb .cap{font-family:var(--mono);font-size:11px;color:var(--fg2);margin-top:8px}
+#lb .x{position:fixed;top:16px;right:18px;z-index:61}
+#lb .placeholder{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--fg3);border:1px dashed var(--line2)}
+
+/* ---------- 입구 ---------- */
+/* 배경 영상: 입구와 서문에서 끊기지 않고 이어서 재생 */
+#bgLayer{position:fixed;inset:0;z-index:0;transition:opacity .6s ease,visibility 0s linear 0s}
 #bgLayer .revisit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;animation:revisit 26s ease-in-out infinite;mix-blend-mode:screen}
 #bgLayer .revisit[hidden]{display:none}
 @keyframes revisit{0%{opacity:0;transform:scale(1.04)}35%{opacity:.7}65%{opacity:.7}100%{opacity:0;transform:scale(1.16)}}
