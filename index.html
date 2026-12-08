@@ -13,7 +13,6 @@
 /* =====================================================================
    ✏️ 여기만 고치면 되는 설정
    ===================================================================== */
-
 // 1) 구글 Apps Script 웹앱 URL (/exec 로 끝나는 주소). 비워 두면 내 브라우저에만 저장되는 미리보기 모드
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDe66MNWu5YUkvwMLwVc01htnEFajFnCbektqbsfWTgg92N-WbnJCRSS4G6zK0j3p59w/exec";
 
@@ -27,10 +26,13 @@ const MEDIA = {
   whanki:    { video: "", img: ["https://whankimuseum.org/wp-content/uploads/2021/11/20211118_070005.jpg"], credit: "" },   // 3. 김환기
   fgt:       { video: "", img: "https://static-assets.artlogic.net/w_600,h_450,c_lfill/exhibit-e/5b844b306aa72cea5f8b4567/ab6477bd18fa6effd4af4c38d97b4f3f.jpeg", credit: "" },   // 4. 곤잘레스-토레스
   rope:      { video: "https://youtube.com/shorts/gK8umdgSTFU?si=yXZr8YY5dmYZHJTl", img: "https://momus.ca/wp-content/uploads/2026/03/Lead_RopePiece_Day326-6.jpeg?ver=1.0.219", credit: "" },   // 5. Art/Life};
+
 };
 
 // 3) 예시 관람객: 아무도 설문하지 않았을 때도 받은 취향·마지막 페이지에 나오는 두 명 (시트에는 저장되지 않음, 지우려면 [] 로)
 //    color: 스티커 색 번호 0 빨강 · 1 노랑 · 2 파랑 · 3 초록 · 4 분홍 · 5 주황
+/* 오디오 가이드 녹음 파일(선택): 넣으면 기계 음성 대신 이 파일을 재생합니다. 예: pulse: "audio/01.mp3" */
+const AUDIO = { intro: "", pulse: "", oblit: "", whanki: "", fgt: "", rope: "", final: "" };
 const SAMPLES = [
   { item: "편의점 아이스크림", why: "그냥 기분 좋아짐", who: "같이 사는 언니", bpm: 76, color: 4, spread: 0.6, rope: 1.5 },
   { item: "밤 산책", why: "생각 정리돼서", who: "", bpm: 64, color: 2, spread: 0.3, rope: 3.0 },
@@ -340,6 +342,14 @@ body.teach #tools{display:none}
 /* 물결: 누른 자리에서 다음 페이지가 퍼져 나옴 */
 .wave{position:fixed;z-index:44;border:1px solid var(--fg);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:wave .9s ease-out forwards}
 @keyframes wave{from{width:16px;height:16px;opacity:.8}to{width:150vmax;height:150vmax;opacity:0}}
+/* 오디오 가이드 버튼 */
+.ag{display:inline-flex;align-items:center;gap:7px;margin:10px 0 4px;font:500 11.5px var(--mono);letter-spacing:.04em;color:var(--fg);background:transparent;border:1px solid var(--line2);padding:7px 11px;cursor:pointer;transition:.15s}
+.ag:hover{border-color:var(--fg)}
+.ag .ic{font-size:9px}
+.ag.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ag.on .ic{animation:agb 1s infinite}
+@keyframes agb{50%{opacity:.3}}
+#final .tl .ag{margin:8px 0 2px}
 @media (prefers-reduced-motion:reduce){.room{transition:none!important}}
 </style>
 </head>
@@ -366,6 +376,7 @@ body.teach #tools{display:none}
   <div class="scroll"><div class="center">
     <p class="k" style="text-align:center">서문</p>
     <h2>나를 이루는 것들은,<br>정말 나만의 것일까요?</h2>
+    <div style="text-align:center;margin:-6px 0 18px"><button class="ag" data-ag="intro" aria-label="오디오 가이드 00 듣기"><span class="ic">▶</span> 오디오 가이드 00</button></div>
     <div class="easytext"><p>좋아하는 것이 있는 친구 곁에 있으면, 나도 모르게 그게 좋아질 때가 있어요. 취향은 이렇게 사람에서 사람으로 옮아요.</p><p>그럼 내가 좋아하는 것들은 정말 나만의 것일까요? 혹시 누군가에게서 옮아 온 건 아닐까요? 이 전시에서 같이 생각해 봐요.</p><p>먼저 내가 좋아하는 것 하나를 적어 주세요. 적은 내용은 이름 없이 다른 관람객과 나눠요.</p></div>
     <p>무언가를 좋아하는 사람의 모습은 참 멋있습니다. 그런 사람 곁에 있으면 나도 어느새 그것에 마음이 가고, 취향은 그렇게 옮습니다.</p>
     <p>윌리엄 제임스는 내가 ‘내 것’이라 부를 수 있는 모든 것의 합이 곧 나라고 했습니다. 그렇다면 좋아하는 것이 생기는 일은 나의 범위가 넓어지는 일이자, 다른 사람과의 경계가 허물어지는 일일 것입니다. 그리고 부제로 쓴 한용운의 「군말」 구절, “님은 내가 사랑할 뿐 아니라 나를 사랑하나니라”처럼, 이 영향은 한쪽으로만 흐르지도 않습니다.</p>
@@ -395,7 +406,7 @@ body.teach #tools{display:none}
 
 <section class="room work" id="pulse" data-name="Pulse Room">
   <div class="side">
-    <p class="roomtag">제1전시실 · 나만의 것도 아닌</p><div class="no">01</div><h2>Pulse Room</h2><p class="artist">라파엘 로사노-헤머, 2006</p>
+    <p class="roomtag">제1전시실 · 나만의 것도 아닌</p><div class="no">01</div><h2>Pulse Room</h2><p class="artist">라파엘 로사노-헤머, 2006</p><button class="ag" data-ag="pulse" aria-label="오디오 가이드 01 듣기"><span class="ic">▶</span> 오디오 가이드 01</button>
     <div class="media" data-media="pulse"></div>
     <p class="spec1">백열전구, 전압 조절기, 심박 센서, 컴퓨터, 금속 구조물 · 가변 크기 · 몬트리올 현대미술관 등 소장</p>
     <p class="k easytext">쉽게 읽기</p>
@@ -422,7 +433,7 @@ body.teach #tools{display:none}
 <!-- ========== 2 ========== -->
 <section class="room work" id="oblit" data-name="The Obliteration Room">
   <div class="side">
-    <p class="roomtag">제1전시실 · 나만의 것도 아닌</p><div class="no">02</div><h2>The Obliteration Room</h2><p class="artist">쿠사마 야요이, 2002–</p>
+    <p class="roomtag">제1전시실 · 나만의 것도 아닌</p><div class="no">02</div><h2>The Obliteration Room</h2><p class="artist">쿠사마 야요이, 2002–</p><button class="ag" data-ag="oblit" aria-label="오디오 가이드 02 듣기"><span class="ic">▶</span> 오디오 가이드 02</button>
     <div class="media" data-media="oblit"></div>
     <p class="spec1">가구, 흰 페인트, 원형 스티커 · 가변 크기 · 퀸즐랜드 미술관·현대미술관(QAGOMA) 소장</p>
     <p class="k easytext">쉽게 읽기</p>
@@ -456,7 +467,7 @@ body.teach #tools{display:none}
 
 <section class="room work" id="whanki" data-name="어디서 무엇이 되어 다시 만나랴">
   <div class="side">
-    <p class="roomtag">제2전시실 · 너만의 것도 아닌</p><div class="no">03</div><h2>어디서 무엇이 되어 다시 만나랴</h2><p class="artist">김환기, 1970</p>
+    <p class="roomtag">제2전시실 · 너만의 것도 아닌</p><div class="no">03</div><h2>어디서 무엇이 되어 다시 만나랴</h2><p class="artist">김환기, 1970</p><button class="ag" data-ag="whanki" aria-label="오디오 가이드 03 듣기"><span class="ic">▶</span> 오디오 가이드 03</button>
     <div class="media" data-media="whanki"></div>
     <p class="spec1">캔버스에 유채 · 236 × 172 cm · 개인 소장 · 제1회 한국미술대상전 대상</p>
     <p class="k easytext">쉽게 읽기</p>
@@ -483,7 +494,7 @@ body.teach #tools{display:none}
 <!-- ========== 4 ========== -->
 <section class="room work" id="fgt" data-name="Untitled (Portrait of Ross in L.A.)">
   <div class="side">
-    <p class="roomtag">제2전시실 · 너만의 것도 아닌</p><div class="no">04</div><h2>“Untitled” (Portrait of Ross in L.A.)</h2><p class="artist">펠릭스 곤잘레스-토레스, 1991</p>
+    <p class="roomtag">제2전시실 · 너만의 것도 아닌</p><div class="no">04</div><h2>“Untitled” (Portrait of Ross in L.A.)</h2><p class="artist">펠릭스 곤잘레스-토레스, 1991</p><button class="ag" data-ag="fgt" aria-label="오디오 가이드 04 듣기"><span class="ic">▶</span> 오디오 가이드 04</button>
     <div class="media" data-media="fgt"></div>
     <p class="spec1">색색의 포장지로 싼 사탕, 무한 공급 · 이상적 무게 175파운드(약 79kg) · 시카고 미술관 소장</p>
     <p class="k easytext">쉽게 읽기</p>
@@ -517,7 +528,7 @@ body.teach #tools{display:none}
 
 <section class="room work" id="rope" data-name="Art/Life: One Year Performance">
   <div class="side">
-    <p class="roomtag">제3전시실 · 하나도 둘도 아닌</p><div class="no">05</div><h2>Art/Life: One Year Performance 1983–1984</h2><p class="artist">테칭 시에 · 린다 몬타노</p>
+    <p class="roomtag">제3전시실 · 하나도 둘도 아닌</p><div class="no">05</div><h2>Art/Life: One Year Performance 1983–1984</h2><p class="artist">테칭 시에 · 린다 몬타노</p><button class="ag" data-ag="rope" aria-label="오디오 가이드 05 듣기"><span class="ic">▶</span> 오디오 가이드 05</button>
     <div class="media" data-media="rope"></div>
     <p class="spec1">1983년 7월 4일 오후 6시 – 1984년 7월 4일 오후 6시 · 길이 8피트(약 2.4m) 밧줄 · 매일의 사진과 대화 녹음으로 기록 · 흔히 〈Rope Piece〉로 불림</p>
     <p class="k easytext">쉽게 읽기</p>
@@ -570,7 +581,7 @@ body.teach #tools{display:none}
 <section class="room hud" id="final" data-name="옮은 점들">
   <div class="stage"><canvas id="artCv" data-fill></canvas><div class="tip" id="artTip"></div></div>
   <div class="ticks"><i></i><i></i><i></i><i></i></div>
-  <div class="c tl card"><div class="no">06</div><h2>옮은 점들</h2>
+  <div class="c tl card"><div class="no">06</div><h2>옮은 점들</h2><button class="ag" data-ag="final" aria-label="오디오 가이드 06 듣기"><span class="ic">▶</span> 오디오 가이드 06</button>
     <div class="easytext"><p>이 화면의 점 하나하나는 이 전시를 다녀간 사람이에요. 점의 깜빡임은 그 사람의 맥박, 색은 그 사람이 고른 스티커 색이에요.</p><p>비슷한 것을 좋아하는 사람끼리 가까이 모여요. ‘나도 좋아해요’를 누르면 두 점이 줄로 이어지고, ‘관심이 생겼어요’를 누르면 그 사람의 색이 내 점으로 옮아 와요.</p><p class="find"><b>찾아보기</b> ‘나’ 표시가 있는 내 점을 찾아보세요. 내 점에는 누구의 색이 섞여 있나요?</p></div>
     <p class="about" style="margin:6px 0 0">이 화면의 <b><i>점</i></b> 하나는 이 전시를 다녀간 한 사람입니다. 깜빡임의 <b><i>리듬</i></b>은 그 사람의 맥박, 점의 <b><i>색</i></b>은 가장 많이 붙인 스티커, 네모 둘레의 <b><i>번짐</i></b>은 김환기 방에서 찍은 점, 섞인 색은 가져간 사탕, 점 둘레의 점선은 5번 방에서 정한 줄 길이에서 왔습니다.</p>
     <p class="about" style="margin:8px 0 0">같은 것을 좋아하는 점들은 <b><i>선</i></b>으로 이어지고, 서로 다른 리듬이 서서히 맞춰집니다. 관심이 옮은 점에는 다른 사람의 색이 <b><i>혼합</i></b>됩니다. 서로 다른 점들이 <b><i>반복</i></b>과 <b><i>변화</i></b> 속에서 하나의 화면을 이룹니다.</p>
@@ -1378,6 +1389,22 @@ function drawCircle(){
   try { $("#circleDl").href = cv.toDataURL("image/png"); } catch(e) {}
   if (!m) toast("서문에서 설문을 남기면 가운데가 채워집니다");
 }
+/* ---------- 오디오 가이드 (원고는 화면에 보이지 않음) ---------- */
+const GUIDE = {"intro": ["〈취향은 옮는다〉에 오신 것을 환영합니다.", "입구에서 보신 영상은 메트로놈 실험입니다. 한 판 위에 놓인 메트로놈들은 처음에는 제각각 흔들리지만, 판을 타고 전해지는 아주 작은 진동 때문에 서로를 조금씩 끌어당깁니다. 누가 누구를 따라간 것인지는 알 수 없습니다.", "이 전시는 그 메트로놈들처럼, 우리가 서로에게 조금씩 옮아 있다는 이야기입니다. 내가 좋아하는 노래, 자주 가는 곳, 입버릇 하나까지, 그 처음을 따라가 보면 누군가가 있을 때가 많습니다.", "전시는 세 개의 전시실로 되어 있습니다. 첫 번째 전시실에서는 나에게서 나간 것을, 두 번째 전시실에서는 나에게 들어온 것을, 세 번째 전시실에서는 그 사이의 거리를 봅니다.", "방마다 작은 체험이 있고, 남긴 기록은 이름 없이 모여 마지막 작품이 됩니다. 그럼 먼저, 좋아하는 것 하나를 적어 주세요."], "pulse": ["01번, 라파엘 로사노-헤머의 〈Pulse Room〉입니다.", "이 방에는 백열전구 수백 개가 같은 간격으로 매달려 있습니다. 잠깐 방 전체를 한눈에 보세요. 모두 같은 모양인데, 깜빡이는 박자는 하나도 같지 않습니다.", "이 불빛들은 이 방을 다녀간 사람들의 심장박동입니다. 입구의 손잡이를 두 손으로 잡으면, 그 사람의 박동이 바로 앞 전구로 옮겨 가 깜빡이기 시작합니다. 다음 사람이 오면 그 불빛은 한 칸 옆으로 밀려나고, 가장 오래된 박동은 결국 방에서 꺼집니다.", "작가는 우리 몸속 가장 내밀한 전기를 건물 크기로 키우고 싶었다고 말했습니다. 평소에는 나만 느끼는 박동이, 여기서는 모르는 사람들의 박동 사이에서 함께 방을 밝힙니다.", "가까운 전구 하나를 골라 보세요. 이 빛은 누구의 심장박동일까요?"], "oblit": ["02번, 쿠사마 야요이의 〈The Obliteration Room〉입니다.", "이 방은 처음에는 온통 하얀색입니다. 의자도, 식탁도, 벽에 걸린 액자도 모두 하얗게 칠한 평범한 가정집 거실입니다. 관람객은 입구에서 동그란 색 스티커를 받아 방 어디에든 붙입니다.", "사진 속 방을 보세요. 몇 주가 지나면 하얀 방은 셀 수 없이 많은 점으로 뒤덮입니다. 가구의 윤곽도, 벽과 바닥의 경계도 점 아래로 흐려집니다.", "쿠사마는 어릴 때부터 눈앞에 점과 무늬가 번지는 환각을 겪었고, 점으로 자신과 세상을 덮는 일을 ‘자기 소멸’이라고 불렀습니다. 이 방에서는 그 점을 수많은 사람이 함께 찍습니다.", "내가 붙인 점은 붙이는 순간 다른 사람들의 점과 섞여, 다시 찾기 어려워집니다. 그렇다면 이 방은 누가 만들었을까요?"], "whanki": ["03번, 김환기의 〈어디서 무엇이 되어 다시 만나랴〉입니다. 1970년, 뉴욕에서 그린 그림입니다.", "사람 키보다 큰 화면이 작은 푸른 점으로 가득합니다. 먼저 멀리서 보세요. 하나의 푸른 바다나 밤하늘처럼 보입니다. 이제 가까이 다가가 보세요. 점마다 진하기도, 물감이 번진 모양도 조금씩 다릅니다. 화가는 점 하나를 찍고, 그 둘레를 네모로 여러 번 둘러쌌습니다.", "뉴욕에서 홀로 작업하던 김환기는, 점을 찍으며 서울의 친구들과 고향의 하늘과 산을 생각했다고 일기에 적었습니다. 제목은 친구였던 김광섭 시인의 시 「저녁에」의 마지막 구절에서 가져왔습니다. 이 그림은 그해 한국미술대상전에서 대상을 받았습니다.", "한 사람의 화면을, 그가 그리워한 사람들이 가득 채우고 있습니다. 이 점들은 누구일까요?"], "fgt": ["04번, 펠릭스 곤잘레스-토레스의 〈무제, 로스의 초상〉입니다.", "전시장 한쪽 모서리에 알록달록한 포장 사탕이 쌓여 있습니다. 텅 빈 벽과 바닥 사이에서, 사탕 더미만 작은 산처럼 솟아 있습니다.", "사탕 더미의 무게는 약 79킬로그램, 작가의 연인 로스가 건강했을 때의 몸무게입니다. 로스는 1991년, 병으로 세상을 떠났습니다.", "관람객은 사탕을 하나씩 가져갈 수 있습니다. 사람들이 가져갈수록 더미는 줄어들어, 병으로 야위어 가던 몸을 떠올리게 합니다. 하지만 미술관은 사탕을 다시 채워 넣습니다. 줄어들고 다시 차오르기를 끝없이 되풀이하는 것입니다.", "사탕 하나를 입에 넣는 순간, 한 사람의 그리움이 모르는 사람에게로 옮아 옵니다. 이 사탕은, 이 슬픔은 지금 누구에게 있을까요?"], "rope": ["05번, 테칭 시에와 린다 몬타노의 〈아트/라이프: 1년 퍼포먼스〉, 흔히 ‘로프 피스’라고 부르는 작품입니다.", "1983년 7월 4일부터 꼭 1년 동안, 두 작가는 약 2.4미터의 줄로 서로의 허리를 묶고 지냈습니다. 밥을 먹을 때도, 잠을 잘 때도, 밖에 나갈 때도 늘 함께였습니다. 규칙은 하나 더 있었습니다. 1년 동안 서로의 몸에 닿지 않는 것입니다.", "사진 속 두 사람 사이의 줄을 보세요. 한 사람이 움직이면 다른 사람도 따라 움직여야 합니다. 대만에서 온 남성 작가와 미국의 여성 작가, 자란 나라도 성별도 다른 두 사람이 한 줄 위에서 1년 내내 균형을 맞추었습니다.", "두 사람은 늘 묶여 있었지만 하나가 되지 않았고, 떨어져 있었지만 혼자도 아니었습니다. 이 1년은 누구의 삶일까요?"], "final": ["마지막, 06번 〈옮은 점들〉입니다. 이 작품은 이 전시를 다녀간 여러분이 함께 만들었습니다.", "화면의 점 하나는 한 사람입니다. 점의 깜빡임은 첫 번째 방에서 남긴 맥박, 색은 두 번째 방에서 고른 스티커, 네모로 번진 둘레는 세 번째 방에서 찍은 점, 섞인 색은 가져간 사탕, 점을 둘러싼 점선은 다섯 번째 방에서 정한 줄 길이에서 왔습니다.", "점의 자리는 처음에 적은 ‘좋아하는 것’으로 정해집니다. 비슷한 것을 좋아하는 사람끼리 가까이 모입니다. ‘나도 좋아해요’를 누르면 두 점이 줄로 이어지고, 입구의 메트로놈처럼 서로의 박자가 조금씩 맞춰집니다. ‘관심이 생겼어요’를 누르면 그 사람의 색이 내 점으로 옮아 옵니다.", "‘나’라고 쓰인 점을 찾아보세요. 그 점에는 누구의 박동과 누구의 색이 섞여 있나요? 당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?"]};
+let agCur = null, agAudio = null;
+function agReset(){ $$(".ag").forEach(b => { b.classList.remove("on"); b.querySelector(".ic").textContent = "▶"; }); agCur = null; if (agAudio) { agAudio.pause(); agAudio = null; } }
+function agPlay(id, btn){
+  const again = agCur === id; ttsStop(); if (again) return;
+  agCur = id; btn.classList.add("on"); btn.querySelector(".ic").textContent = "■";
+  if (AUDIO[id]) { agAudio = new Audio(AUDIO[id]); agAudio.onended = agReset; agAudio.play().catch(() => { toast("소리 파일을 재생하지 못했어요"); agReset(); }); return; }
+  if (!window.speechSynthesis) { toast("이 브라우저에서는 소리를 낼 수 없어요"); agReset(); return; }
+  const parts = GUIDE[id].slice();
+  const next = () => { if (agCur !== id) return; const t = parts.shift(); if (!t) { agReset(); return; }
+    const u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; u.rate = .95; if (koVoice) u.voice = koVoice; u.onend = () => setTimeout(next, 350); u.onerror = () => { if (agCur === id) agReset(); }; speechSynthesis.speak(u); };
+  next();
+}
+document.addEventListener("click", e => { const b = e.target.closest(".ag"); if (!b) return; e.stopPropagation(); agPlay(b.dataset.ag, b); }, true);
+
 /* ---------- 쉬운 말 · 듣기 ---------- */
 const SPK_SEL = ".side .easytext p, .side .about p, .side .why p, .side h2, .side .q, .side .how, #intro .center > h2, #intro .center > p:not(.k), #intro .easytext p, .hall h2, .hall .k, #gift h2, #gift .note, #final .tl h2, #final .tl p, #hero h1, #hero .epi";
 let ttsQueue = [], ttsOn = false, koVoice = null;
@@ -1392,7 +1419,7 @@ function pickVoice(){
   sel.textContent = ""; list.forEach(v => { const o = document.createElement("option"); o.value = v.name; o.textContent = v.name.replace(/Microsoft |Google |\(.*?\)|- Korean.*|Korean|한국의/g, "").trim() || v.name; if (koVoice && v.name === koVoice.name) o.selected = true; sel.appendChild(o); });
   sel.hidden = list.length < 2;
 }
-function ttsStop(){ ttsQueue = []; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e) {} $$(".speaking").forEach(el => el.classList.remove("speaking")); }
+function ttsStop(){ ttsQueue = []; if (typeof agReset === "function" && (agCur || agAudio)) agReset(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e) {} $$(".speaking").forEach(el => el.classList.remove("speaking")); }
 function speakables(){ const room = document.getElementById(current); return room ? [...room.querySelectorAll(SPK_SEL)].filter(el => el.offsetParent !== null && el.textContent.trim()) : []; }
 function ttsNext(){
   $$(".speaking").forEach(el => el.classList.remove("speaking"));
