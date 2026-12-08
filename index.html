@@ -737,6 +737,7 @@ const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
 /* ---------- 관람객 ID: 모든 기록에 붙어 마지막 페이지에서 한 사람으로 모인다 ---------- */
 /* 반별 판: 주소 뒤에 ?반=이름 을 붙이면 그 반의 기록끼리만 모인다 */
 const TEACH = (() => { try { const q = new URLSearchParams(location.search); return ["1", "true"].includes(q.get("교사") || q.get("t") || ""); } catch(e) { return false; } })();
+let SHARED_FIELD = {}; // 모든 관람객이 흔들고 끌어당겨 둔 자리 (시트의 field 탭)
 const GROUP = (() => { try { const q = new URLSearchParams(location.search); return (q.get("반") || q.get("g") || "").trim().slice(0, 20).replace(/[<>"']/g, ""); } catch(e) { return ""; } })();
 let VID = LS.get("tp_vid", null); if (!VID) { VID = uid(); LS.set("tp_vid", VID); }
 
@@ -749,8 +750,8 @@ const store = {
     const mine = r => (r.g || "") === GROUP;
     if (!SCRIPT_URL) { this.rows = sampleRows().concat(LS.get("tp_local_rows", []).filter(mine)); this.restoreMe(); this.ready = true; this.emit(); return; }
     try {
-      const j = await (await fetch(SCRIPT_URL + "?t=" + Date.now())).json();
-      renderNote(j.note);
+      const j = await (await fetch(SCRIPT_URL + "?t=" + Date.now() + (GROUP ? "&g=" + encodeURIComponent(GROUP) : ""))).json();
+      renderNote(j.note); if (j.field && typeof j.field === "object") { SHARED_FIELD = j.field; if (window._fieldArrived) window._fieldArrived(); }
       const pending = LS.get("tp_pending", []), ids = new Set((j.rows || []).map(x => x.id));
       this.rows = sampleRows().concat((j.rows || []).concat(pending.filter(p => !ids.has(p.id))).filter(mine));
       LS.set("tp_pending", pending.filter(p => !ids.has(p.id) && Date.now() - p.t < 6e5));
@@ -870,7 +871,7 @@ store.onChange(() => { if (me.get()) markDone("intro"); store.rows.forEach(r => 
 const sections = $$(".room"), ORDER = sections.map(s => s.id); let current = null;
 function go(id, push){
   if (!ORDER.includes(id)) id = ORDER[0];
-  ttsStop();
+  ttsStop(); if (current === "final" && id !== "final" && window._leaveFinal) window._leaveFinal();
   const lim = firstLocked(); if (ORDER.indexOf(id) > lim) id = ORDER[lim]; // 아직 열리지 않은 방으로는 못 감
   if (current === id) return;
   const sec = document.getElementById(id), first = current === null;
@@ -1254,7 +1255,8 @@ function initFinal(){
   const V3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len: a => Math.hypot(a[0], a[1], a[2]) };
   const cam = { yaw: hash(VID + "yaw") * 6.28, pitch: -.12, wy: 0, wp: 0 }, R0 = rng(4242);
   const stars = Array.from({ length: 320 }, () => { const u = R0() * 2 - 1, th = R0() * 6.283, r = Math.sqrt(1 - u * u); return { d: [r * Math.cos(th), u, r * Math.sin(th)], a: .08 + R0() * .3, s: R0() < .1 ? 1.6 : 1 }; });
-  const field = LS.get("tp_field", {}); // 앞서 흔들고 끌어당긴 자리 (지금은 이 브라우저에만. 나중에 모두와 공유)
+  const fieldOf = vid => (SHARED_FIELD && SHARED_FIELD[vid]) || null; // 앞 관객들이 흔들고 끌어당겨 둔 자리
+  let touched = false, sent = {};
   function rebuild(W, H){
     const V = visitors(), list = [...V.values()].filter(v => v.resp).sort((a, b) => a.resp.t - b.resp.t).slice(-150);
     const reacts = store.of("react");
@@ -1295,7 +1297,7 @@ function initFinal(){
     // 가운데 = 내 점 (없으면 무리의 한가운데), 크기는 평균 거리 1이 되게
     const mi = nodes.findIndex(nd => nd.mine), c = mi >= 0 ? P[mi] : V3.mul(P.reduce((a, b) => V3.add(a, b), [0, 0, 0]), 1 / n);
     const rms = Math.sqrt(P.reduce((a, q) => a + V3.dot(V3.sub(q, c), V3.sub(q, c)), 0) / Math.max(1, n - (mi >= 0 ? 1 : 0))) || 1;
-    nodes.forEach((nd, i) => { nd.a = V3.mul(V3.sub(P[i], c), 1.1 / rms); if (!nd.p) { const o = field[nd.vid]; nd.p = nd.mine ? nd.a.slice() : (o ? V3.add(nd.a, o) : nd.a.slice()); } });
+    nodes.forEach((nd, i) => { nd.a = V3.mul(V3.sub(P[i], c), 1.1 / rms); if (!nd.p) { const o = fieldOf(nd.vid); nd.p = nd.mine ? nd.a.slice() : (o ? V3.add(nd.a, o) : nd.a.slice()); } });
   }
   function stats(){
     $("#statL").textContent = "점 " + nodes.length + " · 같이 좋아함 " + edgesSame.length + " · 옮은 관심 " + edgesNew.length;
@@ -1313,7 +1315,9 @@ function initFinal(){
   // ── 손: 빈 곳을 끌면 시점이 돌고, 점을 끌면 그 점이 끌려온다. 끌지 않고 누르면 그 사람의 취향
   let drag = null;
   const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  cv.addEventListener("pointerdown", e => { const [x, y] = pt(e); const i = nodeAt(x, y, true); drag = { x0: x, y0: y, x, y, moved: 0, grab: i >= 0 ? i : -1, t: performance.now(), depth: i >= 0 ? Math.min(nodes[i].z || 1, .9) : 0 }; try { cv.setPointerCapture(e.pointerId); } catch(_){} });
+  // 시트에서 모두의 배치가 도착하면, 아직 손대지 않았을 때만 그 배치에서 시작
+  window._fieldArrived = () => { if (touched) return; nodes.forEach(n => { if (n.mine || !n.a) return; const o = fieldOf(n.vid); n.p = o ? V3.add(n.a, o) : n.a.slice(); n.u = [0, 0, 0]; }); };
+  cv.addEventListener("pointerdown", e => { touched = true; const [x, y] = pt(e); const i = nodeAt(x, y, true); drag = { x0: x, y0: y, x, y, moved: 0, grab: i >= 0 ? i : -1, t: performance.now(), depth: i >= 0 ? Math.min(nodes[i].z || 1, .9) : 0 }; try { cv.setPointerCapture(e.pointerId); } catch(_){} });
   cv.addEventListener("pointermove", e => {
     const [x, y] = pt(e), r = cv.getBoundingClientRect();
     if (drag) {
@@ -1332,6 +1336,7 @@ function initFinal(){
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", () => { drag = null; });
   cv.addEventListener("pointerleave", () => { hover = -1; tip.style.opacity = 0; });
 
+  window._leaveFinal = () => saveField();
   window._enterFinal = () => { if (giftVid && !TEACH) pendingSpot = giftVid; };
   let holdUntil = 0;
   if (TEACH) {
@@ -1378,7 +1383,13 @@ function initFinal(){
 
   let lastRows = -1, lastH = 0, saveT = 0;
   store.onChange(() => { lastRows = -1; });
-  const saveField = () => { const out = {}; nodes.forEach(n => { if (!n.mine && n.p && n.a) { const o = V3.sub(n.p, n.a); if (V3.len(o) > .01) out[n.vid] = o.map(v => Math.round(v * 1000) / 1000); } }); LS.set("tp_field", out); };
+  // 내가 바꾼 자리만 시트로 보낸다 (점마다 숫자 3개를 덮어쓰기, 기록이 쌓이지 않음)
+  const saveField = beacon => { if (!touched || !SCRIPT_URL) return; const out = {}; let k = 0;
+    nodes.forEach(n => { if (n.mine || !n.p || !n.a || String(n.vid).startsWith("sample")) return; const o = V3.sub(n.p, n.a).map(v => Math.round(v * 100) / 100), prev = sent[n.vid];
+      if (!prev || Math.abs(prev[0] - o[0]) + Math.abs(prev[1] - o[1]) + Math.abs(prev[2] - o[2]) > .04) { out[n.vid] = o; k++; } });
+    if (!k) return; Object.assign(sent, out); Object.assign(SHARED_FIELD, out);
+    const body = JSON.stringify({ kind: "field", o: out, g: GROUP || "" });
+    try { if (beacon && navigator.sendBeacon) navigator.sendBeacon(SCRIPT_URL, new Blob([body], { type: "text/plain" })); else fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }).catch(() => {}); } catch(e) {} };
   animate(cv, (dt, t) => {
     const { ctx, W, H } = fit(cv);
     if (lastRows !== store.rows.length || W !== lastW || H !== lastH) { rebuild(W, H); lastRows = store.rows.length; lastW = W; lastH = H; renderPanel(); }
@@ -1401,19 +1412,19 @@ function initFinal(){
     nodes.forEach(n => { if (n.mine) { n.p = n.a.slice(); n.u = [0, 0, 0]; return; }
       const rr = V3.sub(n.p, target), acc = [0, 0, 0];
       // 회전에 늦게 따라오는 출렁임 (가까운 것과 먼 것이 다르게)
-      const swirl = [cam.wy * rr[2] - 0, -cam.wp * (rr[2] * cy + rr[0] * sy) * .6, -cam.wy * rr[0]]; for (let k = 0; k < 3; k++) acc[k] += swirl[k] * 2.2 * n.jg;
+      const swirl = [cam.wy * rr[2] - 0, -cam.wp * (rr[2] * cy + rr[0] * sy) * .6, -cam.wy * rr[0]]; for (let k = 0; k < 3; k++) acc[k] += swirl[k] * .9 * n.jg;
       // 닻에서 너무 멀어졌을 때만 당긴다
-      const o = V3.sub(n.p, n.a), ol = V3.len(o); if (ol > r0) { const k = 1.6 * (ol - r0) / ol; for (let q = 0; q < 3; q++) acc[q] -= o[q] * k; }
+      const o = V3.sub(n.p, n.a), ol = V3.len(o); if (ol > r0) { const k = .9 * (ol - r0) / ol; for (let q = 0; q < 3; q++) acc[q] -= o[q] * k; }
       // 아주 작은 표류
       acc[0] += Math.sin(t * .31 + n.jg * 9) * .01; acc[1] += Math.cos(t * .27 + n.jg * 7) * .01; acc[2] += Math.sin(t * .23 + n.jg * 5) * .01;
       n.acc = acc; });
     // 끌어당기기: 잡은 점은 손을 따라 내 쪽으로
-    if (drag && drag.grab >= 0) { const g = nodes[drag.grab]; if (g && !g.mine) { drag.depth = Math.max(.35, drag.depth - dt * .35); const r = cv.getBoundingClientRect(), dx = (drag.x - CX) / FL, dy = -(drag.y - CY) / FL;
-      const tgt = V3.add(eye, V3.mul(V3.add(f, V3.add(V3.mul(rt, dx), V3.mul(upv, dy))), drag.depth)); const d = V3.sub(tgt, g.p); for (let k = 0; k < 3; k++) g.acc[k] += d[k] * 30; } }
+    if (drag && drag.grab >= 0) { const g = nodes[drag.grab]; if (g && !g.mine) { drag.depth = Math.max(.45, drag.depth - dt * .12); const r = cv.getBoundingClientRect(), dx = (drag.x - CX) / FL, dy = -(drag.y - CY) / FL;
+      const tgt = V3.add(eye, V3.mul(V3.add(f, V3.add(V3.mul(rt, dx), V3.mul(upv, dy))), drag.depth)); const d = V3.sub(tgt, g.p); for (let k = 0; k < 3; k++) g.acc[k] += d[k] * 5; } }
     // 이어진 줄: 너무 늘어나면 서로를 끌고 온다
-    edgesSame.forEach(([a, b]) => { const A = nodes[a], B = nodes[b], d = V3.sub(B.p, A.p), dl = V3.len(d) || 1, rest = V3.len(V3.sub(B.a, A.a)) + .25; if (dl > rest) { const k = 2.5 * (dl - rest) / dl; for (let q = 0; q < 3; q++) { if (!A.mine) A.acc[q] += d[q] * k; if (!B.mine) B.acc[q] -= d[q] * k; } } });
-    nodes.forEach(n => { if (n.mine) return; for (let k = 0; k < 3; k++) { n.u[k] = (n.u[k] + n.acc[k] * dt) * Math.pow(.18, dt); n.p[k] += n.u[k] * dt; } });
-    saveT += dt; if (saveT > 3) { saveT = 0; saveField(); }
+    edgesSame.forEach(([a, b]) => { const A = nodes[a], B = nodes[b], d = V3.sub(B.p, A.p), dl = V3.len(d) || 1, rest = V3.len(V3.sub(B.a, A.a)) + .25; if (dl > rest) { const k = 1.1 * (dl - rest) / dl; for (let q = 0; q < 3; q++) { if (!A.mine) A.acc[q] += d[q] * k; if (!B.mine) B.acc[q] -= d[q] * k; } } });
+    nodes.forEach(n => { if (n.mine) return; for (let k = 0; k < 3; k++) { n.u[k] = (n.u[k] + n.acc[k] * dt) * Math.pow(.08, dt); n.p[k] += n.u[k] * dt; } });
+    saveT += dt; if (saveT > 8) { saveT = 0; saveField(); }
     // ── 박자: 이어진 점끼리 서서히 맞춰진다 (메트로놈 동조화와 같은 모형)
     const K = 2.2, dph = nodes.map(n => n.w);
     edgesSame.forEach(([a, b]) => { const s2 = Math.sin(nodes[b].ph - nodes[a].ph); dph[a] += K * s2; dph[b] -= K * s2; });
@@ -1442,7 +1453,7 @@ function initFinal(){
     // 공허의 가장자리: 화면 끝으로 갈수록 어둡게
     const vg = ctx.createRadialGradient(CX, CY, Math.min(W, H) * .25, CX, CY, Math.max(W, H) * .75); vg.addColorStop(0, "rgba(5,5,6,0)"); vg.addColorStop(1, "rgba(5,5,6,.75)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   });
-  addEventListener("pagehide", saveField);
+  addEventListener("pagehide", () => saveField(true));
 }
 
 
