@@ -359,7 +359,9 @@ body.teach #tools{display:none}
 #final .tl .ag{margin:8px 0 2px}
 /* 옮은 점들 (데스크톱): 왼쪽 설명 / 오른쪽 통계·추천·버튼을 한 줄씩 쌓아 겹치지 않게 */
 .rcol{display:contents}
-.notebody{max-height:38vh;overflow-y:auto;white-space:pre-line;font-family:var(--sans);font-size:12.5px;line-height:1.75;color:var(--fg2);text-align:left}
+.notebody{white-space:pre-line;font-family:var(--sans);font-size:16px;line-height:1.9;color:var(--fg);text-align:left;margin-top:14px}
+.notebtn{background:none;border:0;padding:0;cursor:pointer;color:var(--fg3)}
+.notebtn:hover{color:var(--fg)}
 .notebody p{font-family:var(--sans);font-size:12.5px;line-height:1.75;color:var(--fg2);margin:0 0 8px;text-align:left}
 .grpform{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
 .grpform input{flex:1 1 180px;min-width:0;background:transparent;border:1px solid var(--line2);color:var(--fg);font:14px 'IBM Plex Sans KR',sans-serif;padding:8px 10px}
@@ -625,7 +627,7 @@ body.teach #tools{display:none}
       배경 영상: 메트로놈 동조화 실험, 사이타마대학 이케구치 연구실 · 인용: 한용운, 「군말」(1926) · 윌리엄 제임스, 『심리학의 원리』(1890)<br>
       작품 이미지·영상의 저작권은 각 작가와 소장처에 있으며 비영리 교육 목적으로 사용했습니다. 체험은 원작의 재현이 아닙니다.<br>
       기획 이시윤 (20241266) · 제작 바이브 코딩</div></details>
-    <details id="noteBox" hidden style="margin-top:6px"><summary class="note" style="cursor:pointer;text-align:right">만든 사람의 말</summary><div class="credits notebody" id="noteBody" style="margin-top:8px"></div></details>
+    <p id="noteBox" hidden style="margin:6px 0 0;text-align:right"><button class="note notebtn" onclick="openNote()">▸ 만든 사람의 말</button></p>
   </div>
   </div>
 </section>
@@ -640,6 +642,10 @@ body.teach #tools{display:none}
       <p class="note" style="margin-bottom:14px">가운데의 ‘나’에서 바깥으로, 내가 좋아하는 것과 나에게 옮아 온 것, 나에게서 옮아 간 것, 그리고 친구의 친구에게까지 한 번 더 번진 것을 그렸습니다. 이미지로 저장해 인쇄하면 빈 칸에 친구의 이름을 직접 이어 쓸 수 있습니다. 원이 바깥으로 넓어질수록, 나를 이루는 것이 내 안에서 끝나지 않고 다른 사람들에게 이어져 있다는 것이 보입니다.</p>
       <canvas id="circleCv" width="1080" height="1350"></canvas>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn" id="circleDl" download="나의-동심원.png">이미지로 저장</a><button class="btn ghost" onclick="openGuide()">교실에서 이렇게 써 보세요</button></div>
+    </div>
+    <div id="ovNote" hidden>
+      <p class="k">만든 사람의 말</p>
+      <div class="notebody" id="noteBody"></div>
     </div>
     <div id="ovLeaf" hidden>
       <p class="k">리플릿</p>
@@ -1368,7 +1374,7 @@ function initGift(){
 /* ---------- 나의 동심원 (이미지로 저장해 교실에서 이어 쓰기) · 교실 안내 ---------- */
 function closeOv(){ const o = $("#ov"); if (o) o.classList.remove("on"); }
 function openGuide(){
-  $("#ov").classList.add("on"); $("#ovCircle").hidden = true; $("#ovLeaf").hidden = true; $("#ovGuide").hidden = false;
+  showOv("ovGuide");
   $("#guideBack").hidden = !me.get();
   const inp = $("#grpName"); if (!inp.value) inp.value = GROUP; grpUpdate();
 }
@@ -1385,8 +1391,10 @@ function initGrp(){
     try { await navigator.clipboard.writeText(decodeURIComponent(u)); toast("주소를 복사했어요. 학생들에게 나눠 주세요"); } catch(e) { prompt("이 주소를 복사해 나눠 주세요", decodeURIComponent(u)); } };
   $("#grpTeach").onclick = () => { const u = grpUrl(true); if (!u) { toast("반 이름을 먼저 적어 주세요"); return; } window.open(u, "_blank"); };
 }
-function openCircle(){ $("#ov").classList.add("on"); $("#ovGuide").hidden = true; $("#ovLeaf").hidden = true; $("#ovCircle").hidden = false; drawCircle(); }
-function openLeaflet(){ $("#ov").classList.add("on"); $("#ovGuide").hidden = true; $("#ovCircle").hidden = true; $("#ovLeaf").hidden = false; $("#ov").scrollTop = 0; drawLeaflet(); }
+function showOv(id){ $("#ov").classList.add("on"); ["ovCircle", "ovGuide", "ovLeaf", "ovNote"].forEach(k => { const el = document.getElementById(k); if (el) el.hidden = k !== id; }); $("#ov").scrollTop = 0; }
+function openNote(){ showOv("ovNote"); }
+function openCircle(){ showOv("ovCircle"); drawCircle(); }
+function openLeaflet(){ showOv("ovLeaf"); drawLeaflet(); }
 function wrapText(ctx, text, maxW){
   // 띄어쓰기 단위로 줄을 바꾸고, 한 낱말이 너무 길 때만 글자 단위로 자른다. 문장부호로 줄을 시작하지 않는다.
   const out = []; let line = "";
