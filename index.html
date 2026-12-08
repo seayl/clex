@@ -17,16 +17,16 @@
 // 1) 구글 Apps Script 웹앱 URL (/exec 로 끝나는 주소). 비워 두면 내 브라우저에만 저장되는 미리보기 모드
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDe66MNWu5YUkvwMLwVc01htnEFajFnCbektqbsfWTgg92N-WbnJCRSS4G6zK0j3p59w/exec";
 
-// 2) 작품 이미지·영상
+// 2) 작품 이미지·영상 ('원작 보기'를 누르면 크게 열립니다)
 //    video: 유튜브 주소 / img: "images/파일.jpg" 또는 ["a.jpg","b.jpg"] / credit: 출처 표기
 //    metronome 은 입구 화면 배경으로 흐리게 자동 재생됩니다.
 const MEDIA = {
   metronome: { video: "https://youtu.be/JWToUATLGzs", credit: "배경 영상: 메트로놈 동조화 실험(32개), 사이타마대학 이케구치 연구실, 2012" },
-  pulse:     { video: "https://youtu.be/sbiqDufLCDY?si=hXvOxjub7rDaliDa", img: "", credit: "" },   // 1. Pulse Room
-  oblit:     { video: "", img: ["https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171012_nharth_031.jpg.jpg?itok=ZUMJ7j1_","https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171016_nharth_001.jpg.jpg?itok=NJgwdsEE",""], credit: "https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171130_nharth_091.jpg.jpg?itok=zPS2eo1Y" },   // 2. Obliteration Room
+  pulse:     { video: "https://youtu.be/sbiqDufLCDY?si=hXvOxjub7rDaliDa", img: "https://design-milk.com/images/2022/09/Rafael_Lozano-Hemmer_Pace_01.jpg", credit: "" },   // 1. Pulse Room
+  oblit:     { video: "", img: ["https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171012_nharth_031.jpg.jpg?itok=ZUMJ7j1_","https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171016_nharth_001.jpg.jpg?itok=NJgwdsEE","https://collection.qagoma.qld.gov.au/sites/default/files/styles/large/public/2024-08/2012.098_GOMA_YayoiKusama_installationview_20171130_nharth_091.jpg.jpg?itok=zPS2eo1Y"], credit: "" },   // 2. Obliteration Room
   whanki:    { video: "", img: ["https://whankimuseum.org/wp-content/uploads/2021/11/20211118_070005.jpg"], credit: "" },   // 3. 김환기
   fgt:       { video: "", img: "https://static-assets.artlogic.net/w_600,h_450,c_lfill/exhibit-e/5b844b306aa72cea5f8b4567/ab6477bd18fa6effd4af4c38d97b4f3f.jpeg", credit: "" },   // 4. 곤잘레스-토레스
-  rope:      { video: "https://youtube.com/shorts/gK8umdgSTFU?si=yXZr8YY5dmYZHJTl", img: "https://momus.ca/wp-content/uploads/2026/03/Lead_RopePiece_Day326-6.jpeg?ver=1.0.219", credit: "" },   // 5. Art/Life};
+  rope:      { video: "https://youtube.com/shorts/gK8umdgSTFU?si=yXZr8YY5dmYZHJTl", img: "https://momus.ca/wp-content/uploads/2026/03/Lead_RopePiece_Day326-6.jpeg?ver=1.0.219", credit: "" },   // 5. Art/Life
 };
 
 // 3) 예시 관람객: 아무도 설문하지 않았을 때도 받은 취향·마지막 페이지에 나오는 두 명 (시트에는 저장되지 않음, 지우려면 [] 로)
@@ -248,7 +248,10 @@ a.btn{text-decoration:none;display:inline-block}
   #prevBtn{left:0;border-right:1px solid var(--line)!important;transform:rotate(180deg)}
   #nextBtn{right:0;border-left:1px solid var(--line)!important}
   #prevBtn:hover:not(:disabled),#nextBtn:hover:not(:disabled){background:var(--fg)!important;color:var(--bg)}
-  #pager.hide #prevBtn,#pager.hide #nextBtn{opacity:0;pointer-events:none}
+  /* 데스크톱: 입구에서도 다른 페이지처럼 옆 띠로 넘김 (입장 버튼 대신) */
+  #pager.hide #prevBtn{opacity:0;pointer-events:none}
+  #pager.hide{opacity:1;pointer-events:auto}
+  #hero .c.br .btn{display:none}
 }
 
 .toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,12px);background:var(--fg);color:var(--bg);font-family:var(--mono);font-size:12px;padding:8px 14px;opacity:0;transition:.3s;z-index:70;pointer-events:none;white-space:nowrap}
@@ -317,16 +320,20 @@ body.teach #tools{display:none}
 #top{pointer-events:auto;display:flex;align-items:center}
 #rail{display:none}
 @media (min-width:900px) and (hover:hover){
-  #rail{display:flex;gap:7px;margin-left:14px;align-items:center}
-  #rail button{width:8px;height:8px;padding:0;border:1px solid var(--fg2);background:transparent;cursor:pointer;transition:.15s;position:relative}
-  #rail button.rd{background:var(--fg2)}
-  #rail button.rc{background:var(--fg);border-color:var(--fg);transform:scale(1.35)}
-  #rail button.rl{opacity:.25;cursor:not-allowed}
-  #rail button.rh{border-radius:50%}
-  #rail button:hover:not(.rl){border-color:var(--fg);background:var(--fg)}
-  #rail button::after{content:attr(data-tip);position:absolute;top:16px;left:50%;transform:translateX(-50%);white-space:nowrap;font:10px var(--mono);color:var(--fg);background:var(--card);padding:3px 7px;opacity:0;pointer-events:none;transition:.15s}
+  /* 바로 가기: 얇은 막대 한 줄. 전시실마다 조금 띄움 */
+  #rail{display:flex;gap:3px;margin-left:14px;align-items:center}
+  #rail button{width:16px;height:14px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+  #rail button::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line2);transition:.15s}
+  #rail button.rd::before{background:var(--fg3)}
+  #rail button.rc::before{background:var(--fg);top:5px;height:4px}
+  #rail button.rl{cursor:not-allowed}
+  #rail button.rl::before{background:var(--line)}
+  #rail button.rh{margin-left:7px}
+  #rail button:hover:not(.rl)::before{background:var(--fg)}
+  #rail button::after{content:attr(data-tip);position:absolute;top:18px;left:50%;transform:translateX(-50%);white-space:nowrap;font:10px var(--mono);color:var(--fg);background:var(--card);padding:3px 7px;opacity:0;pointer-events:none;transition:.15s}
   #rail button:hover::after{opacity:1}
 }
+
 /* 목차 */
 #toc{z-index:62;background:#0a0a0a}
 @media (max-width:899px){#top{left:12px;transform:none}}
@@ -352,6 +359,8 @@ body.teach #tools{display:none}
 #final .tl .ag{margin:8px 0 2px}
 /* 옮은 점들 (데스크톱): 왼쪽 설명 / 오른쪽 통계·추천·버튼을 한 줄씩 쌓아 겹치지 않게 */
 .rcol{display:contents}
+.notebody{max-height:38vh;overflow-y:auto}
+.notebody p{font-family:var(--sans);font-size:12.5px;line-height:1.75;color:var(--fg2);margin:0 0 8px;text-align:left}
 .grpform{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
 .grpform input{flex:1 1 180px;min-width:0;background:transparent;border:1px solid var(--line2);color:var(--fg);font:14px 'IBM Plex Sans KR',sans-serif;padding:8px 10px}
 .grpform .btn{font-size:11px;padding:7px 10px}
@@ -398,9 +407,10 @@ body.teach #tools{display:none}
     <p>무언가를 좋아하는 사람의 모습은 참 멋있습니다. 그런 사람 곁에 있으면 나도 어느새 그것에 마음이 가고, 취향은 그렇게 옮습니다.</p>
     <p>윌리엄 제임스는 내가 ‘내 것’이라 부를 수 있는 모든 것의 합이 곧 나라고 했습니다. 그렇다면 좋아하는 것이 생기는 일은 나의 범위가 넓어지는 일이자, 다른 사람과의 경계가 허물어지는 일일 것입니다. 그리고 부제로 쓴 한용운의 「군말」 구절, “님은 내가 사랑할 뿐 아니라 나를 사랑하나니라”처럼, 이 영향은 한쪽으로만 흐르지도 않습니다.</p>
     <p>지금은 그 경계가 더 흐릿합니다. 알고리즘이 추천해 준 노래가 어느새 내 취향이 되고, 누군가 올린 사진 한 장에서 시작된 유행이 며칠 만에 모두에게 옮습니다. 우리는 늘 서로에게 연결되어 있어서, 내가 고른 줄 알았던 것이 어디서 왔는지 따져 보기 어려울 때가 많습니다.</p>
+    <p>이 전시는 우리가 서로의 덕분에 살아간다는 생각에서 시작했습니다. 그 생각을 가장 가볍게 꺼낼 수 있는 말이 ‘취향은 옮는다’였습니다.</p>
     <p class="faint">입구의 배경 영상은 메트로놈 동조화 실험입니다. 같은 판 위의 메트로놈들은 서로를 끌어당기다 박자가 맞춰지기도 합니다. 진동이 전혀 전해지지 않는 판은 없으니, 서로를 조금씩 당기고 있는 셈입니다. 누가 누구를 따라간 것인지는 알 수 없습니다.</p>
     <p class="faint">추상적인 주제로 다시 엮는 만큼, 익숙한 작품을 이 주제의 시선으로 다시 보는 편이 더 와닿으리라 생각해, 완전히 새로운 것보다는 한 번쯤 접해 보았을 법한 작품들로 골랐습니다.</p>
-    <p class="faint">대부분 평면이 아니라 공간과 관객의 참여로 완성되는 작품들이기에, 더 나은 관람을 위해 웹사이트로 제시했습니다. 바이브 코딩을 하는 김에, 서로 연결되어 있다는 것을 화면 위에서 직접 실감할 수 있는 체험도 구현해 보았습니다.</p>
+    <p class="faint">다수의 작품이 평면이 아니라 공간과 관객의 참여로 완성되는 작품들입니다. 화면 속 전시장을 혼자 둘러보는 방식으로는 그 참여까지 옮길 수 없어서, 관람객이 남긴 것이 실제로 서로에게 영향을 줄 수 있는 웹사이트로 만들었습니다. 사이트는 바이브 코딩으로 제작했습니다.</p>
     <p class="faint">설문과 각 작품의 체험은 익명으로 다른 관람객과 공유됩니다.</p>
     <form class="survey" id="survey" autocomplete="off">
       <h4>좋아하는 것 하나</h4>
@@ -603,7 +613,8 @@ body.teach #tools{display:none}
     <p class="about" style="margin:6px 0 0">이 화면의 <b><i>점</i></b> 하나는 이 전시를 다녀간 한 사람입니다. 깜빡임의 <b><i>리듬</i></b>은 그 사람의 맥박, 점의 <b><i>색</i></b>은 가장 많이 붙인 스티커, 네모 둘레의 <b><i>번짐</i></b>은 김환기 방에서 찍은 점, 섞인 색은 가져간 사탕, 점 둘레의 점선은 5번 방에서 정한 줄 길이에서 왔습니다.</p>
     <p class="about" style="margin:8px 0 0">같은 것을 좋아하는 점들은 <b><i>선</i></b>으로 이어지고, 서로 다른 리듬이 서서히 맞춰집니다. 관심이 옮은 점에는 다른 사람의 색이 <b><i>혼합</i></b>됩니다. 서로 다른 점들이 <b><i>반복</i></b>과 <b><i>변화</i></b> 속에서 하나의 화면을 이룹니다.</p>
     <p class="about" style="margin:8px 0 0">점의 자리는 설문 응답으로 정해집니다. 응답의 뜻을 숫자로 바꿔 비교하고, 뜻이 가까운 사람끼리 모이도록 놓았습니다. 점 사이의 <b><i>거리</i></b>가 곧 응답 사이의 거리이고, 점들은 그 자리를 중심으로 떠다닙니다.</p>
-    <p class="q" style="margin:12px 0 0">당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?</p></div>
+    <p class="q" style="margin:12px 0 0">당신의 점에서, 온전히 당신만의 것은 어느 부분일까요?</p>
+    <p class="faint" style="margin:10px 0 0">내 점에 섞인 색들이 모두 누군가에게서 왔다면, 그중 무엇도 당연하지는 않습니다.</p></div>
   <div class="rcol">
   <div class="c tr card"><p class="statline" id="statL"></p><p class="statline" id="statR" style="color:var(--fg3)"></p></div>
   <div class="c bl card panel" id="panel"><p class="hint">점을 누르면 그 사람이 좋아하는 것이 보입니다.</p></div>
@@ -614,6 +625,7 @@ body.teach #tools{display:none}
       배경 영상: 메트로놈 동조화 실험, 사이타마대학 이케구치 연구실 · 인용: 한용운, 「군말」(1926) · 윌리엄 제임스, 『심리학의 원리』(1890)<br>
       작품 이미지·영상의 저작권은 각 작가와 소장처에 있으며 비영리 교육 목적으로 사용했습니다. 체험은 원작의 재현이 아닙니다.<br>
       기획 이시윤 (20241266) · 제작 바이브 코딩</div></details>
+    <details id="noteBox" hidden style="margin-top:6px"><summary class="note" style="cursor:pointer;text-align:right">만든 사람의 말</summary><div class="credits notebody" id="noteBody" style="margin-top:8px"></div></details>
   </div>
   </div>
 </section>
@@ -668,7 +680,7 @@ body.teach #tools{display:none}
 <div id="lb"><button class="btn ghost x" id="lbX">닫기 ✕</button><div class="box" id="lbBox"></div></div>
 <div id="pager">
   <button id="prevBtn" aria-label="이전">← <span class="nm" id="prevName"></span></button>
-  <button id="nextBtn" aria-label="다음"><span class="nm" id="nextName"></span><span>다음 →</span></button>
+  <button id="nextBtn" aria-label="다음"><span class="nm" id="nextName"></span><span id="nextLbl">다음 →</span></button>
 </div>
 <span id="where" hidden></span>
 <div class="toast" id="toast"></div>
@@ -714,10 +726,11 @@ const store = {
     if (!SCRIPT_URL) { this.rows = sampleRows().concat(LS.get("tp_local_rows", []).filter(mine)); this.restoreMe(); this.ready = true; this.emit(); return; }
     try {
       const j = await (await fetch(SCRIPT_URL + "?t=" + Date.now())).json();
+      renderNote(j.note);
       const pending = LS.get("tp_pending", []), ids = new Set((j.rows || []).map(x => x.id));
       this.rows = sampleRows().concat((j.rows || []).concat(pending.filter(p => !ids.has(p.id))).filter(mine));
       LS.set("tp_pending", pending.filter(p => !ids.has(p.id) && Date.now() - p.t < 6e5));
-    } catch(e) { console.warn("불러오기 실패", e); }
+    } catch(e) { console.warn("불러오기 실패", e); if (!this.rows.length) this.rows = sampleRows().concat(LS.get("tp_pending", []).filter(mine)); }
     this.restoreMe(); this.ready = true; this.emit();
   },
   /* 이 브라우저에 남긴 설문은 있는데 시트에서 지워졌거나 아직 안 올라간 경우: 내 응답을 다시 넣고 다시 보낸다 */
@@ -824,7 +837,7 @@ function showDone(){ const m = me.get(); if (!m) return; $("#survey").hidden = t
 const REQ = { intro: "response", pulse: "pulse", oblit: "dot", whanki: "ink", fgt: "candy", rope: "rope" };
 const HINT = { intro: "설문을 남기면 다음으로 넘어갈 수 있어요", pulse: "맥박에 맞춰 다섯 번 눌러야 넘어갈 수 있어요", oblit: "스티커를 하나라도 붙여야 넘어갈 수 있어요", whanki: "점을 하나라도 찍어야 넘어갈 수 있어요", fgt: "사탕을 하나 가져가야 넘어갈 수 있어요", rope: "줄 길이를 정해야 넘어갈 수 있어요" };
 const done = new Set(LS.get("tp_done", []));
-function markDone(room){ if (done.has(room)) return; done.add(room); LS.set("tp_done", [...done]); if (typeof updateNext === "function" && current) { updateNext(); renderRail(); } }
+function markDone(room){ if (done.has(room)) return; done.add(room); LS.get("tp_done", []).forEach(x => done.add(x)); LS.set("tp_done", [...done]); /* 다른 탭에서 연 방도 합쳐서 저장 */ if (typeof updateNext === "function" && current) { updateNext(); renderRail(); } }
 const isDone = id => TEACH || !REQ[id] || done.has(id);
 function firstLocked(){ const i = ORDER.findIndex(id => !isDone(id)); return i < 0 ? ORDER.length - 1 : i; }
 store.onChange(() => { if (me.get()) markDone("intro"); store.rows.forEach(r => { if (r.vid === VID) { const room = Object.keys(REQ).find(k => REQ[k] === r.kind); if (room) markDone(room); } }); });
@@ -848,7 +861,7 @@ function go(id, push){
   const nx = document.getElementById(ORDER[i + 1]), pv = document.getElementById(ORDER[i - 1]); $("#nextName").textContent = nx ? nx.dataset.name : ""; $("#prevName").textContent = pv ? pv.dataset.name : "";
   $$(".scroll, .side", sec).forEach(el => el.scrollTop = 0); closeOrig(); closeOv();
   if (id === "final" && window._enterFinal) window._enterFinal();
-  $("#prevBtn").disabled = i === 0; $("#nextBtn").disabled = i === ORDER.length - 1; updateNext();
+  $("#prevBtn").disabled = i === 0; $("#nextBtn").disabled = false; updateNext();
   $("#pager").classList.toggle("dark", dark); $("#pager").classList.toggle("hide", i === 0);
   try { if (push) history.pushState(null, "", "#" + id); else history.replaceState(null, "", "#" + id); } catch(e) {}
   renderRail();
@@ -890,11 +903,14 @@ function openToc(){
 function closeToc(){ $("#toc").classList.remove("on"); }
 function updateNext(){
   const nb = $("#nextBtn"), lock = !isDone(current), nx = document.getElementById(ORDER[ORDER.indexOf(current) + 1]);
-  nb.classList.toggle("locked", lock); $("#nextName").textContent = lock ? "남기면 열려요" : (nx ? nx.dataset.name : "");
+  nb.classList.toggle("locked", lock); $("#nextName").textContent = lock ? "남기면 열려요" : (nx ? nx.dataset.name : "입구");
+  $("#nextLbl").textContent = nx ? "다음 →" : "처음으로 ↺"; nb.setAttribute("aria-label", nx ? "다음" : "처음으로");
 }
 function step(d){
   if (d > 0 && !isDone(current)) { toast(HINT[current]); const nb = $("#nextBtn"); nb.classList.remove("nudge"); void nb.offsetWidth; nb.classList.add("nudge"); return; }
-  const i = ORDER.indexOf(current), j = clamp(i + d, 0, ORDER.length - 1); if (j !== i) go(ORDER[j], true);
+  const i = ORDER.indexOf(current);
+  if (d > 0 && i === ORDER.length - 1) { go(ORDER[0], true); return; } // 마지막 페이지에서 '처음으로'
+  const j = clamp(i + d, 0, ORDER.length - 1); if (j !== i) go(ORDER[j], true);
 }
 function initPager(){
   $("#prevBtn").onclick = () => step(-1); $("#nextBtn").onclick = () => step(1);
@@ -1554,6 +1570,16 @@ function drawLeafIn(){
     lt(ctx, "적어 보기", x + 24, by0 + 42, cw, 19, { mono: 1, color: "#8a8a8a" });
     lt(ctx, w1 + "\n" + w2, x + 24, by0 + 84, cw - 48, 22, { lh: 38 });
   });
+}
+
+/* ---------- 만든 사람의 말: 구글 시트 '후기' 탭의 A열을 그대로 보여 줌 ---------- */
+let noteKey = "";
+function renderNote(list){
+  const box = $("#noteBox"), body = $("#noteBody"); if (!box) return;
+  const paras = Array.isArray(list) ? list.filter(Boolean) : [], key = paras.join("\n");
+  if (key === noteKey) return; noteKey = key;
+  body.textContent = ""; paras.forEach(t => { const p = document.createElement("p"); p.textContent = t; body.appendChild(p); });
+  box.hidden = !paras.length;
 }
 
 /* ---------- 오디오 가이드 (원고는 화면에 보이지 않음) ---------- */
