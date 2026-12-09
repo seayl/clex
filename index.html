@@ -1022,7 +1022,16 @@ function mixPaint(counts){
   counts.forEach((n, i) => { if (!n) return; tot += n; hex2rgb(KCOL[i]).forEach((c, k) => { acc[k] += n * Math.log(Math.max(.05, c / 255)); }); });
   if (!tot) return null;
   const out = acc.map(a => 255 * Math.exp(a / tot)), mx = Math.max(...out), lift = mx < 150 ? 150 / Math.max(1, mx) : 1; // 너무 어두워지지 않게 밝기만 살짝 올림
-  return out.map(c => Math.min(255, c * lift));
+  return satFloor(out.map(c => Math.min(255, c * lift)));
+}
+/* 채도 바닥: 섞인 색의 색상은 그대로 두고, 채도 50%·밝기 72% 아래로는 내려가지 않게 (회색이 되지 않도록) */
+function satFloor(c, smin = .5, vmin = .72){
+  const r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0; if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; if (h < 0) h += 1; }
+  const s = Math.max(mx ? d / mx : 0, smin), v = Math.max(mx, vmin);
+  const i = Math.floor(h * 6), f = h * 6 - i, P = v * (1 - s), Q = v * (1 - f * s), T = v * (1 - (1 - f) * s);
+  const o = [[v, T, P], [Q, v, P], [P, v, T], [P, Q, v], [T, P, v], [v, P, Q]][i % 6];
+  return o.map(x => Math.round(x * 255));
 }
 function baseColor(v){ return (v && mixPaint(v.colors)) || hex2rgb(KCOL[v ? colorOf(v) : 2]); }
 
@@ -1305,6 +1314,7 @@ function initFinal(){
       const k = r.type + a + "-" + b; if (seen.has(k)) return; seen.add(k);
       if (r.type === "same") edgesSame.push([a, b]); else if (r.type === "new") { edgesNew.push([b, a]); nodes[a].col = mix(nodes[a].col, nodes[b].base, .3); }
     });
+    nodes.forEach(n => { n.col = satFloor(n.col); }); /* 사탕·관심으로 섞인 뒤에도 탁해지지 않게 */
     if (key !== layoutKey || nodes.some(n => !n.a)) { layout3(); layoutKey = key; }
     stats();
   }
